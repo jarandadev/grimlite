@@ -1,0 +1,353 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-townsfolk: var(--team-townsfolk);
+  --color-outsider: var(--team-outsider);
+  --color-minion: var(--team-minion);
+  --color-demon: var(--team-demon);
+  --color-traveller: var(--team-traveller);
+  --color-fabled: var(--team-fabled);
+  --color-townsfolk-ink: var(--team-townsfolk-ink);
+  --color-outsider-ink: var(--team-outsider-ink);
+  --color-minion-ink: var(--team-minion-ink);
+  --color-demon-ink: var(--team-demon-ink);
+  --color-traveller-ink: var(--team-traveller-ink);
+  --color-fabled-ink: var(--team-fabled-ink);
+  --color-danger: var(--danger);
+  --color-shroud: var(--shroud);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Grises cálidos (escala «stone»): casan con el pergamino de las fichas. */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.147 0.004 49.25);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.147 0.004 49.25);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.147 0.004 49.25);
+  --primary: oklch(0.216 0.006 56.043);
+  --primary-foreground: oklch(0.985 0.001 106.423);
+  --secondary: oklch(0.97 0.001 106.424);
+  --secondary-foreground: oklch(0.216 0.006 56.043);
+  --muted: oklch(0.97 0.001 106.424);
+  --muted-foreground: oklch(0.553 0.013 58.071);
+  --accent: oklch(0.97 0.001 106.424);
+  --accent-foreground: oklch(0.216 0.006 56.043);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.923 0.003 48.717);
+  --input: oklch(0.923 0.003 48.717);
+  --ring: oklch(0.709 0.01 56.259);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0.001 106.423);
+  --sidebar-foreground: oklch(0.147 0.004 49.25);
+  --sidebar-primary: oklch(0.216 0.006 56.043);
+  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-accent: oklch(0.97 0.001 106.424);
+  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
+  --sidebar-border: oklch(0.923 0.003 48.717);
+  --sidebar-ring: oklch(0.709 0.01 56.259);
+  /* Rojo de peligro y de la marca de ejecución, y negro del sudario: fijos
+     en los dos modos. */
+  --danger: oklch(0.577 0.245 27.325);
+  --shroud: #14110f;
+  /* La escala neutral de los componentes, cálida. */
+  --color-neutral-50: oklch(0.985 0.001 106.423);
+  --color-neutral-100: oklch(0.97 0.001 106.424);
+  --color-neutral-200: oklch(0.923 0.003 48.717);
+  --color-neutral-300: oklch(0.869 0.005 56.366);
+  --color-neutral-400: oklch(0.709 0.01 56.259);
+  --color-neutral-500: oklch(0.553 0.013 58.071);
+  --color-neutral-600: oklch(0.444 0.011 73.639);
+  --color-neutral-700: oklch(0.374 0.01 67.558);
+  --color-neutral-800: oklch(0.268 0.007 34.298);
+  --color-neutral-900: oklch(0.216 0.006 56.043);
+  --color-neutral-950: oklch(0.147 0.004 49.25);
+}
+
+.dark {
+  --background: oklch(0.155 0.004 56);
+  --foreground: oklch(0.985 0.001 106.423);
+  --card: oklch(0.215 0.005 56);
+  --card-foreground: oklch(0.985 0.001 106.423);
+  --popover: oklch(0.215 0.005 56);
+  --popover-foreground: oklch(0.985 0.001 106.423);
+  --primary: oklch(0.923 0.003 48.717);
+  --primary-foreground: oklch(0.216 0.006 56.043);
+  --secondary: oklch(0.27 0.006 56);
+  --secondary-foreground: oklch(0.985 0.001 106.423);
+  --muted: oklch(0.27 0.006 56);
+  --muted-foreground: oklch(0.709 0.01 56.259);
+  --accent: oklch(0.27 0.006 56);
+  --accent-foreground: oklch(0.985 0.001 106.423);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0.01 60 / 10%);
+  --input: oklch(1 0.01 60 / 15%);
+  --ring: oklch(0.553 0.013 58.071);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.215 0.005 56);
+  --sidebar-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-accent: oklch(0.27 0.006 56);
+  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
+  --sidebar-border: oklch(1 0.01 60 / 10%);
+  --sidebar-ring: oklch(0.553 0.013 58.071);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Al arrastrar o mantener pulsado no se selecciona texto ni sale el
+       menú del sistema; solo se escribe en los campos. */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Todo lo que se toca lleva cursor de mano. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="switch"],
+  [role="tab"],
+  label:has([role="switch"]) {
+    cursor: pointer;
+  }
+}
+/* --- Grimorio --------------------------------------------------------- */
+
+:root {
+  --canvas: #fff;
+  --ink: #3b2a17;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+}
+
+.grimoire-canvas {
+  background-color: var(--canvas);
+  touch-action: none;
+}
+
+/* Papel: el mismo grano en las dos fichas (imagen pequeña generada con
+   scripts/paper-texture.py, que se descarga una vez), el borde oscurecido de
+   las fichas impresas y el mismo filo. Cambia solo el color: pergamino en las
+   de personaje y blanco en los recordatorios, como en el juego. */
+.token-parchment {
+  --paper: #f0e4c8;
+  --edge: 105 72 30;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(
+      circle,
+      transparent 58%,
+      rgb(var(--edge) / 0.1) 84%,
+      rgb(var(--edge) / 0.26) 100%
+    ),
+    url("/textures/parchment.webp");
+  /* El grano escala con la ficha (160px en una de 96px): en las grandes,
+     como al robar, no se repite el patrón. */
+  background-size: cover, 167%;
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--edge) / 0.3),
+    0 2px 6px rgb(0 0 0 / 0.2),
+    0 0 0 1px rgb(0 0 0 / 0.06);
+}
+
+.token-reminder {
+  --paper: #fbfaf7;
+  --edge: 60 55 50;
+  background-image:
+    radial-gradient(
+      circle,
+      transparent 58%,
+      rgb(var(--edge) / 0.06) 84%,
+      rgb(var(--edge) / 0.18) 100%
+    ),
+    url("/textures/reminder.webp");
+  /* Mismo grano que antes en 76px. */
+  background-size: cover, 210%;
+}
+
+/* Borde del tipo de personaje: dentro del disco (en la bandeja no se corta),
+   con un filo de papel por fuera y una línea oscura fina a cada lado para que
+   los colores claros (ámbar, cian) no se pierdan en el pergamino. */
+.team-ring::after {
+  content: "";
+  position: absolute;
+  inset: 3.5%;
+  border-radius: 9999px;
+  border: 3px solid var(--ring);
+  box-shadow:
+    0 0 0 1px rgb(40 25 10 / 0.45),
+    inset 0 0 0 1px rgb(40 25 10 / 0.3);
+  pointer-events: none;
+}
+
+.token-label {
+  fill: var(--ink);
+  font-family: var(--font-token), sans-serif;
+  font-weight: 800;
+}
+
+/* Recordatorios: tinta algo más oscura, porque su texto es más pequeño. */
+.token-reminder .token-label {
+  fill: #24180c;
+}
+
+.attach-halo {
+  animation: attach-in 120ms ease-out;
+}
+
+@keyframes attach-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* --- Colores por tipo de personaje ------------------------------------ */
+/* Buenos fríos y malvados cálidos, separados también por claridad para que
+   se distingan con daltonismo: azul oscuro / cian claro / ámbar claro / rojo
+   oscuro. Los de relleno (bordes y puntos) son fijos; los de texto («ink»)
+   se aclaran en oscuro. */
+:root {
+  /* Algo menos saturados que los colores puros de Tailwind: tinta sobre
+     pergamino. La claridad de cada uno no cambia (daltonismo). */
+  --team-townsfolk: oklch(48.8% 0.19 262);
+  --team-outsider: oklch(78.9% 0.125 212);
+  --team-minion: oklch(82.8% 0.155 82);
+  --team-demon: oklch(50.5% 0.185 27.5);
+  --team-traveller: oklch(54.1% 0.21 293);
+  --team-fabled: oklch(65.6% 0.17 354);
+  --team-townsfolk-ink: oklch(48.8% 0.19 262);
+  --team-outsider-ink: oklch(52% 0.095 223);
+  --team-minion-ink: oklch(55.5% 0.14 49);
+  --team-demon-ink: oklch(50.5% 0.185 27.5);
+  --team-traveller-ink: oklch(49.1% 0.21 292.5);
+  --team-fabled-ink: oklch(52.5% 0.17 4);
+}
+
+/* --- Modo oscuro ------------------------------------------------------- */
+/* Los componentes usan la escala neutral; en oscuro se invierte para no
+   duplicar clases `dark:` en cada componente. Las fichas mantienen su
+   pergamino. */
+.dark {
+  --team-townsfolk-ink: oklch(70.7% 0.14 256);
+  --team-outsider-ink: oklch(86.5% 0.11 207);
+  --team-minion-ink: oklch(87.9% 0.145 90);
+  --team-demon-ink: oklch(70.4% 0.165 22);
+  --team-traveller-ink: oklch(70.2% 0.155 293.5);
+  --team-fabled-ink: oklch(71.8% 0.16 350);
+  --canvas: oklch(0.17 0.004 56);
+  --color-neutral-50: oklch(0.235 0.006 60);
+  --color-neutral-100: oklch(0.27 0.006 60);
+  --color-neutral-200: oklch(0.32 0.006 60);
+  --color-neutral-300: oklch(0.4 0.006 60);
+  --color-neutral-400: oklch(0.56 0.006 60);
+  --color-neutral-500: oklch(0.66 0.006 60);
+  --color-neutral-600: oklch(0.75 0.006 60);
+  --color-neutral-700: oklch(0.83 0.006 60);
+  --color-neutral-800: oklch(0.9 0.006 60);
+  --color-neutral-900: oklch(0.95 0.006 60);
+  --color-neutral-950: oklch(0.98 0.006 60);
+  --color-sky-700: oklch(74.6% 0.16 232.661);
+  --color-cyan-600: oklch(78.9% 0.154 211.53);
+  --color-orange-700: oklch(75% 0.183 55.934);
+  --color-red-700: oklch(70.4% 0.191 22.216);
+  --color-violet-700: oklch(70.2% 0.183 293.541);
+  --color-amber-700: oklch(82.8% 0.189 84.429);
+  --color-amber-900: oklch(92.4% 0.12 95.746);
+  --color-amber-100: oklch(41.4% 0.112 45.904);
+  --color-amber-50: oklch(27.9% 0.077 45.635);
+  --color-red-50: oklch(25.8% 0.092 26.042);
+  --color-red-200: oklch(39.6% 0.141 25.723);
+}
+
+/* Pantallas completas: ya son oscuras, se dejan igual en ambos modos. */
+.dark .no-invert {
+  --color-neutral-50: oklch(0.985 0.001 106.423);
+  --color-neutral-100: oklch(0.97 0.001 106.424);
+  --color-neutral-200: oklch(0.923 0.003 48.717);
+  --color-neutral-300: oklch(0.869 0.005 56.366);
+  --color-neutral-400: oklch(0.709 0.01 56.259);
+  --color-neutral-500: oklch(0.553 0.013 58.071);
+  --color-neutral-600: oklch(0.444 0.011 73.639);
+  --color-neutral-700: oklch(0.374 0.01 67.558);
+  --color-neutral-800: oklch(0.268 0.007 34.298);
+  --color-neutral-900: oklch(0.216 0.006 56.043);
+  --color-neutral-950: oklch(0.147 0.004 49.25);
+}

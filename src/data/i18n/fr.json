@@ -1,0 +1,949 @@
+{
+ "roles": {
+  "steward": [
+   "Intendante",
+   "Lors de votre première nuit, vous apprenez 1 joueur bon."
+  ],
+  "knight": [
+   "Chevalier",
+   "Lors de votre première nuit, vous apprenez 2 joueurs qui ne sont pas le Démon."
+  ],
+  "chef": [
+   "Cuisinier",
+   "Lors de votre première nuit, vous apprenez le nombre de paires de joueurs maléfiques."
+  ],
+  "noble": [
+   "Noble",
+   "Lors de votre première nuit, vous apprenez 3 joueurs, dont 1 uniquement est maléfique."
+  ],
+  "investigator": [
+   "Détective",
+   "Lors de votre première nuit, vous apprenez un rôle de Sbire en jeu parmi 2 joueurs."
+  ],
+  "washerwoman": [
+   "Lavandière",
+   "Lors de votre première nuit, vous apprenez un rôle de Villageois en jeu parmi 2 joueurs."
+  ],
+  "clockmaker": [
+   "Horloger",
+   "Lors de votre première nuit, vous apprenez à combien de places du Démon est assis son Sbire le plus proche."
+  ],
+  "grandmother": [
+   "Grand-mère",
+   "Lors de votre première nuit, vous apprenez un joueur bon et son rôle. Si le Démon tue ce joueur, vous mourez également."
+  ],
+  "librarian": [
+   "Archiviste",
+   "Lors de votre première nuit, vous apprenez un rôle de Marginal en jeu parmi 2 joueurs (ou qu’aucun Marginal n’est en jeu)."
+  ],
+  "shugenja": [
+   "Shugenja",
+   "Lors de votre première nuit, vous apprenez si le joueur maléfique le plus proche de vous l’est en sens horaire ou antihoraire. À distance égale, cette info est arbitraire."
+  ],
+  "pixie": [
+   "Pixie",
+   "Lors de votre première nuit, vous apprenez un rôle de Villageois en jeu. Si vous étiez fou d’être ce rôle, gagnez sa capacité à sa mort."
+  ],
+  "bountyhunter": [
+   "Chasseur de primes",
+   "Lors de votre première nuit, vous apprenez 1 joueur maléfique. S’il meurt, vous apprenez un autre joueur maléfique cette nuit, et ainsi de suite. [1 Villageois est maléfique]"
+  ],
+  "empath": [
+   "Empathe",
+   "Chaque nuit, vous apprenez combien de vos 2 voisins en vie sont maléfiques."
+  ],
+  "highpriestess": [
+   "Grande Prêtresse",
+   "Chaque nuit, apprenez à quel joueur vous devriez parler en priorité, selon le Conteur."
+  ],
+  "sailor": [
+   "Marin",
+   "Chaque nuit, choisissez un joueur en vie : lui ou vous êtes ivre jusqu’au crépuscule. Vous ne pouvez pas mourir."
+  ],
+  "balloonist": [
+   "Aéronaute",
+   "Chaque nuit, vous apprenez un joueur d’un type de rôle différent de la nuit précédente. [+0 ou +1 Marginal]"
+  ],
+  "general": [
+   "Général",
+   "Chaque nuit, vous apprenez quel alignement est en train de gagner selon le Conteur : bon, maléfique, ou aucun."
+  ],
+  "preacher": [
+   "Prédicateur",
+   "Chaque nuit, choisissez un joueur : si c’est un Sbire, il l’apprend. Tous les Sbires choisis n’ont aucune capacité."
+  ],
+  "chambermaid": [
+   "Femme de chambre",
+   "Chaque nuit, choisissez 2 joueurs en vie (sauf vous-même) : vous apprenez combien d’entre eux se sont réveillés cette nuit à cause de leur capacité."
+  ],
+  "villageidiot": [
+   "Idiot du village",
+   "Chaque nuit, choisissez un joueur : vous apprenez son alignement. [+0 ou +1 à +2 Idiots du village dont un ivre]"
+  ],
+  "snakecharmer": [
+   "Charmeur de serpents",
+   "Chaque nuit, choisissez un joueur en vie : si c’est un Démon, il échange de rôle et d’alignement avec vous, puis est empoisonné."
+  ],
+  "mathematician": [
+   "Mathématicien",
+   "Chaque nuit, vous apprenez combien de joueurs ont vu leur capacité dysfonctionner (depuis l’aube) à cause de la capacité d’un autre rôle."
+  ],
+  "king": [
+   "Roi",
+   "Chaque nuit, s’il y a au moins autant de morts que de vivants, vous apprenez 1 rôle en vie. Le Démon sait que vous êtes le Roi."
+  ],
+  "dreamer": [
+   "Rêveur",
+   "Chaque nuit, choisissez un joueur (sauf vous-même, et sauf un Voyageur) : vous apprenez 1 rôle bon et 1 rôle maléfique. L’un des deux est correct."
+  ],
+  "fortuneteller": [
+   "Voyante",
+   "Chaque nuit, choisissez 2 joueurs et apprenez si un Démon est parmi eux. Un des joueurs bons vous apparaît comme un Démon."
+  ],
+  "cultleader": [
+   "Chef de secte",
+   "Chaque nuit, vous devenez de l’alignement d’un voisin en vie. Si tous les joueurs bons rejoignent votre secte, votre équipe gagne."
+  ],
+  "flowergirl": [
+   "Fleuriste",
+   "Chaque nuit*, vous apprenez si un Démon a voté dans la journée."
+  ],
+  "towncrier": [
+   "Crieur public",
+   "Chaque nuit*, vous apprenez si un Sbire a nommé quelqu’un dans la journée."
+  ],
+  "oracle": [
+   "Oracle",
+   "Chaque nuit*, vous apprenez combien de joueurs morts sont maléfiques."
+  ],
+  "undertaker": [
+   "Fossoyeur",
+   "Chaque nuit*, vous apprenez quel rôle est mort par exécution dans la journée."
+  ],
+  "innkeeper": [
+   "Aubergiste",
+   "Chaque nuit*, choisissez 2 joueurs : ils ne peuvent pas mourir cette nuit, mais un d’entre eux est ivre jusqu’au crépuscule."
+  ],
+  "monk": [
+   "Moine",
+   "Chaque nuit*, choisissez un joueur (sauf vous-même) : il est protégé du Démon cette nuit."
+  ],
+  "gambler": [
+   "Parieur",
+   "Chaque nuit*, choisissez un joueur et devinez son rôle. Si vous vous trompez, vous mourez."
+  ],
+  "acrobat": [
+   "Acrobate",
+   "Chaque nuit*, choisissez un joueur : s’il est ou devient ivre ou empoisonné cette nuit, vous mourez."
+  ],
+  "exorcist": [
+   "Exorciste",
+   "Chaque nuit*, choisissez un joueur (différent de la nuit précédente) : si c’est le Démon, il apprend qui vous êtes puis ne se réveille pas cette nuit."
+  ],
+  "lycanthrope": [
+   "Lycanthrope",
+   "Chaque nuit*, choisissez un joueur en vie. S’il est bon, il meurt et le Démon ne tue pas cette nuit. Un joueur bon apparaît comme maléfique."
+  ],
+  "gossip": [
+   "Commère",
+   "Chaque jour, vous pouvez faire une annonce publiquement. Cette nuit, si votre annonce était vraie, un joueur meurt."
+  ],
+  "savant": [
+   "Savant",
+   "Chaque jour, vous pouvez rendre visite au Conteur pour apprendre 2 informations en privé : 1 est vraie et 1 est fausse."
+  ],
+  "alsaahir": [
+   "Alsaahir",
+   "Chaque jour, si vous devinez publiquement qui sont des Sbires et qui sont des Démons, le Bien gagne."
+  ],
+  "engineer": [
+   "Ingénieur",
+   "Une fois par partie, la nuit, choisissez quels Sbires ou quel Démon est en jeu."
+  ],
+  "nightwatchman": [
+   "Veilleur de nuit",
+   "Une fois par partie, la nuit, choisissez un joueur : il apprend que vous êtes le Veilleur de nuit."
+  ],
+  "courtier": [
+   "Courtisan",
+   "Une fois par partie, la nuit, choisissez un rôle : il est ivre pendant 3 nuits et 3 jours."
+  ],
+  "seamstress": [
+   "Couturière",
+   "Une fois par partie, la nuit, choisissez 2 joueurs (sauf vous-même) : vous apprenez s’ils sont du même alignement."
+  ],
+  "philosopher": [
+   "Philosophe",
+   "Une fois par partie, la nuit, choisissez un rôle bon : gagnez cette capacité. Si ce rôle est en jeu, il est ivre."
+  ],
+  "huntsman": [
+   "Chasseur",
+   "Une fois par partie, la nuit, choisissez un joueur en vie : si c’est la Demoiselle, elle devient un Villageois pas en jeu. [+ Demoiselle]"
+  ],
+  "professor": [
+   "Professeur",
+   "Une fois par partie, la nuit*, choisissez un joueur mort : si c’est un Villageois, il est ressuscité."
+  ],
+  "artist": [
+   "Artiste",
+   "Une fois par partie, dans la journée, posez en privé une question fermée (oui/non) au Conteur."
+  ],
+  "slayer": [
+   "Pourfendeuse",
+   "Une fois par partie, dans la journée, choisissez publiquement un joueur : s’il est le Démon, il meurt."
+  ],
+  "fisherman": [
+   "Pêcheur",
+   "Une fois par partie, dans la journée, demandez conseil au Conteur pour aider votre équipe à gagner."
+  ],
+  "princess": [
+   "Princesse",
+   "Lors de votre premier jour, si vous avez nommé et exécuté un joueur, le Démon ne tue pas cette nuit."
+  ],
+  "juggler": [
+   "Jongleur",
+   "Lors de votre premier jour, devinez publiquement jusqu’à 5 rôles de joueurs. Cette nuit, vous apprenez combien étaient corrects."
+  ],
+  "soldier": [
+   "Soldat",
+   "Vous êtes protégé du Démon."
+  ],
+  "alchemist": [
+   "Alchimiste",
+   "Vous avez la capacité d’un Sbire. Lorsque vous l’utilisez, le Conteur peut vous demander de choisir différemment."
+  ],
+  "cannibal": [
+   "Cannibale",
+   "Vous avez la capacité du dernier mort exécuté. S’il est maléfique, vous êtes empoisonné jusqu’à ce qu’un joueur bon meure exécuté."
+  ],
+  "amnesiac": [
+   "Amnésique",
+   "Vous ne connaissez pas votre capacité. Chaque jour, devinez-la en privé: vous apprenez à quel point vous chauffez."
+  ],
+  "farmer": [
+   "Fermière",
+   "Si vous mourez la nuit, un joueur bon en vie devient une Fermière."
+  ],
+  "minstrel": [
+   "Ménestrel",
+   "Lorsqu’un Sbire meurt par exécution, tous les autres joueurs (sauf les Voyageurs) sont ivres jusqu’au crépuscule du lendemain."
+  ],
+  "ravenkeeper": [
+   "Corneille",
+   "Si vous mourez la nuit, vous êtes réveillée pour choisir un joueur et apprendre son rôle."
+  ],
+  "sage": [
+   "Sage",
+   "Si le Démon vous tue, vous apprenez qu’il est parmi 2 joueurs."
+  ],
+  "choirboy": [
+   "Choriste",
+   "Si le Démon tue le Roi, vous apprenez quel joueur est le Démon. [+ Roi]"
+  ],
+  "banshee": [
+   "Banshee",
+   "Si le Démon vous tue, tous les joueurs l’apprennent. Dès lors, vous pouvez nommer deux fois par jour et voter deux fois par nomination."
+  ],
+  "tealady": [
+   "Tisanière",
+   "Si vos deux voisins en vie sont bons, ils ne peuvent pas mourir."
+  ],
+  "mayor": [
+   "Maire",
+   "S’il n’y a que 3 joueurs en vie et pas d’exécution, votre équipe gagne. Si vous mourez la nuit, un autre joueur pourrait mourir à votre place."
+  ],
+  "fool": [
+   "Fou du roi",
+   "La première fois que vous mourez, vous ne mourez pas."
+  ],
+  "virgin": [
+   "Immaculée",
+   "La première fois qu’un joueur vous nomme, il est exécuté immédiatement s’il s’agit d’un Villageois."
+  ],
+  "magician": [
+   "Magicien",
+   "Le Démon pense que vous êtes un Sbire. Les Sbires pensent que vous êtes un Démon."
+  ],
+  "poppygrower": [
+   "Planteur de pavot",
+   "Sbires et Démons ne se connaissent pas. Si vous mourez, ils apprennent qui ils sont cette nuit."
+  ],
+  "pacifist": [
+   "Pacifiste",
+   "Les joueurs bons exécutés pourraient ne pas mourir."
+  ],
+  "atheist": [
+   "Athée",
+   "Le Conteur peut enfreindre les règles. S’il est exécuté, le Bien gagne, même si vous êtes mort. [Aucun rôle maléfique]"
+  ],
+  "hermit": [
+   "Ermite",
+   "Vous avez les capacités de tous les Marginaux. [-0 ou -1 Marginal]"
+  ],
+  "butler": [
+   "Majordome",
+   "Chaque nuit, choisissez un joueur (sauf vous-même). Le lendemain, vous pouvez voter uniquement si ce joueur vote."
+  ],
+  "goon": [
+   "Gros bras",
+   "Chaque nuit, le premier joueur à vous choisir avec sa capacité est ivre jusqu’au crépuscule. Vous devenez de son alignement."
+  ],
+  "ogre": [
+   "Ogre",
+   "Lors de votre première nuit, choisissez un joueur (sauf vous-même) : vous devenez de son alignement (sans le connaître) même ivre ou empoisonné."
+  ],
+  "lunatic": [
+   "Lunatique",
+   "Vous pensez que vous êtes un Démon. Le Démon sait qui vous êtes et qui vous choisissez la nuit."
+  ],
+  "drunk": [
+   "Ivrogne",
+   "Vous ne savez pas que vous êtes l’Ivrogne. Vous pensez que vous êtes un Villageois."
+  ],
+  "tinker": [
+   "Bricoleur",
+   "Vous pourriez mourir à tout moment."
+  ],
+  "recluse": [
+   "Recluse",
+   "Vous pourriez apparaître comme maléfique et comme Sbire ou Démon, même morte."
+  ],
+  "golem": [
+   "Golem",
+   "Vous pouvez faire une seule nomination dans la partie. Quand vous le faites, si le nommé n’est pas le Démon, il meurt."
+  ],
+  "sweetheart": [
+   "Dulcinée",
+   "Lorsque vous mourez, 1 joueur est désormais ivre."
+  ],
+  "plaguedoctor": [
+   "Docteur de peste",
+   "Lorsque vous mourez, le Conteur gagne une capacité de Sbire."
+  ],
+  "klutz": [
+   "Maladroit",
+   "Lorsque vous apprenez que vous êtes mort, choisissez publiquement 1 joueur en vie. S’il est maléfique, votre équipe perd."
+  ],
+  "moonchild": [
+   "Sélénite",
+   "Lorsque vous apprenez que vous êtes morte, choisissez publiquement 1 joueur en vie. Cette nuit, si c’était un joueur bon, il meurt."
+  ],
+  "saint": [
+   "Saint",
+   "Si vous mourez par exécution, votre équipe perd."
+  ],
+  "barber": [
+   "Barbier",
+   "Si vous êtes mort dans la journée ou cette nuit, le Démon peut choisir 2 joueurs (mais pas un autre Démon) qui échangent alors leur rôle."
+  ],
+  "hatter": [
+   "Chapelier",
+   "Si vous êtes mort ce jour ou cette nuit, les Sbires et Démons peuvent choisir de nouveaux rôles de Sbire et Démon."
+  ],
+  "mutant": [
+   "Bête de foire",
+   "Si vous vous montrez « fou » d’être un Marginal, vous pourriez être exécuté."
+  ],
+  "politician": [
+   "Politicien",
+   "Si vous êtes le plus responsable de la défaite de votre équipe, changez d’alignement et gagnez (même mort)."
+  ],
+  "zealot": [
+   "Zélote",
+   "S’il y a au moins 5 joueurs en vie, vous devez voter pour chaque nomination."
+  ],
+  "damsel": [
+   "Demoiselle",
+   "Tous les Sbires savent qu’une Demoiselle est en jeu. Si un Sbire devine publiquement votre rôle (1 essai), votre équipe perd."
+  ],
+  "snitch": [
+   "Balance",
+   "Chaque Sbire reçoit 3 bluffs."
+  ],
+  "heretic": [
+   "Hérétique",
+   "Quiconque gagne, perd, et quiconque perd, gagne, même si vous êtes mort."
+  ],
+  "puzzlemaster": [
+   "Maître des puzzles",
+   "Un joueur est ivre, même si vous mourez. Si vous devinez qui c’est (1 essai), apprenez quel joueur est le Démon. (Si erreur, recevez une fausse info.)"
+  ],
+  "mezepheles": [
+   "Mezepheles",
+   "Lors de votre première nuit, vous apprenez un mot secret. Le premier joueur bon qui dit ce mot devient maléfique cette nuit."
+  ],
+  "godfather": [
+   "Parrain",
+   "Lors de votre première nuit, vous apprenez quels Marginaux sont en jeu. Si un Marginal meurt dans la journée, choisissez un joueur cette nuit : il meurt. [-1 ou +1 Marginal]"
+  ],
+  "poisoner": [
+   "Empoisonneur",
+   "Chaque nuit, choisissez un joueur. Il est empoisonné cette nuit et le jour suivant."
+  ],
+  "devilsadvocate": [
+   "Avocat du diable",
+   "Chaque nuit, choisissez un joueur en vie (différent de la nuit précédente) : s’il est exécuté le lendemain, il ne meurt pas."
+  ],
+  "spy": [
+   "Espionne",
+   "Chaque nuit, vous voyez le Grimoire. Vous pourriez apparaître comme bonne et comme Villageois ou Marginal, même morte."
+  ],
+  "harpy": [
+   "Harpie",
+   "Chaque nuit, choisissez 2 joueurs : le lendemain, le premier joueur est fou que le deuxième est maléfique, ou l’un des deux ou les deux pourraient mourir."
+  ],
+  "witch": [
+   "Sorcière",
+   "Chaque nuit, choisissez un joueur : s’il nomme quelqu’un le lendemain, il meurt. S’il ne reste que 3 joueurs en vie, vous perdez cette capacité."
+  ],
+  "cerenovus": [
+   "Cerenovus",
+   "Chaque nuit, choisissez un joueur et un rôle bon : le lendemain, il doit être «fou» d’être ce rôle. Sinon, il pourrait être exécuté."
+  ],
+  "fearmonger": [
+   "Tourmenteur",
+   "Chaque nuit, choisissez un joueur : si vous le nommez et l’exécutez, son équipe perd. Tous les joueurs savent si vous choisissez un nouveau joueur."
+  ],
+  "pithag": [
+   "Guenaude",
+   "Chaque nuit*, choisissez un joueur et le rôle qu’il devient (s’il n’est pas en jeu). Si un Démon naît de cette façon, les morts de cette nuit sont arbitraires."
+  ],
+  "psychopath": [
+   "Psychopathe",
+   "Chaque jour, avant les nominations, vous pouvez choisir publiquement un joueur : il meurt. Si exécuté, vous mourez uniquement si vous perdez au chifoumi."
+  ],
+  "assassin": [
+   "Assassin",
+   "Une fois par partie, la nuit*, choisissez un joueur : il meurt, même s’il ne peut normalement pas mourir."
+  ],
+  "wizard": [
+   "Mage",
+   "Une fois par partie, choisissez de faire un vœu. S’il est exaucé, vous pourriez en payer le prix et un indice à son sujet pourrait être donné."
+  ],
+  "widow": [
+   "Veuve",
+   "Lors de votre première nuit, regardez le Grimoire et choisissez un joueur : il est empoisonné. 1 joueur bon sait qu’une Veuve est en jeu."
+  ],
+  "xaan": [
+   "Xaan",
+   "La nuit X, tous les Villageois sont empoisonnés jusqu’au crépuscule. [X Marginaux]"
+  ],
+  "marionette": [
+   "Marionnette",
+   "Vous pensez que vous êtes un rôle bon. Le Démon sait qui vous êtes. [Vous êtes voisin du Démon]"
+  ],
+  "wraith": [
+   "Spectre",
+   "Vous pouvez choisir d’ouvrir les yeux la nuit. Vous vous réveillez en même temps que les autres joueurs maléfiques."
+  ],
+  "summoner": [
+   "Invocatrice",
+   "Recevez 3 bluffs. La troisième nuit, choisissez qui devient un Démon maléfique de votre choix. [Aucun Démon]"
+  ],
+  "eviltwin": [
+   "Jumelle maléfique",
+   "Vous et un joueur d’alignement opposé vous connaissez mutuellement. Si le joueur bon est exécuté, le Mal gagne. Le Bien ne peut pas gagner si vous restez tous les deux en vie."
+  ],
+  "goblin": [
+   "Gobelin",
+   "Si vous affirmez publiquement être le Gobelin quand vous êtes nommé, puis êtes exécuté ce jour-là, votre équipe gagne."
+  ],
+  "boomdandy": [
+   "Boumdandy",
+   "Si vous êtes exécuté, tous, sauf 3, meurent. Après un décompte de 10 à 0, le joueur le plus désigné par les joueurs meurt."
+  ],
+  "mastermind": [
+   "Conspirateur",
+   "Si le Démon meurt par exécution (mettant fin à la partie), vous jouez 1 jour de plus. Si un joueur est exécuté ce jour-là, son équipe perd."
+  ],
+  "scarletwoman": [
+   "Femme écarlate",
+   "S’il y a au moins 5 joueurs en vie et que le Démon meurt, vous devenez le Démon. (Les Voyageurs ne comptent pas.)"
+  ],
+  "vizier": [
+   "Vizir",
+   "Votre rôle est connu de tous. Vous ne pouvez pas mourir dans la journée. Si le Bien a voté, vous pouvez exécuter immédiatement."
+  ],
+  "organgrinder": [
+   "Organiste de rue",
+   "Les joueurs gardent les yeux fermés lors des votes et leur décompte est secret. Chaque nuit, choisissez si vous êtes ivre jusqu’au crépuscule."
+  ],
+  "boffin": [
+   "Laborantin",
+   "Le Démon (même ivre ou empoisonné) a la capacité d’un rôle bon pas en jeu. Vous savez tous les deux lequel."
+  ],
+  "baron": [
+   "Baron",
+   "Il y a deux Marginaux supplémentaires en jeu. [+2 Marginaux]"
+  ],
+  "yaggababble": [
+   "Yaggablabla",
+   "Lors de votre première nuit, vous apprenez une phrase secrète. Pour chaque fois que vous l’aurez dite publiquement en journée, un joueur pourrait mourir."
+  ],
+  "pukka": [
+   "Pukka",
+   "Chaque nuit, choisissez un joueur : il est empoisonné. Le joueur précédemment empoisonné meurt, puis devient sain."
+  ],
+  "lilmonsta": [
+   "Timonstre",
+   "Chaque nuit, les Sbires choisissent qui garde le Timonstre et « est le Démon ». Chaque nuit*, un joueur pourrait mourir. [+1 Sbire]"
+  ],
+  "nodashii": [
+   "No Dashii",
+   "Chaque nuit*, choisissez un joueur : il meurt. Vos 2 Villageois voisins sont empoisonnés."
+  ],
+  "imp": [
+   "Diablotin",
+   "Chaque nuit *, choisissez un joueur : il meurt. Si vous vous tuez de cette façon, un Sbire devient le Diablotin."
+  ],
+  "shabaloth": [
+   "Shabaloth",
+   "Chaque nuit*, choisissez 2 joueurs : ils meurent. Un joueur mort que vous avez choisi lors de la nuit précédente pourrait être recraché."
+  ],
+  "ojo": [
+   "Ojo",
+   "Chaque nuit*, choisissez un rôle : il meurt. S’il n’est pas en jeu, le Conteur choisit qui meurt."
+  ],
+  "kazali": [
+   "Kazali",
+   "Chaque nuit*, choisissez un joueur : il meurt. [Vous choisissez quels joueurs sont quels Sbires. -? +? Marginaux]"
+  ],
+  "po": [
+   "Po",
+   "Chaque nuit*, vous pouvez choisir un joueur : il meurt. Si votre dernier choix était « personne », choisissez 3 joueurs cette nuit."
+  ],
+  "zombuul": [
+   "Zombuul",
+   "Chaque nuit*, si personne n’est mort dans la journée, choisissez un joueur : il meurt. La première fois que vous mourez, vous restez en vie, mais apparaissez comme mort."
+  ],
+  "vigormortis": [
+   "Vigormortis",
+   "Chaque nuit*, choisissez un joueur : il meurt. Les Sbires que vous tuez gardent leur capacité et empoisonnent 1 Villageois voisin. [-1 Marginal]"
+  ],
+  "vortox": [
+   "Vortox",
+   "Chaque nuit*, choisissez un joueur : il meurt. Les capacités des Villageois donnent de fausses informations. Chaque jour, si personne n’est exécuté, le Mal gagne."
+  ],
+  "legion": [
+   "Légion",
+   "Chaque nuit*, un joueur pourrait mourir. Toute exécution échoue si seul le Mal a voté. Vous apparaissez aussi comme Sbire. [La majorité des joueurs sont Légion]"
+  ],
+  "fanggu": [
+   "Fang Gu",
+   "Chaque nuit*, choisissez un joueur : il meurt. Le premier Marginal tué ainsi devient un Fang Gu maléfique et vous mourez à sa place. [+1 Marginal]"
+  ],
+  "lordoftyphon": [
+   "Seigneur de Typhon",
+   "Chaque nuit*, choisissez un joueur : il meurt. [Les maléfiques forment une ligne. Vous êtes au milieu. +1 Sbire. -? à +? Marginaux]"
+  ],
+  "lleech": [
+   "Parasyte",
+   "Chaque nuit*, choisissez un joueur : il meurt. Lors de votre première nuit, choisissez un joueur : il est empoisonné. Par la suite, vous mourez si et seulement si il est mort."
+  ],
+  "alhadikhia": [
+   "Al-Hadikhia",
+   "Chaque nuit*, vous pouvez choisir 3 joueurs (le Conteur les annonce) : chacun choisit en secret la vie ou la mort, mais s’ils vivent tous, tous meurent."
+  ],
+  "riot": [
+   "Émeute",
+   "Le jour 3, les Sbires deviennent Émeute et les nommés meurent mais nomment immédiatement, et obligatoirement, un joueur en vie."
+  ],
+  "leviathan": [
+   "Léviathan",
+   "Si plus d’un joueur bon est exécuté, le Mal gagne. Tous les joueurs savent que vous êtes en jeu. Après le jour 5, le Mal gagne."
+  ],
+  "thief": [
+   "Voleuse",
+   "Chaque nuit, choisissez un joueur (sauf vous-même) : son vote compte en négatif le lendemain."
+  ],
+  "bureaucrat": [
+   "Bureaucrate",
+   "Chaque nuit, choisissez un joueur (sauf vous-même) : son vote compte comme 3 votes le lendemain."
+  ],
+  "barista": [
+   "Barista",
+   "Chaque nuit, jusqu’au crépuscule, 1) un joueur devient sobre, sain et obtient de vraies infos, ou 2) sa capacité fonctionne deux fois. Il apprend lequel des 2 effets il a reçu."
+  ],
+  "harlot": [
+   "Galante",
+   "Chaque nuit*, choisissez un joueur en vie : s’il est d’accord, vous apprenez son rôle, mais vous pourriez mourir tous les deux."
+  ],
+  "butcher": [
+   "Boucher",
+   "Chaque jour, après la première exécution, vous pouvez à nouveau nommer un joueur."
+  ],
+  "cacklejack": [
+   "Déphasé",
+   "Chaque jour, choisissez un joueur : un joueur différent change de rôle cette nuit."
+  ],
+  "gunslinger": [
+   "Franc-tireur",
+   "Chaque jour, après le décompte du 1er vote, vous pouvez choisir un joueur qui a voté : il meurt."
+  ],
+  "matron": [
+   "Matrone",
+   "Chaque jour, vous pouvez choisir jusqu’à 3 groupes de 2 joueurs pour échanger de place. Les joueurs ne peuvent pas quitter leur chaise pour parler en privé."
+  ],
+  "gangster": [
+   "Gangster",
+   "Une fois par jour, vous pouvez choisir de tuer un voisin en vie, si votre autre voisin en vie est d’accord."
+  ],
+  "bonecollector": [
+   "Collecteur d’os",
+   "Une fois par partie, la nuit*, choisissez un joueur mort : il regagne sa capacité jusqu’au crépuscule."
+  ],
+  "judge": [
+   "Juge",
+   "Une fois par partie, si un autre joueur nomme quelqu’un, vous pouvez choisir de forcer le succès ou l’échec de l’exécution."
+  ],
+  "apprentice": [
+   "Apprenti",
+   "Lors de votre première nuit, vous gagnez une capacité de Villageois (si bon) ou une capacité de Sbire (si maléfique)."
+  ],
+  "beggar": [
+   "Mendiant",
+   "Vous devez utiliser un jeton de vote pour voter. Si un joueur mort vous donne le sien, vous apprenez son alignement. Vous êtes sobre et sain."
+  ],
+  "deviant": [
+   "Déviant",
+   "Si vous avez été drôle ce jour, vous ne pouvez pas mourir par exil."
+  ],
+  "scapegoat": [
+   "Bouc émissaire",
+   "Si un joueur de votre alignement est exécuté, vous pourriez être exécuté à sa place."
+  ],
+  "gnome": [
+   "Gnome",
+   "Lors de votre arrivée en jeu, tous les joueurs apprennent un joueur de votre alignement. Vous pouvez choisir de tuer quiconque le nomme."
+  ],
+  "bishop": [
+   "Évêque",
+   "Seul le Conteur peut nommer des joueurs. Au moins 1 joueur d'alignement opposé doit être nommé chaque jour."
+  ],
+  "voudon": [
+   "Voudon",
+   "Seuls vous et les morts pouvez voter. Ils n’ont pas besoin de jeton de vote pour cela. La majorité n’est pas requise."
+  ],
+  "angel": [
+   "Ange",
+   "Quelque chose de terrible pourrait arriver à quiconque est le plus responsable de la mort d’un nouveau joueur."
+  ],
+  "buddhist": [
+   "Bouddhiste",
+   "Pendant les 2 premières minutes de chaque jour, les vétérans ne peuvent pas parler."
+  ],
+  "deusexfiasco": [
+   "Deus ex Fiasco",
+   "Au moins une fois par partie, le Conteur va faire une erreur, la corriger, puis l’admettre publiquement."
+  ],
+  "djinn": [
+   "Djinn",
+   "Utilisez la règle spéciale du Djinn. Tous les joueurs connaissent cette règle."
+  ],
+  "doomsayer": [
+   "Messager de malheur",
+   "Si au moins 4 joueurs sont en vie, chaque joueur en vie peut publiquement choisir (une fois par partie) qu’un joueur de son propre alignement meurt."
+  ],
+  "duchess": [
+   "Duchesse",
+   "Chaque jour, 3 joueurs peuvent choisir de vous rendre visite. La nuit*, chaque visiteur apprend combien de visiteurs sont maléfiques, mais l’un d’entre eux reçoit une fausse information."
+  ],
+  "ferryman": [
+   "Passeur",
+   "Le dernier jour, tous les joueurs morts regagnent leur jeton de vote."
+  ],
+  "fibbin": [
+   "Taquin",
+   "Une fois par partie, 1 joueur bon pourrait recevoir une information incorrecte."
+  ],
+  "fiddler": [
+   "Violoniste",
+   "Une fois par partie, le Démon choisit secrètement un adversaire : tous les joueurs choisissent lequel de ces 2 joueurs gagne."
+  ],
+  "hellslibrarian": [
+   "Bibliothécaire de l’enfer",
+   "Quelque chose de terrible pourrait arriver à quiconque parle alors que le Conteur a demandé le silence."
+  ],
+  "revolutionary": [
+   "Révolutionnaire",
+   "Les joueurs savent que 2 joueurs voisins sont du même alignement. Une fois par partie, l’un d’eux apparaît sous une fausse identité."
+  ],
+  "sentinel": [
+   "Sentinelle",
+   "Il pourrait y avoir 1 Marginal supplémentaire ou 1 de moins en jeu."
+  ],
+  "spiritofivory": [
+   "Esprit d’ivoire",
+   "Il ne peut pas y avoir plus d’un joueur maléfique supplémentaire."
+  ],
+  "toymaker": [
+   "Bibelotier",
+   "Le Démon peut choisir de ne pas attaquer et doit faire cela au moins une fois par partie. Les joueurs maléfiques reçoivent normalement leurs infos de départ."
+  ],
+  "bigwig": [
+   "Gros bonnet",
+   "Chaque joueur nommé choisit un joueur : jusqu’au vote, seul ce joueur peut parler et il est « fou » que le joueur nommé est bon. Sinon, il pourrait mourir."
+  ],
+  "bootlegger": [
+   "Contrebandier",
+   "Ce script contient des rôles ou des règles maison."
+  ],
+  "gardener": [
+   "Jardinier",
+   "Le Conteur assigne les rôles de tous les joueurs."
+  ],
+  "godofug": [
+   "Dieu Ug",
+   "Un chapeau Ug. Quand porter chapeau Ug, on doit parler un son à la fois mais voter deux fois. Si échec, passe chapeau Ug."
+  ],
+  "hindu": [
+   "Hindou",
+   "Les 4 premiers joueurs à mourir sont immédiatement réincarnés en Voyageurs du même alignement."
+  ],
+  "knaves": [
+   "Valets",
+   "Il y a 2 Conteurs : l’un ment et l’autre dit la vérité. Une fois par partie, au crépuscule, ils peuvent échanger."
+  ],
+  "pope": [
+   "Pape",
+   "Plusieurs joueurs peuvent avoir les mêmes rôles bons. Des rôles bons en jeu peuvent également être des bluffs."
+  ],
+  "stormcatcher": [
+   "Chasseur d’orages",
+   "Annoncez un rôle bon. Si en jeu, il ne peut mourir que par exécution, mais les maléfiques apprennent qui c’est."
+  ],
+  "tor": [
+   "Tor",
+   "Les joueurs ne connaissent ni leur rôle ni leur alignement. Ils les apprennent lorsqu'ils meurent."
+  ],
+  "ventriloquist": [
+   "Ventriloque",
+   "Si un joueur est fou d'être un nouveau rôle durant sa nomination, il pourrait ne pas mourir s'il est exécuté aujourd'hui."
+  ],
+  "zenomancer": [
+   "Zénomancien",
+   "Un ou plusieurs joueurs ont chacun un objectif. Lorsqu’un joueur atteint le sien, il apprend une vraie info."
+  ]
+ },
+ "reminders": {
+  "2nd": "2nd",
+  "3attacks": "3 attaques",
+  "3votes": "3 votes",
+  "abnormal": "Anormal",
+  "abouttodie": "Sur le point de mourir",
+  "actstwice": "Agit deux fois",
+  "aligned": "Aligné",
+  "alive": "En vie",
+  "amigo": "Amigo",
+  "cannotdie": "Ne peut pas mourir",
+  "chosen": "Choisi",
+  "claimed": "Annonce faite",
+  "correct": "Correct",
+  "cursed": "Maudit",
+  "day1": "Jour 1",
+  "day2": "Jour 2",
+  "day3": "Jour 3",
+  "day4": "Jour 4",
+  "day5": "Jour 5",
+  "dead": "Mort",
+  "demonnotvoted": "Le Démon n’a pas voté",
+  "demonvoted": "Le Démon a voté",
+  "diedtoday": "Mort aujourd’hui",
+  "doesntkill": "Ne tue pas",
+  "drunk": "Ivre",
+  "drunk1": "Ivre 1",
+  "drunk2": "Ivre 2",
+  "drunk3": "Ivre 3",
+  "everyoneisdrunk": "Tout le monde est ivre",
+  "evil": "Maléfique",
+  "evilwakes": "Le Mal s’éveille",
+  "falseinfo": "Fausse info",
+  "fauxpaw": "Patte bol",
+  "fear": "Peur",
+  "finalnightnoattack": "Dernière nuit : Aucune attaque",
+  "friend": "Ami",
+  "goal": "Objectif",
+  "good": "Bon",
+  "goodplayerexecuted": "Joueur bon exécuté",
+  "grandchild": "Petit-enfant",
+  "guessused": "Essai utilisé",
+  "haircutstonight": "Cette nuit, on rase gratis",
+  "hasability": "A une capacité",
+  "hat": "Chapeau",
+  "isthealchemist": "Est l’Alchimiste",
+  "istheapprentice": "Est l’Apprenti",
+  "isthedemon": "Est le Démon",
+  "isthedrunk": "Est l’Ivrogne",
+  "isthemarionette": "Est la Marionnette",
+  "isthephilosopher": "Est le Philosophe",
+  "know": "Appris",
+  "lunch": "Miam",
+  "mad": "Fou",
+  "master": "Maître",
+  "maynotnominate": "Ne peut pas nominer",
+  "minion": "Sbire",
+  "minionnominated": "Les Sbires ont nominé",
+  "minionsnotnominated": "Les Sbires n’ont pas nominé",
+  "negativevote": "Vote négatif",
+  "night1": "Nuit 1",
+  "night2": "Nuit 2",
+  "night3": "Nuit 3",
+  "noability": "Sans capacité",
+  "nominateevil": "Nommer joueur maléfique",
+  "nominategood": "Nommer joueur bon",
+  "nomoreevil": "Maléfiques au maximum",
+  "notme": "Pas moi",
+  "once": "Une fois",
+  "outsider": "Marginal",
+  "poisoned": "Empoisonné",
+  "protected": "En sécurité",
+  "redherring": "Leurre",
+  "registerfalsely": "Fausse apparence ?",
+  "safe": "En sécurité",
+  "soberhealthy": "Sobre et sain",
+  "somethingbad": "Pénalité",
+  "stormcaught": "En sécurité",
+  "storytellerability": "Capacité du Conteur",
+  "survivesexecution": "Survit à l’exécution",
+  "teapartytonight": "Ce soir, on prend le thé",
+  "townsfolk": "Villageois",
+  "turnsevil": "Devient maléfique",
+  "twin": "Jumelle",
+  "visitor": "Visiteur",
+  "whoopsie": "Oups",
+  "wrong": "Fausse piste"
+ },
+ "jinxes": {
+  "alchemist-boffin": "Si l’Alchimiste a la capacité du Laborantin, l’Alchimiste n’apprend pas quelle capacité possède le Démon.",
+  "alchemist-marionette": "Un Alchimiste-Marionnette n’a pas la capacité de Marionnette et une Marionnette est en jeu.",
+  "alchemist-mastermind": "Un Alchimiste-Conspirateur n’a pas la capacité de Conspirateur et le Conspirateur n’est pas en jeu.",
+  "alchemist-organgrinder": "Si l’Alchimiste a la capacité de l’Organiste de rue, l’Organiste de rue est en jeu. Si les deux sont sobres, ils sont tous les deux ivres.",
+  "alchemist-spy": "Un Alchimiste-Espionne n’a pas la capacité d’Espionne et une Espionne est en jeu. Après chaque exécution, un Alchimiste-Espionne vivant peut publiquement désigner un joueur vivant comme étant l’Espionne. Si c’est correct, le Démon doit choisir l’Espionne cette nuit.",
+  "alchemist-summoner": "L’Alchimiste-Invocatrice ne reçoit pas de bluffs et choisit quel Démon mais pas quel joueur. S’il meurt avant cela, le Mal gagne. [Pas de Démon]",
+  "alchemist-widow": "Un Alchimiste-Veuve n’a pas la capacité de Veuve et une Veuve est en jeu. Après chaque exécution, un Alchimiste-Veuve vivant peut publiquement désigner un joueur vivant comme étant la Veuve. Si c’est correct, le Démon doit choisir la Veuve cette nuit.",
+  "alchemist-wraith": "Un Alchimiste-Spectre n’a pas la capacité de Spectre et un Spectre est en jeu. Après chaque exécution, un Alchimiste-Spectre vivant peut publiquement désigner un joueur vivant comme étant le Spectre. Si c’est correct, le Démon doit choisir le Spectre cette nuit.",
+  "alhadikhia-mastermind": "Si l’Al-Hadikhia meurt par exécution et que le Conspirateur est vivant, l’Al-Hadikhia choisit 3 joueurs bons cette nuit : si les 3 choisissent de vivre, le Mal gagne. Sinon, l’équipe du Bien gagne.",
+  "alhadikhia-princess": "Si la Princesse a nommé et fait exécuter un joueur lors de son premier jour, personne ne meurt à cause de l’Al-Hadikhia cette nuit.",
+  "alhadikhia-scarletwoman": "S’il devait y avoir deux Démons, dont l’un serait la Femme écarlate, la Femme écarlate redevient la Femme écarlate.",
+  "alsaahir-vizier": "Le Conteur ne déclare pas que le Vizir est en jeu.",
+  "atheist-riot": "Pendant une émeute, si le Conteur est nommé, les joueurs votent. S’il est «sur le point de mourir», la partie se termine. Sinon, le Conteur nomme à nouveau.",
+  "balloonist-marionette": "Si la Marionnette pense être l’Aéronaute, un Marginal a pu être ajouté lors de la mise en place.",
+  "banshee-leviathan": "Chaque nuit*, le Léviathan choisit un joueur bon vivant (différent des nuits précédentes) : une Banshee choisie meurt et obtient sa capacité.",
+  "banshee-riot": "Chaque nuit*, l’Émeute choisit un joueur bon en vie (différent des nuits précédentes) : une Banshee choisie meurt et obtient sa capacité.",
+  "banshee-vortox": "Si le Vortox tue la Banshee, tous les joueurs apprennent que la Banshee est morte.",
+  "baron-heretic": "Un seul rôle affecté par ce jinx peut être en jeu.",
+  "baron-plaguedoctor": "Si le Conteur devait obtenir la capacité du Baron, jusqu’à deux joueurs deviennent Marginal.",
+  "boffin-cultleader": "Si le Démon a la capacité du Chef de secte, il ne peut pas devenir bon à cause de cette capacité.",
+  "boffin-drunk": "Le Démon ne peut pas avoir la capacité de l’Ivrogne.",
+  "boffin-goon": "Si le Démon a la capacité de Gros bras, il ne peut pas devenir bon à cause de cette capacité.",
+  "boffin-heretic": "Le Démon ne peut pas avoir la capacité de l’Hérétique.",
+  "boffin-ogre": "Le Démon ne peut pas avoir la capacité de l’Ogre.",
+  "boffin-politician": "Le Démon ne peut pas avoir la capacité de Politicien.",
+  "boffin-villageidiot": "S’il y a un jeton disponible, le Laborantin peut donner au Démon la capacité d’Idiot du village.",
+  "boomdandy-plaguedoctor": "Si le Conteur devait obtenir la capacité du Boumdandy, un joueur devient le Boumdandy.",
+  "bountyhunter-kazali": "Si le Kazali transforme le Chasseur de primes en Sbire, aucun Villageois maléfique n’est créé.",
+  "bountyhunter-philosopher": "Si le Philosophe obtient la capacité du Chasseur de primes, un Villageois pourrait devenir maléfique.",
+  "butler-cannibal": "Si le Cannibale obtient la capacité de Majordome, le Cannibale l’apprend.",
+  "butler-organgrinder": "Si l’Organiste de rue force un vote les yeux fermés, le Majordome peut lever la main pour voter, mais son vote ne compte que si son maître a aussi voté.",
+  "cannibal-juggler": "Si le Jongleur fait ses prédictions lors de son premier jour et meurt par exécution, cette nuit, le Cannibale vivant apprend combien de prédictions étaient correctes.",
+  "cannibal-princess": "Si le Cannibale a nommé, fait exécuter et tué la Princesse aujourd’hui, le Démon ne tue pas cette nuit.",
+  "cannibal-zealot": "Si le Cannibale obtient la capacité du Zélote, le Cannibale l’apprend.",
+  "cerenovus-goblin": "Le Cerenovus peut choisir de rendre un joueur «fou» qu’il est le Gobelin.",
+  "chambermaid-mathematician": "La Femme de chambre peut détecter si le Mathématicien se réveillera cette nuit.",
+  "clockmaker-summoner": "L’Invocatrice est considérée comme le Démon pour l’Horloger.",
+  "courtier-summoner": "Si l’Invocatrice vivante n’a pas de capacité, le Conteur possède la capacité de l’Invocatrice.",
+  "courtier-vizier": "Si le Vizir perd sa capacité, il l’apprend et ne peut pas mourir pendant la journée.",
+  "cultleader-pithag": "Si la Guenaude transforme un joueur maléfique en Chef de secte, celui-ci ne peut pas devenir bon à cause de sa propre capacité.",
+  "damsel-pithag": "Si la Guenaude crée une Demoiselle, le Conteur choisit quel joueur c'est.",
+  "damsel-spy": "Si l’Espionne est (ou a été) en jeu, la Demoiselle est empoisonnée.",
+  "damsel-widow": "Si la Veuve est (ou a été) en jeu, la Demoiselle est empoisonnée.",
+  "drunk-mathematician": "Le Mathématicien apprend si la capacité de l’Ivrogne a donné une fausse information ou n’a pas fonctionné correctement.",
+  "engineer-legion": "Si la Légion est créée, tous les joueurs maléfiques deviennent Légion. Si la Légion est en jeu, l’Ingénieur commence en le sachant mais n’a pas de capacité.",
+  "engineer-summoner": "Si l’Invocatrice vivante est retirée du jeu, le Conteur possède la capacité de l’Invocatrice.",
+  "eviltwin-plaguedoctor": "Si le Conteur devait obtenir la capacité de la Jumelle maléfique, un joueur devient la Jumelle maléfique.",
+  "exorcist-leviathan": "Si le Léviathan nomme et fait exécuter le joueur choisi par l’Exorciste, le l’équipe du Bien gagne.",
+  "exorcist-riot": "Si l’Émeute nomme et fait exécuter le joueur choisi par l’Exorciste, l’équipe du Bien gagne.",
+  "exorcist-yaggababble": "Si l’Exorciste choisit le Yaggablabla, le Yaggablabla ne tue pas cette nuit.",
+  "fanggu-scarletwoman": "S’il devait y avoir deux Démons, dont l’un serait la Femme écarlate, la Femme écarlate reste la Femme écarlate.",
+  "farmer-leviathan": "Chaque nuit*, le Léviathan choisit un joueur bon vivant (différent des nuits précédentes) : une Fermière choisie utilise sa capacité mais ne meurt pas.",
+  "farmer-riot": "Chaque nuit*, l’Émeute choisit un joueur bon vivant (différent des nuits précédentes) : une Fermière choisie utilise sa capacité mais ne meurt pas.",
+  "fearmonger-plaguedoctor": "Si le Conteur devait obtenir la capacité du Tourmenteur, un Sbire l’obtient et l’apprend.",
+  "fearmonger-vizier": "Le Vizir se réveille avec le Tourmenteur, apprend qui il choisit et ne peut pas exécuter immédiatement ce joueur.",
+  "goblin-plaguedoctor": "Si le Conteur devait obtenir la capacité de Gobelin, un Sbire l’obtient et l’apprend.",
+  "godfather-heretic": "Un seul rôle affecté par ce jinx peut être en jeu.",
+  "goon-pithag": "Si la Guenaude transforme un joueur maléfique en Gros bras, celui-ci ne peut pas devenir bon à cause de sa propre capacité.",
+  "grandmother-leviathan": "Si le Léviathan est en jeu et que le Petit-enfant de la Grand-mère meurt par exécution, l’équipe du Mal gagne.",
+  "grandmother-riot": "Si l’Émeute est en jeu et que le Petit-enfant de la Grand-mère meurt par exécution, l’équipe du Mal gagne.",
+  "hatter-legion": "Si une Légion est créée, tous les joueurs maléfiques deviennent Légion. Si la Légion est en jeu, le Chapelier n’a pas de capacité.",
+  "hatter-leviathan": "Le Léviathan ne peut pas entrer en jeu après le jour 5.",
+  "hatter-lilmonsta": "Si le Chapelier meurt et que le Démon choisit Timonstre, il choisit aussi quel Sbire il devient.",
+  "hatter-summoner": "Si l’Invocatrice crée un second Démon vivant, les morts cette nuit sont arbitraires.",
+  "heretic-lleech": "Un seul rôle affecté par ce jinx peut être en jeu.",
+  "heretic-pithag": "Un seul rôle affecté par ce jinx peut être en jeu.",
+  "heretic-spy": "Un seul rôle affecté par ce jinx peut être en jeu.",
+  "heretic-widow": "Un seul rôle affecté par ce jinx peut être en jeu.",
+  "huntsman-marionette": "Si la Marionnette pense être le Chasseur, la Demoiselle a été ajoutée lors de la mise en place.",
+  "innkeeper-leviathan": "Si le Léviathan nomme et fait exécuter un joueur protégé par l’Aubergiste, l’équipe du Bien gagne.",
+  "innkeeper-riot": "Si l’Émeute nomme et fait exécuter un joueur protégé par l’Aubergiste, l’équipe du Bien gagne.",
+  "investigator-vizier": "Le Conteur ne déclare pas que le Vizir est en jeu.",
+  "kazali-marionette": "S’il devait y avoir une Marionnette en jeu, elle entre en jeu après le Démon et doit commencer en étant sa voisine.",
+  "kazali-summoner": "Si l’Invocatrice crée un second Démon vivant, les morts cette nuit sont arbitraires.",
+  "king-leviathan": "Si le Léviathan est en jeu et qu’au moins un joueur est mort, le Roi apprend chaque nuit un rôle vivant.",
+  "king-riot": "Si l’Émeute est en jeu et qu’au moins un joueur est mort, le Roi apprend chaque nuit un rôle vivant.",
+  "legion-magician": "Si le Magicien est en jeu, pendant l’étape d’info du Démon, les Légions se réveillent en groupes séparés. Chaque groupe apprend quels joueurs sont bons, mais n’apprend pas qui est le Magicien.",
+  "legion-minstrel": "Si un joueur Légion est mort par exécution aujourd’hui, la Légion garde sa capacité, mais le Ménestrel pourrait apprendre qu’il s'agit d'une Légion.",
+  "legion-politician": "Le Politicien pourrait s’enregistrer comme maléfique pour la Légion.",
+  "legion-preacher": "Si le Prédicateur choisit Légion, la Légion conserve sa capacité, mais le Prédicateur pourrait apprendre que la Légion est en jeu.",
+  "legion-summoner": "Si Légion est invoquée, tous les joueurs maléfiques deviennent Légion.",
+  "legion-zealot": "Le Zélote pourrait être considéré comme maléfique par Légion.",
+  "leviathan-mayor": "Si le Léviathan et le Maire sont vivants au jour 5 et qu’aucune exécution n’a lieu, l’équipe du Bien gagne.",
+  "leviathan-monk": "Si le Léviathan nomme et fait exécuter un joueur protégé par le Moine, l’équipe du Bien gagne.",
+  "leviathan-pithag": "Le Léviathan ne peut pas entrer en jeu après le jour 5.",
+  "leviathan-ravenkeeper": "Chaque nuit*, le Léviathan choisit un joueur vivant (différent des nuits précédentes) : une Corneille choisie utilise sa capacité mais ne meurt pas.",
+  "leviathan-sage": "Chaque nuit*, le Léviathan choisit un joueur bon vivant (différent des nuits précédentes) : un Sage choisi utilise sa capacité mais ne meurt pas.",
+  "leviathan-soldier": "Si le Léviathan nomme et fait exécuter le Soldat, l’équipe du Bien gagne.",
+  "lilmonsta-magician": "Si le Magicien est vivant, le Conteur choisit quel Sbire garde le Timonstre.",
+  "lilmonsta-marionette": "S’il devait y avoir une Marionnette en jeu, elle entre en jeu après le Démon et doit commencer en étant sa voisine.",
+  "lilmonsta-poppygrower": "Si le Timonstre et le Planteur de pavot sont vivants, les Sbires se réveillent un par un, jusqu’à ce que l’un d’eux choisisse de prendre le jeton Timonstre.",
+  "lilmonsta-psychopath": "Si le Psychopathe garde le Timonstre, il meurt lorsqu’il est exécuté.",
+  "lilmonsta-scarletwoman": "Si le Timonstre meurt alors qu’il reste 5 joueurs ou plus en vie, la Femme écarlate garde le Timonstre pour le reste de la partie.",
+  "lilmonsta-vizier": "Si le Vizir garde le Timonstre, il meurt lorsqu’il est exécuté.",
+  "lleech-mastermind": "Si le Conspirateur est vivant et que l’hôte du Parasyte meurt par exécution, le Parasyte survit mais perd sa capacité.",
+  "lleech-slayer": "Si la Pourfendeuse tue l’hôte du Parasyte, l’hôte meurt.",
+  "lordoftyphon-summoner": "Si un Seigneur de Typhon est invoqué, il doit être voisin d’un Sbire et son autre voisin devient un Sbire maléfique.",
+  "lunatic-mathematician": "Le Mathématicien apprend si le Lunatique attaque un joueur différent de celui attaqué par le vrai Démon.",
+  "magician-marionette": "Si le Magicien est en vie, le Démon ne sait pas lequel de ses voisins est la Marionnette.",
+  "magician-spy": "Lorsque l’Espionne voit le Grimoire, les jetons de rôle du Démon et du Magicien sont retirés.",
+  "magician-vizier": "Si le Vizir est en jeu, le Magicien n’a pas de capacité mais est immunisé contre la capacité du Vizir.",
+  "magician-widow": "Lorsque la Veuve voit le Grimoire, les jetons de rôle du Démon et du Magicien sont retirés.",
+  "magician-wraith": "Après chaque exécution, le Magicien vivant peut publiquement désigner un joueur vivant comme étant le Spectre. Si c’est correct, le Démon doit choisir le Spectre cette nuit.",
+  "marionette-mathematician": "Le Mathématicien apprend si la capacité de la Marionnette a donné une fausse information ou n’a pas fonctionné correctement.",
+  "marionette-plaguedoctor": "Si le Conteur devait obtenir la capacité de la Marionnette, l’un des voisins bons du Démon devient la Marionnette.",
+  "marionette-summoner": "S’il devait y avoir une Marionnette en jeu, elle entre en jeu après le Démon et doit commencer en étant sa voisine.",
+  "mastermind-vigormortis": "Un Conspirateur qui possède sa capacité la conserve si le Vigormortis meurt.",
+  "mayor-riot": "Le Maire peut choisir d’arrêter l’émeute. S’il le fait alors qu’il ne reste qu’un seul joueur Émeute en vie, l’équipe du Bien gagne. Sinon, le Mal gagne.",
+  "monk-riot": "Si l’Émeute nomme et fait exécuter un joueur protégé par le Moine, le camp du bien gagne.",
+  "ogre-pithag": "Si la Guenaude transforme un joueur maléfique en Ogre, celui-ci ne peut pas devenir bon à cause de sa propre capacité.",
+  "ogre-recluse": "Si la Recluse est considérée comme maléfique pour l’Ogre, l’Ogre apprend qu’il est maléfique.",
+  "ogre-spy": "L’Espionne est considérée comme maléfique pour l’Ogre.",
+  "pithag-politician": "Si la Guenaude transforme un joueur maléfique en Politicien, celui-ci ne peut pas devenir bon à cause de sa propre capacité.",
+  "pithag-summoner": "Si l’Invocatrice crée un second Démon vivant, les morts cette nuit sont arbitraires.",
+  "pithag-villageidiot": "S’il y a un jeton disponible, la Guenaude peut créer un Idiot du village supplémentaire. Dans ce cas, l’Idiot du village ivre peut changer.",
+  "plaguedoctor-scarletwoman": "Si le Conteur devait obtenir la capacité de la Femme écarlate, un Sbire l’obtient et l’apprend.",
+  "plaguedoctor-spy": "Si le Conteur devait obtenir la capacité de l’Espionne, un Sbire l’obtient et l’apprend.",
+  "plaguedoctor-wraith": "Si le Conteur devait obtenir la capacité de Spectre, un Sbire l’obtient et l’apprend.",
+  "politician-vizier": "Le Politicien peut être considéré comme maléfique pour le Vizir.",
+  "poppygrower-spy": "Si le Planteur de pavot possède sa capacité, l’Espionne ne voit pas le Grimoire.",
+  "poppygrower-summoner": "Si le Planteur de pavot est vivant lors de la 3e nuit, l’Invocatrice choisit quel Démon entre en jeu mais pas quel joueur.",
+  "poppygrower-widow": "Si le Planteur de pavot possède sa capacité, la Veuve ne voit pas le Grimoire.",
+  "preacher-summoner": "Si l’Invocatrice vivante n’a pas de capacité, le Conteur possède la capacité de l’Invocatrice.",
+  "preacher-vizier": "Si le Vizir perd sa capacité, il l’apprend et ne peut pas mourir pendant la journée.",
+  "pukka-summoner": "L’Invocatrice peut invoquer un Pukka lors de la 2e nuit au lieu de la 3e.",
+  "ravenkeeper-riot": "Chaque nuit*, l’Émeute choisit un joueur bon vivant (différent des nuits précédentes) : une Corneille choisie utilise sa capacité mais ne meurt pas.",
+  "recluse-sage": "La Recluse pourrait être considérée comme le Démon pour le Sage.",
+  "riot-sage": "Chaque nuit*, l’Émeute choisit un joueur bon vivant (différent des nuits précédentes) : un Sage choisi utilise sa capacité mais ne meurt pas.",
+  "riot-soldier": "Si l’Émeute nomme et fait exécuter le Soldat, l’équipe du Bien gagne.",
+  "summoner-zombuul": "Si l’Invocatrice invoque un joueur mort en tant que Zombuul, le Zombuul est déjà «mort une fois».",
+  "vizier-zealot": "Le Zélote pourrait être considéré comme maléfique pour le Vizir."
+ }
+}

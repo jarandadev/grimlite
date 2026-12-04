@@ -1,0 +1,949 @@
+{
+ "roles": {
+  "steward": [
+   "Administrador",
+   "Empiezas sabiendo un jugador bueno."
+  ],
+  "knight": [
+   "Caballero",
+   "Empiezas sabiendo 2 jugadores que no son el Demonio."
+  ],
+  "chef": [
+   "Chef",
+   "Empiezas sabiendo cuántas parejas de jugadores malvados hay."
+  ],
+  "noble": [
+   "Noble",
+   "Empiezas sabiendo 3 jugadores, uno y solo uno es malvado."
+  ],
+  "investigator": [
+   "Investigador",
+   "Empiezas sabiendo que 1 de 2 jugadores es un Esbirro en particular."
+  ],
+  "washerwoman": [
+   "Lavandera",
+   "Empiezas sabiendo que uno de cada 2 jugadores es un Aldeano en particular."
+  ],
+  "clockmaker": [
+   "Relojero",
+   "Empiezas sabiendo cuántos pasos hay desde el Demonio hasta su esbirro más cercano."
+  ],
+  "grandmother": [
+   "Abuela",
+   "Empiezas a conocer a un jugador bueno y a su personaje. Si el Demonio los mata, tú también mueres."
+  ],
+  "librarian": [
+   "Bibliotecario",
+   "Empiezas sabiendo que uno de dos jugadores es un Forastero en particular. (O que hay cero en juego.)"
+  ],
+  "shugenja": [
+   "Shugenja",
+   "Empiezas sabiendo si tu jugador malvado más cercano está en sentido horario o antihorario. Si es equidistante, esta información es arbitraria."
+  ],
+  "pixie": [
+   "Duende",
+   "Empiezas sabiendo un Aldeano en juego. Si estás loco creyendo que eres ese personaje, obtienes su habilidad cuando muere."
+  ],
+  "bountyhunter": [
+   "Cazarrecompensas",
+   "Empiezas sabiendo 1 jugador malvado. Si ese jugador muere, descubres 1 jugador malvado esta noche. [1 Aldeano es malvado]"
+  ],
+  "empath": [
+   "Empático",
+   "Cada noche, aprendes cuántos de tus dos vecinos vivos son malvados."
+  ],
+  "highpriestess": [
+   "Suma Sacerdotisa",
+   "Cada noche, aprende con qué jugador el Narrador cree que deberías hablar más."
+  ],
+  "sailor": [
+   "Marinero",
+   "Cada noche, elige un jugador vivo: o tú o él está borracho hasta el anochecer. No puedes morir."
+  ],
+  "balloonist": [
+   "Aeronauta",
+   "Cada noche, conoces a un jugador de un tipo de personaje diferente al de anoche. [+0 o +1 Forastero]"
+  ],
+  "general": [
+   "General",
+   "Cada noche, aprendes qué alineamiento cree el Narrador que es el ganador: el bien, el mal o ninguno."
+  ],
+  "preacher": [
+   "Predicador",
+   "Cada noche, elige un jugador: un Esbirro, si es elegido, aprende esto. Todos los Esbirros elegidos no tienen habilidad."
+  ],
+  "chambermaid": [
+   "Sirvienta",
+   "Cada noche, elige 2 jugadores vivos (no a ti mismo): aprendes cuántos se han despertado esta noche debido a su habilidad."
+  ],
+  "villageidiot": [
+   "Tonto del Pueblo",
+   "Cada noche, elige un jugador: aprendes su alineamiento. [+0 a +2 Tontos del Pueblo. Uno de los extras está borracho]"
+  ],
+  "snakecharmer": [
+   "Encantador de Serpientes",
+   "Cada noche, elige un jugador vivo: un Demonio elegido intercambia personajes y alineamiento contigo y luego es envenenado."
+  ],
+  "mathematician": [
+   "Matemático",
+   "Cada noche, aprendes cuántos jugadores han funcionado las habilidades de forma anormal (desde el amanecer) debido a la habilidad de otro personaje."
+  ],
+  "king": [
+   "Rey",
+   "Cada noche, si los muertos igualan o superan en número a los vivos, aprendes un personaje vivo. El Demonio sabe que eres el Rey."
+  ],
+  "dreamer": [
+   "Soñador",
+   "Cada noche, elige un jugador (no a ti mismo ni los Viajeros): aprendes 1 personaje bueno y 1 malvado, uno de los cuales es correcto."
+  ],
+  "fortuneteller": [
+   "Pitonisa",
+   "Cada noche, elige a 2 jugadores: aprendes si alguno es un Demonio. Hay un jugador bueno que para ti es percibido como un Demonio."
+  ],
+  "cultleader": [
+   "Líder del Culto",
+   "Cada noche, te conviertes en el alineamiento de un vecino vivo. Si todos los jugadores buenos eligen unirse a tu culto, tu equipo gana."
+  ],
+  "flowergirl": [
+   "Florista",
+   "Cada noche*, aprendes si un Demonio votó hoy."
+  ],
+  "towncrier": [
+   "Pregonero",
+   "Cada noche*, aprendes si un Esbirro ha sido nominado hoy."
+  ],
+  "oracle": [
+   "Oráculo",
+   "Cada noche*, aprendes cuántos jugadores muertos son malvados."
+  ],
+  "undertaker": [
+   "Enterrador",
+   "Cada noche*, aprendes qué personaje ha muerto por ejecución hoy."
+  ],
+  "innkeeper": [
+   "Posadero",
+   "Cada noche*, elige 2 jugadores: no pueden morir esta noche, pero 1 está borracho hasta el anochecer."
+  ],
+  "monk": [
+   "Monje",
+   "Cada noche*, elige un jugador (no tú mismo): esta noche está a salvo del Demonio."
+  ],
+  "gambler": [
+   "Tahúr",
+   "Cada noche*, elige un jugador y adivina su personaje: si fallas, mueres."
+  ],
+  "acrobat": [
+   "Acróbata",
+   "Cada noche*, elige un jugador: si lo está, se emborracha o se envenena esta noche, mueres."
+  ],
+  "exorcist": [
+   "Exorcista",
+   "Cada noche*, elige un jugador (diferente al de la noche anterior): el Demonio, si es elegido, aprende quién eres y no despierta esta noche."
+  ],
+  "lycanthrope": [
+   "Licántropo",
+   "Cada noche*, elige un jugador vivo. Si es bueno, muere y el Demonio no mata esta noche. Un jugador bueno es percibido como malvado."
+  ],
+  "gossip": [
+   "Chismoso",
+   "Cada día puedes hacer una declaración pública. Esta noche, si fuera cierto, un jugador muere."
+  ],
+  "savant": [
+   "Erudito",
+   "Cada día puedes visitar al Narrador para aprender 2 cosas en privado: 1 es cierta y 1 es falsa."
+  ],
+  "alsaahir": [
+   "Alsaahir",
+   "Cada día, si adivinas públicamente qué jugadores son Esbirro(s) y cuáles son Demonio(s), el bien gana."
+  ],
+  "engineer": [
+   "Ingeniero",
+   "Una vez por partida, por la noche, elige qué Esbirro o qué Demonio está en juego."
+  ],
+  "nightwatchman": [
+   "Vigilante Nocturno",
+   "Una vez por partida, por la noche, elige un jugador: aprende que eres el Vigilante Nocturno."
+  ],
+  "courtier": [
+   "Cortesano",
+   "Una vez por partida, por la noche, elige un personaje: se emborracha durante 3 noches y 3 días."
+  ],
+  "seamstress": [
+   "Costurera",
+   "Una vez por partida, por la noche, elige a 2 jugadores (no a ti mismo): descubres si tienen el mismo alineamiento."
+  ],
+  "philosopher": [
+   "Filósofo",
+   "Una vez por partida, por la noche, elige un personaje bueno: adquiere esa habilidad. Si este personaje está en juego, está borracho."
+  ],
+  "huntsman": [
+   "Cazador",
+   "Una vez por partida, por la noche, elige un jugador vivo: la Doncella, si es elegida, se convierte en una Aldeana que no está en juego. [+la Doncella]"
+  ],
+  "professor": [
+   "Profesor",
+   "Una vez por partida, por la noche*, elige un jugador muerto: si es un Aldeano, resucita."
+  ],
+  "artist": [
+   "Artista",
+   "Una vez por partida, durante el día, pregunta en privado al Narrador cualquier pregunta de sí o no."
+  ],
+  "slayer": [
+   "Exterminador",
+   "Una vez por partida, durante el día, elige públicamente a un jugador: si es el Demonio, muere."
+  ],
+  "fisherman": [
+   "Pescador",
+   "Una vez por partida, durante el día, visita al Narrador para recibir consejos que ayuden a tu equipo a ganar."
+  ],
+  "princess": [
+   "Princesa",
+   "En tu primer día, si nominas y ejecutas a un jugador, el Demonio no mata esta noche."
+  ],
+  "juggler": [
+   "Malabarista",
+   "En tu primer día, adivina públicamente hasta 5 personajes de jugadores. Esa noche, aprendes cuántos acertaste."
+  ],
+  "soldier": [
+   "Soldado",
+   "Estás a salvo del Demonio."
+  ],
+  "alchemist": [
+   "Alquimista",
+   "Tienes una habilidad de Esbirro. Al usar esto, el Narrador puede pedirte que elijas de otra manera."
+  ],
+  "cannibal": [
+   "Caníbal",
+   "Tienes la habilidad del ejecutado recientemente. Si es malvado, serás envenenado hasta que un jugador bueno muera por ejecución."
+  ],
+  "amnesiac": [
+   "Amnésico",
+   "No sabes cuál es tu habilidad. Cada día, adivina en privado qué es: aprendes lo preciso que eres."
+  ],
+  "farmer": [
+   "Granjero",
+   "Cuando mueres por la noche, un jugador bueno vivo se convierte en granjero."
+  ],
+  "minstrel": [
+   "Juglar",
+   "Cuando un Esbirro muere por ejecución, todos los demás jugadores (excepto los Viajeros) están borrachos hasta el anochecer de mañana."
+  ],
+  "ravenkeeper": [
+   "Guardián de Cuervos",
+   "Si mueres por la noche, te despiertan para elegir un jugador: aprendes su personaje."
+  ],
+  "sage": [
+   "Sabio",
+   "Si el Demonio te mata, aprendes que es uno de entre dos jugadores."
+  ],
+  "choirboy": [
+   "Monaguillo",
+   "Si el Demonio mata al Rey, aprendes qué jugador es el Demonio. [+el Rey]"
+  ],
+  "banshee": [
+   "Banshee",
+   "Si el Demonio te mata, todos los jugadores aprenden esto. A partir de ahora, podéis nominar dos veces al día y votar dos veces por nominación."
+  ],
+  "tealady": [
+   "Dama del té",
+   "Si tus dos vecinos vivos son buenos, no pueden morir."
+  ],
+  "mayor": [
+   "Alcalde",
+   "Si solo 3 jugadores viven y no se produce ninguna ejecución, tu equipo gana. Si mueres por la noche, puede que otro jugador muera en su lugar."
+  ],
+  "fool": [
+   "Bufón",
+   "La primera vez que mueres, no lo haces."
+  ],
+  "virgin": [
+   "Virgen",
+   "La primera vez que seas nominado, si quien nomina es un Aldeano, es ejecutado inmediatamente."
+  ],
+  "magician": [
+   "Mago",
+   "El Demonio piensa que eres un Esbirro. Los Esbirros piensan que eres un Demonio."
+  ],
+  "poppygrower": [
+   "Cultivador de amapolas",
+   "Los Esbirros y Demonios no se conocen. Si mueres, esa noche descubren quiénes son los demás."
+  ],
+  "pacifist": [
+   "Pacifista",
+   "Los jugadores buenos ejecutados podrían no morir."
+  ],
+  "atheist": [
+   "Ateo",
+   "El Narrador puede romper las reglas del juego, y si se ejecuta, gana el bien, incluso si estás muerto. [Sin personajes malvados]"
+  ],
+  "hermit": [
+   "Ermitaño",
+   "Tienes todas las habilidades de Forastero. [-0 o -1 Forastero]"
+  ],
+  "butler": [
+   "Mayordomo",
+   "Cada noche, elige un jugador (no a ti mismo): mañana solo podrás votar si él también vota."
+  ],
+  "goon": [
+   "Matón",
+   "Cada noche, el primer jugador que te elija con su habilidad se emborracha hasta el anochecer. Te conviertes en su alineamiento."
+  ],
+  "ogre": [
+   "Ogro",
+   "En tu primera noche, elige un jugador (no a ti mismo): te conviertes en su alineamiento (no sabes cuál) aunque estés borracho o envenenado."
+  ],
+  "lunatic": [
+   "Lunático",
+   "Crees que eres un Demonio, pero no lo eres. El Demonio sabe quién eres y a quién eliges por la noche."
+  ],
+  "drunk": [
+   "Borracho",
+   "No sabes que eres el Borracho. Piensas que eres un Aldeano, pero no lo eres."
+  ],
+  "tinker": [
+   "Manitas",
+   "Podrías morir en cualquier momento."
+  ],
+  "recluse": [
+   "Recluso",
+   "Podrías registrarte como malvado y como un Esbirro o Demonio, incluso si estás muerto."
+  ],
+  "golem": [
+   "Gólem",
+   "Solo puedes nominar una vez por partida. Cuando lo hagas, si el nominado no es el Demonio, muere."
+  ],
+  "sweetheart": [
+   "Adorable",
+   "Cuando mueras, 1 jugador está borracho a partir de ahora."
+  ],
+  "plaguedoctor": [
+   "Médico de la Peste",
+   "Cuando mueres, el Narrador obtiene una habilidad de Esbirro."
+  ],
+  "klutz": [
+   "Patoso",
+   "Cuando sepas que has muerto, elige públicamente a 1 jugador vivo: si es malvado, tu equipo pierde."
+  ],
+  "moonchild": [
+   "Niña de la luna",
+   "Cuando sepas que has muerto, elige públicamente a un jugador vivo. Esta noche, si era un jugador bueno, muere."
+  ],
+  "saint": [
+   "Santo",
+   "Si mueres por ejecución, tu equipo pierde."
+  ],
+  "barber": [
+   "Barbero",
+   "Si mueres hoy o esta noche, el Demonio puede elegir a 2 jugadores (no otro Demonio) para intercambiar personajes."
+  ],
+  "hatter": [
+   "Sombrerero",
+   "Si mueres hoy o esta noche, los jugadores Esbirro y Demonio pueden elegir ser nuevos personajes Esbirro y Demonio."
+  ],
+  "mutant": [
+   "Mutante",
+   "Si estás loco por ser un Forastero, podrías ser ejecutado."
+  ],
+  "politician": [
+   "Político",
+   "Si fueras el jugador con mayor responsabilidad en que tu equipo pierda, cambias de alineamiento y ganas, incluso si mueres."
+  ],
+  "zealot": [
+   "Intransigente",
+   "Si hay 5 o más jugadores vivos, debes votar por cada nominación."
+  ],
+  "damsel": [
+   "Doncella",
+   "Todos los Esbirros saben que hay una Doncella en juego. Si un Esbirro te adivina públicamente (una vez), tu equipo pierde."
+  ],
+  "snitch": [
+   "Chivato",
+   "Cada Esbirro tiene 3 faroles."
+  ],
+  "heretic": [
+   "Hereje",
+   "Quien gane, pierde y quien pierda, gana, aunque estés muerto."
+  ],
+  "puzzlemaster": [
+   "Maestro del Enigma",
+   "1 jugador está borracho, incluso si mueres. Si adivinas (una vez) quién es, aprende quién es el jugador Demonio, pero si te equivocas, obtienes información falsa."
+  ],
+  "mezepheles": [
+   "Mezepheles",
+   "Empiezas sabiendo una palabra secreta. El primer jugador bueno en decir esta palabra se convierte en malvado esa noche."
+  ],
+  "godfather": [
+   "Padrino",
+   "Empiezas sabiendo qué Forasteros están en juego. Si uno muere hoy, elige a un jugador esta noche: muere. [-1 o +1 Forastero]"
+  ],
+  "poisoner": [
+   "Envenenador",
+   "Cada noche, elige a un jugador: queda envenenado esta noche y durante el día siguiente."
+  ],
+  "devilsadvocate": [
+   "Abogado del Diablo",
+   "Cada noche, elige un jugador vivo (diferente a anoche): si se ejecuta mañana, no muere."
+  ],
+  "spy": [
+   "Espía",
+   "Cada noche, ves el Grimorio. Puedes ser percibido como bueno y como un Aldeano o un Forastero, incluso estando muerto."
+  ],
+  "harpy": [
+   "Harpía",
+   "Cada noche, elige 2 jugadores: mañana, el primer jugador se vuelve loco porque el segundo es malvado, o uno o ambos podrían morir."
+  ],
+  "witch": [
+   "Bruja",
+   "Cada noche, elige un jugador: si nomina mañana, muere. Si solo sobreviven 3 jugadores, pierdes esta habilidad."
+  ],
+  "cerenovus": [
+   "Cerenovus",
+   "Cada noche, elige un jugador y un personaje bueno: este personaje mañana está \"loco\", o podría ser ejecutado."
+  ],
+  "fearmonger": [
+   "Instigador",
+   "Cada noche, elige un jugador: si lo nominas y ejecutas, su equipo pierde. Todos los jugadores saben si eliges a un jugador nuevo."
+  ],
+  "pithag": [
+   "Pit-Hag",
+   "Cada noche*, elige un jugador y un personaje en el que se convierte (si no está en juego). Si se crea un Demonio, las muertes esta noche son arbitrarias."
+  ],
+  "psychopath": [
+   "Psicópata",
+   "Cada día, antes de las nominaciones, puedes elegir públicamente a un jugador: muere. Si te ejecutan, solo mueres si pierdes a Roshambo (Piedra-Papel-Tijeras)."
+  ],
+  "assassin": [
+   "Asesino",
+   "Una vez por partida, de noche*, elige un jugador: muere, aunque por alguna razón no pueda."
+  ],
+  "wizard": [
+   "Hechicero",
+   "Una vez por partida, elige pedir un deseo. Si se concede, podría tener un precio y dejar una pista sobre su naturaleza."
+  ],
+  "widow": [
+   "Viuda",
+   "En tu primera noche, mira el Grimorio y elige un jugador: está envenenado. Un jugador bueno sabe que hay una Viuda en juego."
+  ],
+  "xaan": [
+   "Xaan",
+   "En la noche X, todos los Aldeanos son envenenados hasta el anochecer. [X Forasteros]"
+  ],
+  "marionette": [
+   "Marioneta",
+   "Crees que eres un personaje bueno, pero no lo eres. El Demonio sabe quién eres. [Eres vecino del Demonio]"
+  ],
+  "wraith": [
+   "Espectro",
+   "Puedes elegir abrir los ojos por la noche. Te despiertas cuando lo hacen otros jugadores malvados."
+  ],
+  "summoner": [
+   "Invocador",
+   "Tienes 3 faroles. En la tercera noche, elige un jugador: se convierte en un Demonio malvado de tu elección. [Sin Demonio]"
+  ],
+  "eviltwin": [
+   "Gemela Malvada",
+   "Tú y un jugador de alineamiento opuesto os conocéis. Si el jugador bueno es ejecutado, gana el mal. El bien no puede ganar si ambos vivís."
+  ],
+  "goblin": [
+   "Goblin",
+   "Si públicamente afirmas ser el Goblin cuando eres nominado y eres ejecutado ese día, tu equipo gana."
+  ],
+  "boomdandy": [
+   "Explosivo",
+   "Si eres ejecutado, todos los jugadores menos 3 mueren. Después de una cuenta atrás de 10 a 1, el jugador con más jugadores apuntándole muere."
+  ],
+  "mastermind": [
+   "Mente Maestra",
+   "Si el Demonio muere por ejecución (terminando el juego), juega 1 día más. Si un jugador es ejecutado, su equipo pierde."
+  ],
+  "scarletwoman": [
+   "Mujer Escarlata",
+   "Si hay 5 o más jugadores vivos y el Demonio muere, te conviertes en el Demonio. (Los viajeros no cuentan.)"
+  ],
+  "vizier": [
+   "Visir",
+   "Todos los jugadores saben que eres el Visir. No puedes morir durante el día. Si un jugador bueno ha votado, puedes optar por ejecutar inmediatamente."
+  ],
+  "organgrinder": [
+   "Organillero",
+   "Todos los jugadores mantienen los ojos cerrados al votar y el recuento de votos es secreto. Cada noche, elige si estás borracho hasta el anochecer."
+  ],
+  "boffin": [
+   "Rata de Laboratorio",
+   "El Demonio (aunque esté borracho o envenenado) tiene una habilidad de personaje bueno que no está en juego. Ambos sabéis cuál."
+  ],
+  "baron": [
+   "Barón",
+   "Hay Forasteros extra en juego. [+2 Forasteros]"
+  ],
+  "yaggababble": [
+   "Yaggababble",
+   "Empiezas sabiendo una frase secreta. Por cada vez que la digas públicamente hoy, un jugador podría morir."
+  ],
+  "pukka": [
+   "Pukka",
+   "Cada noche, elige un jugador: está envenenado. El jugador previamente envenenado muere y luego se vuelve sano."
+  ],
+  "lilmonsta": [
+   "Pequeño Monstruo",
+   "Cada noche, los Esbirros eligen quién cuida a Pequeño Monstruo y \"es el Demonio\". Cada noche*, un jugador podría morir. [+1 Esbirro]"
+  ],
+  "nodashii": [
+   "No Dashii",
+   "Cada noche*, elige un jugador: muere. Tus dos vecinos Aldeanos están envenenados."
+  ],
+  "imp": [
+   "Diablillo",
+   "Cada noche*, elige un jugador: muere. Si te matas así, un Esbirro se convierte en el Diablillo."
+  ],
+  "shabaloth": [
+   "Shabaloth",
+   "Cada noche*, elige 2 jugadores: mueren. Un jugador muerto que elegiste anoche podría ser regurgitado."
+  ],
+  "ojo": [
+   "Ojo",
+   "Cada noche*, elige un personaje: muere. Si no está en juego, el Narrador elige quién muere."
+  ],
+  "kazali": [
+   "Kazali",
+   "Cada noche*, elige un jugador: muere. [Eliges qué jugadores son qué Esbirros. -? ¿a +? Forasteros]"
+  ],
+  "po": [
+   "Po",
+   "Cada noche*, puedes elegir un jugador: muere. Si no elegiste a nadie la noche anterior, elige 3 jugadores esta noche."
+  ],
+  "zombuul": [
+   "Zombuul",
+   "Cada noche*, si nadie ha muerto hoy, elige un jugador: muere. La primera vez que mueres, vives pero eres percibido como muerto."
+  ],
+  "vigormortis": [
+   "Vigormortis",
+   "Cada noche*, elige un jugador: muere. Los Esbirros que matas conservan su habilidad y envenenan al Aldeano vecino. [-1 Forastero]"
+  ],
+  "vortox": [
+   "Vortox",
+   "Cada noche*, elige un jugador: muere. Las habilidades de los Aldeanos proporcionan información falsa. Cada día, si nadie es ejecutado, el mal gana."
+  ],
+  "legion": [
+   "Legión",
+   "Cada noche*, un jugador podría morir. Las ejecuciones fracasan si solo votan los malos. También eres percibido como Esbirro. [La mayoría de los jugadores son Legión]"
+  ],
+  "fanggu": [
+   "Fang Gu",
+   "Cada noche*, elige un jugador: muere. El primer Forastero que esto mate se convierte en un Fang Gu malvado y tú mueres en su lugar. [+1 Forastero]"
+  ],
+  "lordoftyphon": [
+   "Señor de Typhon",
+   "Cada noche*, elige un jugador: muere. [Los personajes malvados están en fila. Estás en medio. +1 Esbirro. -? ¿a +? Forasteros]"
+  ],
+  "lleech": [
+   "Lleech",
+   "Cada noche*, elige un jugador: muere. Empiezas eligiendo a un jugador: está envenenado. Mueres si y solo si él está muerto."
+  ],
+  "alhadikhia": [
+   "Al-Hadikhia",
+   "Cada noche*, puedes elegir a 3 jugadores (todos los jugadores saben quién): cada uno elige silenciosamente vivir o morir, pero si todos viven, todos mueren."
+  ],
+  "riot": [
+   "Riot",
+   "El día 3, los Esbirros se convierten en Riot. Los jugadores nominados mueren, pero deben nominar inmediatamente a un jugador vivo. Esto es obligatorio."
+  ],
+  "leviathan": [
+   "Leviatán",
+   "Si se ejecuta a más de un jugador bueno, el mal gana. Todos los jugadores saben que estás en juego. Después del día 5, el mal gana."
+  ],
+  "thief": [
+   "Ladrón",
+   "Cada noche, elige un jugador (no a ti mismo): su voto cuenta negativamente mañana."
+  ],
+  "bureaucrat": [
+   "Burócrata",
+   "Cada noche elige 1 jugador (no a ti): su voto cuenta como 3 votos mañana."
+  ],
+  "barista": [
+   "Barista",
+   "Cada noche, hasta el anochecer, 1) un jugador se vuelve sobrio, sano y obtiene información real, o 2) su habilidad funciona dos veces. Aprenden cuáles."
+  ],
+  "harlot": [
+   "Meretriz",
+   "Cada noche*, elige un jugador vivo: si está de acuerdo, aprendes su carácter, pero ambos podríais morir."
+  ],
+  "butcher": [
+   "Carnicero",
+   "Cada día, después de la primera ejecución, podrás nominar de nuevo."
+  ],
+  "cacklejack": [
+   "Cascarrabias",
+   "Cada día, elige un jugador: un jugador diferente cambia de personaje esta noche."
+  ],
+  "gunslinger": [
+   "Pistolero",
+   "Cada día, después de contar el primer voto, puedes elegir a un jugador que haya votado: muere."
+  ],
+  "matron": [
+   "Institutriz",
+   "Cada día, puedes elegir hasta 3 grupos de 2 jugadores para intercambiar asiento. Los jugadores no pueden levantarse de sus asientos para hablar en privado."
+  ],
+  "gangster": [
+   "Gánster",
+   "Una vez al día, puedes elegir matar a un vecino vivo, si tu otro vecino vivo está de acuerdo."
+  ],
+  "bonecollector": [
+   "Coleccionista de Huesos",
+   "Una vez por partida, por la noche, elige 1 jugador muerto: vuelve a ganar su habilidad hasta el crepúsculo."
+  ],
+  "judge": [
+   "Juez",
+   "Una vez por partida, si otro jugador nomina, puedes elegir forzar que la ejecución actual pase o se suspenda."
+  ],
+  "apprentice": [
+   "Aprendiz",
+   "En tu primera noche, obtienes una habilidad de Aldeanos del pueblo (si es buena), o una habilidad de esbirro (si es malvada)."
+  ],
+  "beggar": [
+   "Mendigo",
+   "Debes usar una ficha de voto para votar. Si un jugador muerto te da la suya, aprendes su alineación. Estás sobrio y sano."
+  ],
+  "deviant": [
+   "Pervertido",
+   "Si hoy fueras gracioso, no puedes morir en el exilio."
+  ],
+  "scapegoat": [
+   "Chivo expiatorio",
+   "Si un jugador de tu alineamiento es ejecutado, podrías ser ejecutado tú en su lugar."
+  ],
+  "gnome": [
+   "Gnomo",
+   "Todos los jugadores empiezan a conocer a un jugador de tu alineamiento. Puedes elegir matar a cualquiera que los nomine."
+  ],
+  "bishop": [
+   "Obispo",
+   "Solo el Narrador puede nominar. Al menos un jugador rival debe ser nominado cada día."
+  ],
+  "voudon": [
+   "Voudon",
+   "Solo tú y los muertos podéis votar. No se necesita una ficha de voto para hacerlo. No se requiere una mayoría del 50%."
+  ],
+  "angel": [
+   "Ángel",
+   "Podría ocurrirle algo malo a quien sea más responsable de la muerte de un nuevo jugador."
+  ],
+  "buddhist": [
+   "Budista",
+   "En los primeros 2 minutos del día, los jugadores veteranos no pueden hablar."
+  ],
+  "deusexfiasco": [
+   "Deus ex Fiasco",
+   "Al menos una vez por juego, el Narrador cometerá un error, lo corregirá y lo admitirá públicamente."
+  ],
+  "djinn": [
+   "Djinn",
+   "Usa la regla especial del Djinn. Todos los jugadores saben lo que es."
+  ],
+  "doomsayer": [
+   "Agorero",
+   "Si viven 4 o más jugadores, cada jugador vivo puede elegir públicamente (una vez por partida) que muera un jugador de su misma alineación."
+  ],
+  "duchess": [
+   "Duquesa",
+   "Cada día, 3 jugadores pueden elegir visitarte. Por la noche*, cada visitante aprende cuántos visitantes son malvados, pero uno recibe información falsa."
+  ],
+  "ferryman": [
+   "Barquero",
+   "El último día, todos los jugadores muertos recuperan su ficha de voto."
+  ],
+  "fibbin": [
+   "Fibbin",
+   "Una vez por partida, 1 jugador bueno puede recibir información incorrecta."
+  ],
+  "fiddler": [
+   "Violinista",
+   "Una vez por partida, el Demonio elige en secreto a un jugador contrario: todos los jugadores eligen cuál de estos dos jugadores gana."
+  ],
+  "hellslibrarian": [
+   "Bibliotecario del Infierno",
+   "Algo malo puede ocurrir con quien hable cuando el Narrador pida silencio."
+  ],
+  "revolutionary": [
+   "Revolucionario",
+   "Se sabe que 2 jugadores vecinos tienen el mismo alineamiento. Una vez por partida, uno de ellos es percibido erróneamente."
+  ],
+  "sentinel": [
+   "Centinela",
+   "Puede que haya un Forastero extra o un Forastero menos en juego."
+  ],
+  "spiritofivory": [
+   "Espíritu de Marfil",
+   "No puede haber más de un jugador malvado extra."
+  ],
+  "toymaker": [
+   "Juguetero",
+   "El Demonio puede elegir no atacar y debe hacerlo al menos una vez por partida. Los jugadores malvados reciben información inicial normal."
+  ],
+  "bigwig": [
+   "Pez Gordo",
+   "Cada nominado elige a un jugador: hasta votar, solo él puede hablar y está loco porque el nominado es bueno o podría morir."
+  ],
+  "bootlegger": [
+   "Apócrifo",
+   "Este guion tiene personajes o reglas caseras."
+  ],
+  "gardener": [
+   "Jardinero",
+   "El Narrador asigna a uno o más personajes de los jugadores."
+  ],
+  "godofug": [
+   "Dios de Ug",
+   "Un sombrero Ug. Cuando llevar sombrero Ug, debes hablar un sonido cada vez, pero votas dos veces. Si fallar, pasar sombrero Ug."
+  ],
+  "hindu": [
+   "Hindú",
+   "Los primeros 4 jugadores en morir se reencarnan inmediatamente como Viajeros de la misma alineación."
+  ],
+  "knaves": [
+   "Pícaros",
+   "Hay 2 Narradores: uno miente y otro dice la verdad. Una vez por partida, en el crepúsculo, pueden cambiar."
+  ],
+  "pope": [
+   "Papa",
+   "Hay personajes buenos duplicados en juego. También podrían ser faroles."
+  ],
+  "stormcatcher": [
+   "Atrapatormentas",
+   "Nombra un personaje bueno. Si está en juego, solo puede morir por ejecución, pero los jugadores malvados descubren cuál es el jugador."
+  ],
+  "tor": [
+   "Tor",
+   "Los jugadores no conocen su personaje ni su alineamiento. Los aprenden cuando mueren."
+  ],
+  "ventriloquist": [
+   "Ventrílocuo",
+   "Si un jugador está loco creyendo que es un personaje nuevo durante su nominación, podría no morir si es ejecutado hoy."
+  ],
+  "zenomancer": [
+   "Zenomante",
+   "Uno o más jugadores tienen un objetivo cada uno. Cuando lo cumplen, ese jugador aprende una información verdadera."
+  ]
+ },
+ "reminders": {
+  "2nd": "Segundo",
+  "3attacks": "3 ataques",
+  "3votes": "3 votos",
+  "abnormal": "Anormal",
+  "abouttodie": "A punto de morir",
+  "actstwice": "Actúa dos veces",
+  "aligned": "Alineado",
+  "alive": "Vivo",
+  "amigo": "Amigo",
+  "cannotdie": "No puede morir",
+  "chosen": "Elegido",
+  "claimed": "Declarado",
+  "correct": "Correcto",
+  "cursed": "Maldito",
+  "day1": "Día 1",
+  "day2": "Día 2",
+  "day3": "Día 3",
+  "day4": "Día 4",
+  "day5": "Día 5",
+  "dead": "Muerto",
+  "demonnotvoted": "El Demonio no ha votado",
+  "demonvoted": "El Demonio ha votado",
+  "diedtoday": "Murió hoy",
+  "doesntkill": "No mata",
+  "drunk": "Borracho",
+  "drunk1": "Borracho 1",
+  "drunk2": "Borracho 2",
+  "drunk3": "Borracho 3",
+  "everyoneisdrunk": "Todos están borrachos",
+  "evil": "Malvado",
+  "evilwakes": "El mal despierta",
+  "falseinfo": "Información falsa",
+  "fauxpaw": "Falsa señal",
+  "fear": "Miedo",
+  "finalnightnoattack": "Noche final: sin ataque",
+  "friend": "Amigo",
+  "goal": "Objetivo",
+  "good": "Bueno",
+  "goodplayerexecuted": "Jugador bueno ejecutado",
+  "grandchild": "Nieto",
+  "guessused": "Conjetura usada",
+  "haircutstonight": "Cortes de pelo esta noche",
+  "hasability": "Tiene habilidad",
+  "hat": "Sombrero",
+  "isthealchemist": "Es el Alquimista",
+  "istheapprentice": "Es el Aprendiz",
+  "isthedemon": "Es el Demonio",
+  "isthedrunk": "Es el Borracho",
+  "isthemarionette": "Es la Marioneta",
+  "isthephilosopher": "Es el Filósofo",
+  "know": "Sabe",
+  "lunch": "Almuerzo",
+  "mad": "Loco",
+  "master": "Amo",
+  "maynotnominate": "No puede nominar",
+  "minion": "Esbirro",
+  "minionnominated": "Esbirro nominado",
+  "minionsnotnominated": "Esbirros no nominados",
+  "negativevote": "Voto negativo",
+  "night1": "Noche 1",
+  "night2": "Noche 2",
+  "night3": "Noche 3",
+  "noability": "Sin habilidad",
+  "nominateevil": "Nominar a un malvado",
+  "nominategood": "Nominar a un bueno",
+  "nomoreevil": "No quedan malvados",
+  "notme": "No soy yo",
+  "once": "Una vez",
+  "outsider": "Forastero",
+  "poisoned": "Envenenado",
+  "protected": "Protegido",
+  "redherring": "Pista falsa",
+  "registerfalsely": "¿Cuenta incorrectamente?",
+  "safe": "A salvo",
+  "soberhealthy": "Sobrio y sano",
+  "somethingbad": "Algo malo",
+  "stormcaught": "Atrapado por la tormenta",
+  "storytellerability": "Habilidad del Narrador",
+  "survivesexecution": "Sobrevive a la ejecución",
+  "teapartytonight": "Fiesta de té esta noche",
+  "townsfolk": "Aldeano",
+  "turnsevil": "Se vuelve malvado",
+  "twin": "Gemela",
+  "visitor": "Visitante",
+  "whoopsie": "Ups",
+  "wrong": "Incorrecto"
+ },
+ "jinxes": {
+  "alchemist-boffin": "Si el Alquimista tiene la habilidad Boffin, no aprende qué habilidad tiene el Demonio.",
+  "alchemist-marionette": "Una alquimista-marioneta no tiene habilidad de marioneta y la marioneta está en juego.",
+  "alchemist-mastermind": "Un Alquimista-Mente Maestra no tiene habilidad de Mente Maestra y la Mente Maestra no está en juego.",
+  "alchemist-organgrinder": "Si el Alquimista tiene la habilidad Organillero, el Organillero está en juego. Si ambos están sobrios, ambos están borrachos.",
+  "alchemist-spy": "Un Alquimista-Espía no tiene habilidad de Espía y un Espía está en juego. Tras cada ejecución, un Alquimista-Espía vivo puede adivinar públicamente a un jugador vivo como el Espía. Si es correcto, el Demonio debe elegir al Espía esta noche.",
+  "alchemist-summoner": "El Alquimista-Invocador no recibe faroles, y elige qué Demonio hay, pero no qué jugador lo es. Si mueren antes de que esto ocurra, el mal gana. [Sin Demonio]",
+  "alchemist-widow": "Una Viuda-Alquimista no tiene habilidad de Viuda y una Viuda está en juego. Tras cada ejecución, una Viuda-Alquimista viva puede adivinar públicamente a un jugador vivo como la Viuda. Si es correcto, el Demonio debe elegir a la Viuda esta noche.",
+  "alchemist-wraith": "Un Alquimista-Espectro no tiene la habilidad del Espectro y hay un Espectro en juego. Tras cada ejecución, un Alquimista-Espectro vivo puede adivinar públicamente qué jugador vivo es el Espectro. Si acierta, el Demonio debe elegir al Espectro esta noche.",
+  "alhadikhia-mastermind": "Si Al-Hadikhia muere por ejecución y la Mente Maestra está viva, Al-Hadikhia elige esta noche a 3 buenos jugadores: si los 3 deciden vivir, el mal gana. Si no, gana bien.",
+  "alhadikhia-princess": "Si la Princesa nomina y ejecuta a un jugador en su primer día, nadie muere ante la Al-Hadikhia esta noche.",
+  "alhadikhia-scarletwoman": "Si hubiera dos Demonios, uno de los cuales era la Mujer Escarlata, la Mujer Escarlata se convertiría de nuevo en la Mujer Escarlata.",
+  "alsaahir-vizier": "El Narrador no declara que el Visir está en juego.",
+  "atheist-riot": "Durante un Riot, si se nomina al Narrador, los jugadores votan. Si están \"a punto de morir\", el juego termina. Si no, vuelven a nominar.",
+  "balloonist-marionette": "Si la Marioneta cree que es el Aeronauta, puede que se haya añadido un Forastero durante la preparación.",
+  "banshee-leviathan": "Cada noche*, el Leviatán elige a un jugador bueno vivo (diferente a las noches anteriores): una Banshee elegida muere y obtiene su habilidad.",
+  "banshee-riot": "Cada noche*, Riot elige a un jugador bueno vivo (diferente a las noches anteriores): una Banshee elegida muere y obtiene su habilidad.",
+  "banshee-vortox": "Si el Vortox mata a la Banshee, todos los jugadores descubren que la Banshee ha muerto.",
+  "baron-heretic": "Solo puede estar en juego un personaje 1 personaje afectado por este jinx.",
+  "baron-plaguedoctor": "Si el Narrador consigue la habilidad de Barón, hasta dos jugadores se convierten en Forasteros.",
+  "boffin-cultleader": "Si el Demonio tiene la habilidad de Líder del culto, no puede volverse bueno gracias a esta habilidad.",
+  "boffin-drunk": "El Demonio no puede tener la habilidad de Borracho.",
+  "boffin-goon": "Si el Demonio tiene la habilidad del Goon, no puede volverse bueno gracias a esta habilidad.",
+  "boffin-heretic": "El Demonio no puede tener la habilidad de Hereje.",
+  "boffin-ogre": "El Demonio no puede tener la habilidad de Ogro.",
+  "boffin-politician": "El Demonio no puede tener la habilidad de Político.",
+  "boffin-villageidiot": "Si hay una ficha de repuesto, el Artífice puede darle al Demonio la habilidad de Tonto del Pueblo.",
+  "boomdandy-plaguedoctor": "Si el Narrador obtiene la habilidad Explosivo, un jugador se convierte en el Explosivo.",
+  "bountyhunter-kazali": "Si el Kazali convierte al Cazarrecompensas en un Esbirro, no se crea un Aldeano malvado.",
+  "bountyhunter-philosopher": "Si el Filósofo obtiene la habilidad del Cazarrecompensas, un Aldeano puede volverse malvado.",
+  "butler-cannibal": "Si el Caníbal adquiere la habilidad de mayordomo, el Caníbal aprende esto.",
+  "butler-organgrinder": "Si el organillero provoca votación con los ojos cerrados, el mayordomo puede levantar la mano para votar, pero su voto solo se cuenta si su amo también votó.",
+  "cannibal-juggler": "Si el Malabarista adivina el primer día y muere por ejecución, esta noche el Caníbal vivo aprende cuántas conjeturas acertó el Malabarista.",
+  "cannibal-princess": "Si el Caníbal nominó, ejecutó y mató a la Princesa hoy, el Demonio no matará esta noche.",
+  "cannibal-zealot": "Si el Caníbal adquiere la habilidad del Intransigente, el Caníbal aprende esto.",
+  "cerenovus-goblin": "El Cerenovus puede elegir enfadar a un jugador porque es el Goblin.",
+  "chambermaid-mathematician": "La Sirvienta puede detectar si el Matemático despertará esta noche.",
+  "clockmaker-summoner": "El Invocador es percibido como el Demonio ante el Relojero.",
+  "courtier-summoner": "Si el Invocador vivo no tiene habilidad, el Narrador tiene la habilidad de Invocador.",
+  "courtier-vizier": "Si el visir pierde su habilidad, aprende esto y no puede morir durante el día.",
+  "cultleader-pithag": "Si la Pit-Hag convierte a un jugador malvado en el Líder del Culto, no podrá volverse bueno por su propia habilidad.",
+  "damsel-pithag": "Si la Pit-Hag crea una Doncella, el Narrador elige qué jugador es.",
+  "damsel-spy": "Si el espía está (o ha estado) en juego, la Doncella es envenenada.",
+  "damsel-widow": "Si la Viuda está (o ha estado) en juego, la Doncella es envenenada.",
+  "drunk-mathematician": "El Matemático aprende si la habilidad del Borracho proporcionó información falsa o no funcionó correctamente.",
+  "engineer-legion": "Si se crea Legión, todos los jugadores malvados se convierten en Legión. Si Legion está en juego, el Ingeniero empieza a saberlo pero no tiene habilidad.",
+  "engineer-summoner": "Si el Invocador vivo es retirado del juego, el Narrador tiene la habilidad de Invocador.",
+  "eviltwin-plaguedoctor": "Si el Narrador obtiene la habilidad de Gemela Malvada, un jugador se convierte en la Gemela Malvada.",
+  "exorcist-leviathan": "Si el Leviatán nomina y ejecuta al jugador elegido por el Exorcista, gana el bien.",
+  "exorcist-riot": "Si Riot nomina y ejecuta al jugador elegido por el Exorcista, gana bien.",
+  "exorcist-yaggababble": "Si el Exorcista elige el Yaggababble, el Yaggababble no mata esta noche.",
+  "fanggu-scarletwoman": "Si hubiera dos Demonios, uno de los cuales era la Mujer Escarlata, la Mujer Escarlata sigue siendo la Mujer Escarlata.",
+  "farmer-leviathan": "Cada noche*, el Leviatán elige a un jugador bueno vivo (diferente a las noches anteriores): un Granjero elegido usa su habilidad, pero no muere.",
+  "farmer-riot": "Cada noche*, Riot elige a un jugador bueno vivo (diferente a las noches anteriores): un Granjero elegido usa su habilidad, pero no muere.",
+  "fearmonger-plaguedoctor": "Si el Narrador obtiene la habilidad de Instigador, un Esbirro la obtiene y aprende esto.",
+  "fearmonger-vizier": "El Visir se despierta con el Instigador, aprende a quién elige y no puede elegir ejecutar inmediatamente a ese jugador.",
+  "goblin-plaguedoctor": "Si el Narrador obtiene la habilidad de Goblin, un Esbirro la obtiene y aprende esto.",
+  "godfather-heretic": "Solo puede estar en juego un personaje maldito.",
+  "goon-pithag": "Si la Pit-Hag convierte a un jugador malvado en Goon, no podrá volverse bueno por su propia habilidad.",
+  "grandmother-leviathan": "Si el Leviatán está en juego y el nieto muere por ejecución, el mal gana.",
+  "grandmother-riot": "Si hay un Riot y el nieto muere por ejecución, el mal gana.",
+  "hatter-legion": "Si se crea Legión, todos los jugadores malvados se convierten en Legión. Si Legion está en juego, el Sombrerero no tiene habilidad.",
+  "hatter-leviathan": "El Leviatán no puede entrar en juego después del día 5.",
+  "hatter-lilmonsta": "Si el Sombrerero muere y el Demonio elige a Pequeño Monstruo, también elige a un Esbirro para convertirse.",
+  "hatter-summoner": "Si el Invocador crea un segundo Demonio vivo, las muertes esta noche son arbitrarias.",
+  "heretic-lleech": "Solo puede haber un personaje maldito (jinx) en juego.",
+  "heretic-pithag": "Solo puede haber un personaje maldito (jinx) en juego.",
+  "heretic-spy": "Solo puede haber un personaje maldito (jinx) en juego.",
+  "heretic-widow": "Solo puede estar en juego un personaje maldito (jinx).",
+  "huntsman-marionette": "Si la Marioneta cree que es el Cazador, se añadió una Doncella durante la preparación.",
+  "innkeeper-leviathan": "Si el Leviatán nomina y ejecuta a un jugador protegido por la Posadero, gana bien.",
+  "innkeeper-riot": "Si Riot nomina y ejecuta a un jugador protegido por la Posadero, gana bien.",
+  "investigator-vizier": "El Narrador no declara que el Visir está en juego.",
+  "kazali-marionette": "Si hay una Marioneta, entra en juego después del Demonio y debe empezar como su vecino.",
+  "kazali-summoner": "Si el Invocador crea un segundo Demonio vivo, las muertes esta noche son arbitrarias.",
+  "king-leviathan": "Si el Leviatán está en juego y al menos un jugador ha muerto, el Rey aprende un personaje vivo cada noche.",
+  "king-riot": "Si hay Riot en juego y al menos un jugador está muerto, el Rey aprende un personaje vivo cada noche.",
+  "legion-magician": "Si el Mago está en juego, durante el paso de información del Demonio, la Legión despierta en grupos separados. Cada grupo aprende qué jugadores son buenos, pero no aprende quién es el Mago.",
+  "legion-minstrel": "Si la Legión muere hoy por ejecución, la Legión conserva su habilidad, pero el Juglar podría descubrir que es la Legión.",
+  "legion-politician": "El político podría percibirse como malvado ante la Legión.",
+  "legion-preacher": "Si el Predicador elige Legión, la Legión conserva su habilidad, pero el Predicador podría descubrir que es Legión.",
+  "legion-summoner": "Si se invoca Legión, todos los jugadores malvados se convierten en Legión.",
+  "legion-zealot": "El Intransigente podría ser percibido como Legion.",
+  "leviathan-mayor": "Si el Leviatán y el alcalde están vivos en el día 5 y no se produce ninguna ejecución, gana el bien.",
+  "leviathan-monk": "Si el Leviatán nomina y ejecuta al jugador protegido por el monje, gana el bien.",
+  "leviathan-pithag": "El Leviatán no puede entrar en juego después del día 5.",
+  "leviathan-ravenkeeper": "Cada noche*, el Leviatán elige un jugador vivo (diferente a las noches anteriores): un Guardián de Cuervos elegido usa su habilidad, pero no muere.",
+  "leviathan-sage": "Cada noche*, el Leviatán elige un jugador bueno vivo (diferente a las noches anteriores): un Sabio elegido usa su habilidad, pero no muere.",
+  "leviathan-soldier": "Si el Leviatán nomina y ejecuta al Soldado, gana el bien.",
+  "lilmonsta-magician": "Si el Mago está vivo, el Narrador elige qué Esbirro cuida a Pequeño Monstruo.",
+  "lilmonsta-marionette": "Si hay una Marioneta en juego, entra en juego después del Demonio y debe empezar como su vecino.",
+  "lilmonsta-poppygrower": "Si Pequeño Monstruo y el Cultivador de Amapolas están vivos, los Esbirros despiertan uno a uno, hasta que uno de ellos decide quedarse con la ficha de Pequeño Monstruo.",
+  "lilmonsta-psychopath": "Si el psicópata está cuidando al Pequeño Monstruo, muere al ser ejecutado.",
+  "lilmonsta-scarletwoman": "Si Pequeño Monstruo muere con 5 o más jugadores vivos, la Mujer Escarlata cuidará a Pequeño Monstruo durante el resto de la partida.",
+  "lilmonsta-vizier": "Si el visir cuida a Pequeño Monstruo, muere al ser ejecutado.",
+  "lleech-mastermind": "Si Mente Maestra está vivo y el anfitrión Lleech muere por ejecución, el Lleech vive, pero pierde su habilidad.",
+  "lleech-slayer": "Si el Exterminador mata al anfitrión del Lleech, este muere.",
+  "lordoftyphon-summoner": "Si se invoca un Señor de Typhon, debe ser vecino de un Esbirro y su otro vecino se convierte en un Esbirro malvado.",
+  "lunatic-mathematician": "El Matemático aprende si el Lunático ataca a un jugador distinto del que atacó el Demonio real.",
+  "magician-marionette": "Si el Mago está vivo, el Demonio no sabe cuál es el vecino de la Marioneta.",
+  "magician-spy": "Cuando el espía ve el Grimorio, se retiran las fichas de personaje del Demonio y el Mago.",
+  "magician-vizier": "Si el visir está en juego, el mago no tiene habilidad pero es inmune a la habilidad del visir.",
+  "magician-widow": "Cuando la Viuda ve el Grimorio, se retiran las fichas de personaje del Demonio y el Mago.",
+  "magician-wraith": "Tras cada ejecución, el Mago vivo puede adivinar públicamente a un jugador vivo como el Espectro. Si es correcto, el Demonio debe elegir al Espectro esta noche.",
+  "marionette-mathematician": "El Matemático aprende si la habilidad de la Marioneta proporcionó información falsa o no funcionó correctamente.",
+  "marionette-plaguedoctor": "Si el Narrador obtuviera la habilidad de Marioneta, uno de los vecinos buenos del Demonio se convierte en la Marioneta.",
+  "marionette-summoner": "Si hay una Marioneta en juego, entra en juego después del Demonio y debe empezar como su vecino.",
+  "mastermind-vigormortis": "Un Mente Maestra que tiene su habilidad la mantiene si el Vigormortis muere.",
+  "mayor-riot": "El alcalde puede elegir detener el Riot. Si lo hacen cuando solo queda 1 Riot, gana bien. Si no, gana el mal.",
+  "monk-riot": "Si Riot nomina y ejecuta al jugador protegido por Monje, gana bien.",
+  "ogre-pithag": "Si la Pit-Hag convierte a un jugador malvado en el ogro, no puede volverse bueno debido a su propia habilidad.",
+  "ogre-recluse": "Si el Recluso se percibe como malvado ante el Ogro, el Ogro aprende que es malvado.",
+  "ogre-spy": "El espía es percibido como malvado ante el ogro.",
+  "pithag-politician": "Si la Pit-Hag convierte a un jugador malvado en el Político, no puede volverse bueno por su propia habilidad.",
+  "pithag-summoner": "Si el Invocador crea un segundo Demonio vivo, las muertes esta noche son arbitrarias.",
+  "pithag-villageidiot": "Si hay una ficha de repuesto, la Pit-Hag puede crear un Tonto del Pueblo extra. Si es así, el borracho tonto del pueblo podría cambiar.",
+  "plaguedoctor-scarletwoman": "Si el Narrador obtiene la habilidad de la Mujer Escarlata, un Esbirro la obtiene y aprende esto.",
+  "plaguedoctor-spy": "Si el Narrador obtiene la habilidad de Espía, un Esbirro la obtiene y aprende esto.",
+  "plaguedoctor-wraith": "Si el Narrador obtiene la habilidad Espectro, un Esbirro la obtiene y aprende esto.",
+  "politician-vizier": "El político podría percibirse como malvado ante el visir.",
+  "poppygrower-spy": "Si el cultivador de amapolas tiene su habilidad, el espía no ve el Grimorio.",
+  "poppygrower-summoner": "Si el Cultivador de Amapolas está vivo en la tercera noche, el Invocador elige qué Demonio, pero no cuál jugador.",
+  "poppygrower-widow": "Si el cultivador de amapola tiene su habilidad, la Viuda no ve el Grimorio.",
+  "preacher-summoner": "Si el invocador vivo no tiene habilidad, el Narrador tiene la habilidad de Invocador.",
+  "preacher-vizier": "Si el visir pierde su habilidad, aprende esto y no puede morir durante el día.",
+  "pukka-summoner": "El Invocador puede invocar a un Pukka la segunda noche en lugar de la tercera.",
+  "ravenkeeper-riot": "Cada noche*, Riot elige un jugador bueno vivo (diferente a las noches anteriores): un Guardián de Cuervos elegido usa su habilidad, pero no muere.",
+  "recluse-sage": "El recluso podría percibirse como el Demonio ante el Sabio.",
+  "riot-sage": "Cada noche*, Riot elige un jugador bueno vivo (diferente a las noches anteriores): un Sabio elegido usa su habilidad, pero no muere.",
+  "riot-soldier": "Si Riot nomina y ejecuta al Soldado, gana el bien.",
+  "summoner-zombuul": "Si el Invocador invoca a un jugador muerto en el Zombuul, el Zombuul ya ha \"muerto una vez\".",
+  "vizier-zealot": "El Intransigente puede ser percibido como malvado por el Visir."
+ }
+}
