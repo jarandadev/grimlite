@@ -25,7 +25,7 @@ import { gameStats, useGame } from "@/store/game";
 import { useUi } from "@/store/ui";
 import { votesRequired } from "@/lib/rules";
 import { fitView } from "@/components/grimoire/grimoire-canvas";
-import { FloatingBar } from "./icon-button";
+import { BAR_ICONS, FloatingBar } from "./icon-button";
 import { DayTimer } from "./day-timer";
 import { shareGame } from "@/lib/script-link";
 import { LanguageSubmenu } from "@/components/language-menu";
@@ -57,7 +57,7 @@ function AppMenu() {
 
   return (
     <DropdownMenu>
-      <FloatingBar>
+      <FloatingBar className={BAR_ICONS}>
         <DropdownMenuTrigger
           render={
             <Button

@@ -248,7 +248,7 @@ export const fr: Messages = {
     done: "Terminé",
     returnTitle: "Rendez le téléphone au Conteur",
     returnReady: "Je suis le Conteur",
-    deal: "Distribuer sans piocher",
+    deal: "Distribuer",
   },
   players: {
     add: "Ajouter un joueur",

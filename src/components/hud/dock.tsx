@@ -11,7 +11,7 @@ import {
 import { t } from "@/i18n";
 import { useGame } from "@/store/game";
 import { cn } from "@/lib/utils";
-import { FloatingBar, IconButton } from "./icon-button";
+import { BAR_ICONS, FloatingBar, IconButton } from "./icon-button";
 import { CanvasControls } from "./canvas-controls";
 
 /**
@@ -65,7 +65,8 @@ export function Dock({ className }: { className?: string }) {
         // Móvil: los botones se reparten todo el ancho (hasta 48px) y miden
         // 48px de alto, para acertar con el dedo sin cambiar la barra; iconos
         // de 20px. Escritorio: botones de 48px, como la bandeja de 80px.
-        "[&_button]:h-12 [&_button]:max-w-12 [&_button]:min-w-0 [&_button]:flex-1 [&_button_svg]:size-5!",
+        "[&_button]:h-12 [&_button]:max-w-12 [&_button]:min-w-0 [&_button]:flex-1 " +
+          BAR_ICONS,
         "sm:[&_button]:size-12 sm:[&_button]:flex-none",
         className,
       )}

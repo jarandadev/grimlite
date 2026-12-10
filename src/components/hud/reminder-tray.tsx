@@ -263,7 +263,7 @@ export function ReminderTray() {
               className="shrink-0 cursor-pointer rounded-full"
             >
               <EmptySlot size={slot}>
-                <Plus className="size-4 sm:size-5" />
+                <Plus className="size-5" />
               </EmptySlot>
             </button>
           </div>

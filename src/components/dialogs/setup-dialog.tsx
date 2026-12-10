@@ -251,8 +251,15 @@ function SetupBody({ onDone }: { onDone: () => void }) {
         </section>
       </ModalBody>
 
-      <ModalFooter className="sm:flex-row-reverse sm:justify-start">
-        <Button size="lg" disabled={!validCount} onClick={() => submit("draw")}>
+      {/* En una fila también en el móvil: apilados ocupaban demasiado del
+        creador. La principal a la derecha y ocupa lo que sobra. */}
+      <ModalFooter className="flex-row-reverse items-center sm:justify-start">
+        <Button
+          size="lg"
+          className="min-w-0 flex-1 sm:flex-none"
+          disabled={!validCount}
+          onClick={() => submit("draw")}
+        >
           <Shuffle /> {t().draw.start}
         </Button>
         {/* Sin pasar el móvil: el narrador reparte las fichas físicas o ya

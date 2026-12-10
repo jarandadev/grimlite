@@ -53,6 +53,13 @@ export function IconButton({
   );
 }
 
+/**
+ * Iconos de los botones de las barras (☰, temporizador, accesos): 20px en
+ * todas, en móvil y en escritorio. «!» porque el botón base fija 16px con un
+ * selector más específico.
+ */
+export const BAR_ICONS = "[&_button_svg]:size-5!";
+
 /** Contenedor flotante con el mismo estilo para todas las barras. */
 export function FloatingBar({
   children,

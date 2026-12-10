@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
 import { useGame } from "@/store/game";
 import { cn } from "@/lib/utils";
-import { FloatingBar, IconButton } from "./icon-button";
+import { BAR_ICONS, FloatingBar, IconButton } from "./icon-button";
 
 /**
  * Temporizador del día: tiempo, play/pausa y reiniciar. Tocar el tiempo
@@ -78,7 +78,11 @@ export function DayTimer() {
 
   return (
     <FloatingBar
-      className={cn("gap-0", done && "bg-danger ring-danger text-white")}
+      className={cn(
+        "gap-0",
+        BAR_ICONS,
+        done && "bg-danger ring-danger text-white",
+      )}
     >
       <DropdownMenu>
         <DropdownMenuTrigger

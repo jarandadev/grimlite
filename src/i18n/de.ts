@@ -248,7 +248,7 @@ export const de: Messages = {
     done: "Fertig",
     returnTitle: "Gib das Handy dem Erzähler zurück",
     returnReady: "Ich bin der Erzähler",
-    deal: "Ohne Ziehen verteilen",
+    deal: "Direkt verteilen",
   },
   players: {
     add: "Spieler hinzufügen",
