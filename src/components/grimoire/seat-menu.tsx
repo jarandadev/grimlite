@@ -14,7 +14,12 @@ import { TokenMenu } from "./token-menu";
 import { Block, ROW_ART_LARGE, SectionLabel } from "@/components/list";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { scriptExtras, getCharacter, type Character } from "@/lib/characters";
+import {
+  CHARACTER_BY_ID,
+  scriptExtras,
+  getCharacter,
+  type Character,
+} from "@/lib/characters";
 import { format, t } from "@/i18n";
 import {
   gameStats,
@@ -118,16 +123,14 @@ export function SeatMenu({
     close();
     openPicker({
       title: character ? m.changeCharacter : m.setCharacter,
-      // El guion y, al final, sus viajeros (pueden unirse a la partida).
-      ids: [
-        ...(script?.characterIds ?? []),
-        ...(script ? scriptExtras(script) : [])
-          .filter(
-            (c) =>
-              c.team === "traveller" && !script?.characterIds.includes(c.id),
-          )
-          .map((c) => c.id),
-      ],
+      // El guion y, aparte en un desplegable, sus viajeros (pueden unirse a
+      // la partida).
+      ids: (script?.characterIds ?? []).filter(
+        (id) => CHARACTER_BY_ID[id]?.team !== "traveller",
+      ),
+      travellers: (script ? scriptExtras(script) : [])
+        .filter((c) => c.team === "traveller")
+        .map((c) => c.id),
       onPick: (id) =>
         update((g) => ({
           ...g,

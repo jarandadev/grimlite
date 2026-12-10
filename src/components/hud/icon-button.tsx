@@ -39,8 +39,10 @@ export function IconButton({
             onClick={onClick}
             className={cn(
               "size-10",
+              // También «dark:hover»: si no, gana el del botón fantasma y deja
+              // el icono oscuro sobre fondo oscuro.
               active &&
-                "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground",
+                "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground dark:hover:bg-primary/90",
               className,
             )}
           />

@@ -141,21 +141,18 @@ function Sheet({ shared }: { shared: SharedScript }) {
 }
 
 /**
- * Cuántos hay de cada tipo: en grande los de esta partida y, debajo, la tabla
- * de todas las cantidades de jugadores (como en la hoja oficial), con esta
- * partida resaltada. Los modificadores (Barón…) no se dicen: son secretos.
+ * Cuántos hay de cada tipo: en grande los de esta partida. Solo si no se sabe
+ * cuántos juegan, la tabla de todas las cantidades (como en la hoja oficial):
+ * con las dos se repetía lo mismo. Los modificadores (Barón…) no se dicen:
+ * son secretos.
  */
 function Distribution({ players }: { players: number | null }) {
   const m = t();
-  const counts = Array.from(
-    { length: MAX_PLAYERS - MIN_PLAYERS + 1 },
-    (_, i) => MIN_PLAYERS + i,
-  );
   const current = players ? baseDistribution(players) : null;
   return (
     <section className="flex flex-col gap-3">
       <SectionLabel>{m.sheet.distribution}</SectionLabel>
-      {current && (
+      {current ? (
         <div className="grid grid-cols-4 gap-2">
           {DISTRIBUTION_TEAMS.map((team) => (
             <Block
@@ -176,7 +173,22 @@ function Distribution({ players }: { players: number | null }) {
             </Block>
           ))}
         </div>
+      ) : (
+        <DistributionTable />
       )}
+    </section>
+  );
+}
+
+/** Tabla de 5 a 15 jugadores, como en la hoja oficial. */
+function DistributionTable() {
+  const m = t();
+  const counts = Array.from(
+    { length: MAX_PLAYERS - MIN_PLAYERS + 1 },
+    (_, i) => MIN_PLAYERS + i,
+  );
+  return (
+    <>
       {/* Sin etiquetas de fila para que quepa en el móvil: cada fila va del
         color de su tipo, como las cifras de arriba. */}
       <table className="w-full table-fixed text-center text-sm tabular-nums">
@@ -186,7 +198,7 @@ function Distribution({ players }: { players: number | null }) {
               <Users className="size-4" aria-label={m.stats.players} />
             </th>
             {counts.map((n) => (
-              <th key={n} className={cellClass(n === players)}>
+              <th key={n} className="py-1 font-semibold">
                 {n}
               </th>
             ))}
@@ -203,7 +215,7 @@ function Distribution({ players }: { players: number | null }) {
                 />
               </th>
               {counts.map((n) => (
-                <td key={n} className={cellClass(n === players)}>
+                <td key={n} className="py-1 font-semibold">
                   {baseDistribution(n)[team]}
                 </td>
               ))}
@@ -211,12 +223,8 @@ function Distribution({ players }: { players: number | null }) {
           ))}
         </tbody>
       </table>
-    </section>
+    </>
   );
-}
-
-function cellClass(active: boolean) {
-  return cn("py-1 font-semibold", active && "bg-neutral-200");
 }
 
 /** Idioma y créditos (CCC), como en «Acerca de». */

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Modal, ModalBody, ModalHeader } from "@/components/modal";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -20,6 +21,7 @@ import { t } from "@/i18n";
 import { useUi } from "@/store/ui";
 import { useIsMobile } from "@/lib/use-viewport";
 import { useGame } from "@/store/game";
+import { cn } from "@/lib/utils";
 
 /** Selector de personaje (o de recordatorio) reutilizado en toda la app. */
 export function CharacterPicker() {
@@ -58,6 +60,11 @@ function PickerBody() {
         : picker.ids;
     return ids.map((id) => CHARACTER_BY_ID[id]).filter(matches(query));
   }, [onlyInPlay, picker, query]);
+  // Viajeros aparte, en un desplegable cerrado; buscando, abierto.
+  const [showTravellers, setShowTravellers] = useState(false);
+  const travellers = onlyInPlay
+    ? []
+    : (picker.travellers ?? []).map(getCharacter).filter(matches(query));
   // En «En juego», aparte y al final: los puestos como recordatorio.
   const claimed =
     onlyInPlay && !picker.reminders
@@ -162,6 +169,34 @@ function PickerBody() {
             </section>
           );
         })}
+        {travellers.length > 0 && (
+          <section className="mb-4">
+            <button
+              type="button"
+              onClick={() => setShowTravellers((v) => !v)}
+              className="flex w-full items-center justify-between rounded-xl py-2 pr-1 text-neutral-500"
+            >
+              <SectionLabel as="span">{t().panel.travellers}</SectionLabel>
+              <ChevronDown
+                className={`size-4 transition-transform ${showTravellers || query ? "rotate-180" : ""}`}
+              />
+            </button>
+            {(showTravellers || query) && (
+              <div
+                className={cn("mt-2", abilities ? CHOICE_LIST : CHOICE_GRID)}
+              >
+                {travellers.map((c) => (
+                  <CharacterChoice
+                    key={c.id}
+                    character={c}
+                    withAbility={abilities}
+                    onClick={() => pick(c.id)}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
         {claimed.length > 0 && (
           <section className="mb-4">
             <SectionLabel className="mb-2">{t().panel.claimed}</SectionLabel>

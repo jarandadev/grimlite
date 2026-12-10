@@ -8,6 +8,11 @@ type PickerRequest = {
   title: string;
   /** Personajes a ofrecer de entrada. */
   ids: string[];
+  /**
+   * Viajeros: al final, en un desplegable cerrado (como en el panel de
+   * personajes); se abre solo al buscar.
+   */
+  travellers?: string[];
   /** Personajes en juego: activa el filtro «Todos / En juego». */
   inPlay?: string[];
   /** Quién lleva cada personaje en juego (se ve bajo su ficha). */

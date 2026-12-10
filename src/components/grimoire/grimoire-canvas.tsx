@@ -70,9 +70,15 @@ export function fitView({ bare = false }: { bare?: boolean } = {}) {
   const scale = clampScale(
     Math.min(1.25, availW / (maxX - minX), availH / (maxY - minY)),
   );
+  // Centrado en la pantalla, como con el panel cerrado; si quedaría debajo
+  // del panel, se aparta a la izquierda solo lo justo (no al centro del
+  // hueco, que lo dejaba descolgado a la izquierda).
+  const margin = mobile ? 12 : 48;
+  const halfW = ((maxX - minX) / 2) * scale;
+  const shift = Math.min(0, window.innerWidth / 2 - right - margin - halfW);
   setView({
     scale,
-    x: -((minX + maxX) / 2) * scale - right / 2,
+    x: -((minX + maxX) / 2) * scale + shift,
     y: -((minY + maxY) / 2) * scale + (top - bottom) / 2,
   });
 }
