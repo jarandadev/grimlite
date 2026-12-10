@@ -47,7 +47,7 @@ function ScriptSheet() {
   );
   const m = t();
   return (
-    <div className="grimoire-canvas fixed inset-0 overflow-y-auto">
+    <div className="grimoire-canvas scrollable fixed inset-0 overflow-y-auto">
       <div className="mx-auto flex max-w-xl flex-col gap-6 px-4 pt-8 pb-10">
         {shared ? (
           <Sheet shared={shared} />

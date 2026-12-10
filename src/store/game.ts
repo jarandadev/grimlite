@@ -151,6 +151,8 @@ type Actions = {
     playerCount: number;
     characterIds: string[];
     names: string[];
+    /** Sin robo: cada ficha va directa a un asiento, al azar. */
+    deal?: boolean;
   }) => void;
   /** El jugador al que le toca confirma que tiene el móvil: ve su ficha. */
   drawToken: () => void;
@@ -433,8 +435,8 @@ export const useGame = create<State & Actions>()(
         });
       },
 
-      startGame: ({ script, playerCount, characterIds, names }) => {
-        // Siempre se roban: cada jugador ve su ficha uno a uno.
+      startGame: ({ script, playerCount, characterIds, names, deal }) => {
+        // Se roban (cada jugador ve su ficha uno a uno) o se reparten.
         const positions = circlePositions(playerCount);
         // El Borracho no va a la bolsa: en su lugar va un Aldeano al azar de
         // los elegidos, y quien lo robe es el Borracho.
@@ -457,7 +459,8 @@ export const useGame = create<State & Actions>()(
             : undefined;
         const seats: Seat[] = positions.map((p, i) => ({
           id: uid(),
-          characterId: null,
+          // Repartir: las fichas ya barajadas, una por asiento.
+          characterId: deal ? (assigned[i] ?? null) : null,
           name: names[i]?.trim() ?? "",
           alive: true,
           ghostVote: true,
@@ -465,16 +468,21 @@ export const useGame = create<State & Actions>()(
           x: p.x,
           y: p.y,
         }));
-        const game: Game = {
+        let game: Game = {
           script,
           seats,
           reminders: remindersFor(characterIds),
           bluffs: [null, null, null],
           draw:
-            assigned.length > 0
+            assigned.length > 0 && !deal
               ? { pool: assigned, step: "handoff", drunkCover, shown }
               : undefined,
         };
+        // Sin robo, quien tiene el Aldeano tapadera es el Borracho.
+        const drunkSeat = deal
+          ? seats.find((s) => s.characterId && s.characterId === drunkCover)
+          : undefined;
+        if (drunkSeat) game = markDrunk(game, drunkSeat.id);
         set({
           game,
           // La partida anterior queda en el historial: «Deshacer» la recupera.

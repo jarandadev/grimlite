@@ -248,6 +248,7 @@ export const es = {
     done: "Hecho",
     returnTitle: "Devuelve el móvil al narrador",
     returnReady: "Soy el narrador",
+    deal: "Repartir sin robar",
   },
   players: {
     add: "Añadir jugador",

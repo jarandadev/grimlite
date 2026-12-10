@@ -61,9 +61,12 @@ export function Dock({ className }: { className?: string }) {
   return (
     <FloatingBar
       className={cn(
-        "h-16 shrink-0 justify-between rounded-full px-2 sm:h-20 sm:justify-start sm:px-4",
-        // Escritorio: botones de 48px, como la bandeja de 80px.
-        "sm:[&_button]:size-12 sm:[&_button_svg]:size-5",
+        "h-16 shrink-0 justify-between gap-0 rounded-full px-2 sm:h-20 sm:justify-start sm:gap-1 sm:px-4",
+        // Móvil: los botones se reparten todo el ancho (hasta 48px) y miden
+        // 48px de alto, para acertar con el dedo sin cambiar la barra; iconos
+        // de 20px. Escritorio: botones de 48px, como la bandeja de 80px.
+        "[&_button]:h-12 [&_button]:max-w-12 [&_button]:min-w-0 [&_button]:flex-1 [&_button_svg]:size-5!",
+        "sm:[&_button]:size-12 sm:[&_button]:flex-none",
         className,
       )}
     >

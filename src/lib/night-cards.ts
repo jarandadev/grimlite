@@ -32,89 +32,64 @@ type StepCards = NightCard[] | { first: NightCard[]; other: NightCard[] };
  * Atajos que, como la información de Esbirros y Demonio, solo se dan con 7 o
  * más jugadores (el Lunático cree ser el Demonio).
  */
-export const SEVEN_PLUS_CARDS: NightCard[] = ["minions", "lunaticBluffs"];
+export const SEVEN_PLUS_CARDS: NightCard[] = ["lunaticBluffs"];
 
 const youAreSelf: FixedCard = { card: "youAre", who: "self" };
 const selectedYouSelf: FixedCard = { card: "selectedYou", who: "self" };
 
 /**
- * Atajos de cada personaje en el orden nocturno: lo que se le enseña o se le
- * pide al despertarlo (según el texto oficial del narrador). Los que solo
- * reciben un número con los dedos o un sí/no con la cabeza no llevan.
+ * Atajos de cada personaje en el orden nocturno: solo lo que no se puede
+ * decir con un gesto (una ficha o personaje concreto, los faroles, el
+ * grimorio). «Elige un jugador» y demás se señalan con la mano; si alguien lo
+ * necesita, está en Tarjetas. Los que solo reciben un número con los dedos o
+ * un sí/no con la cabeza tampoco llevan.
  */
 const CHARACTER_CARDS: Partial<Record<string, StepCards>> = {
   // Trouble Brewing
   washerwoman: ["character"],
   librarian: ["character"],
   investigator: ["character"],
-  fortuneteller: ["chooseTwoPlayers"],
   undertaker: ["character"],
-  monk: ["choosePlayer"],
-  ravenkeeper: ["choosePlayer", "character"],
-  butler: ["choosePlayer"],
-  poisoner: ["choosePlayer"],
+  ravenkeeper: ["character"],
   spy: ["showGrimoire"],
   // Se convierte en el Demonio que ha muerto.
   scarletwoman: [{ card: "youAre", who: "demon" }],
   // Si se mata a sí mismo, el Esbirro que lo sustituye es el Diablillo.
-  imp: ["choosePlayer", youAreSelf],
+  imp: [youAreSelf],
   // Bad Moon Rising
   // Solo la primera noche: las demás solo despierta si muere su nieto.
   grandmother: { first: ["thisPlayerIs"], other: [] },
-  sailor: ["choosePlayer"],
-  chambermaid: ["chooseTwoPlayers"],
-  exorcist: ["choosePlayer", selectedYouSelf],
-  innkeeper: ["chooseTwoPlayers"],
+  exorcist: [selectedYouSelf],
+  // Elegir un personaje no se puede señalar sin la hoja.
   gambler: ["choosePlayerAndCharacter"],
   courtier: ["chooseCharacter"],
-  professor: ["choosePlayer"],
-  // La primera noche, como el Demonio: Esbirros y faroles. Después, el
-  // Demonio de verdad descubre quién es el Lunático.
+  // La primera noche, como el Demonio: faroles. Al Demonio de verdad, quién
+  // es el Lunático.
   lunatic: {
-    first: [
-      "minions",
-      "lunaticBluffs",
-      "choosePlayer",
-      { card: "thisPlayerIs", who: "self" },
-    ],
-    other: ["choosePlayer"],
+    first: ["lunaticBluffs", { card: "thisPlayerIs", who: "self" }],
+    other: [],
   },
   // La primera noche descubre qué Forasteros hay en juego.
-  godfather: { first: ["outsiders"], other: ["choosePlayer"] },
-  devilsadvocate: ["choosePlayer"],
-  assassin: ["choosePlayer"],
-  zombuul: ["choosePlayer"],
-  pukka: ["choosePlayer"],
-  shabaloth: ["chooseTwoPlayers"],
-  po: ["choosePlayer"],
+  godfather: { first: ["outsiders"], other: [] },
   // Sects & Violets
-  dreamer: ["choosePlayer", "twoCharacters"],
+  dreamer: ["twoCharacters"],
   // Si elige al Demonio: él pasa a ser el Demonio (malvado) y el antiguo
   // Demonio, el Encantador (bueno).
   snakecharmer: [
-    "choosePlayer",
     { card: "youAre", who: "demon", alignment: "evil" },
     { card: "youAre", who: "self", alignment: "good" },
   ],
-  seamstress: ["chooseTwoPlayers"],
   philosopher: ["chooseCharacter"],
   // Despierta al Demonio, que puede cambiar a dos jugadores de personaje.
-  barber: [selectedYouSelf, "chooseTwoPlayers", "youAre"],
+  barber: [selectedYouSelf, "youAre"],
   eviltwin: ["thisPlayerIs"],
-  witch: ["choosePlayer"],
   // Al elegido: quién le ha elegido y de qué personaje debe estar «loco».
   cerenovus: ["choosePlayerAndCharacter", selectedYouSelf, "character"],
   pithag: ["choosePlayerAndCharacter", "youAre"],
   // El Forastero que salta pasa a ser el Fang Gu, malvado.
-  fanggu: ["choosePlayer", { card: "youAre", who: "self", alignment: "evil" }],
-  vigormortis: ["choosePlayer"],
-  nodashii: ["choosePlayer"],
-  vortox: ["choosePlayer"],
+  fanggu: [{ card: "youAre", who: "self", alignment: "evil" }],
   // Viajeros
-  thief: ["choosePlayer"],
-  bureaucrat: ["choosePlayer"],
-  harlot: ["choosePlayer", "character"],
-  bonecollector: ["choosePlayer"],
+  harlot: ["character"],
   apprentice: ["youAre"],
 };
 

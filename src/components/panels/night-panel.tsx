@@ -30,7 +30,7 @@ import {
 import { CharacterArt } from "@/components/grimoire/token-art";
 import { useUi } from "@/store/ui";
 import { showBluffs } from "@/lib/bluffs";
-import { seatStatuses, type SeatStatus } from "@/lib/rules";
+import { seatStatuses, sleepsForGood, type SeatStatus } from "@/lib/rules";
 import { CARD_ICONS, CardButton, openCard, type CardIcon } from "./cards-panel";
 import {
   characterCards,
@@ -114,8 +114,20 @@ export function NightPanel() {
           // Sin nadie que despertar (solo en «Todos»): atenuado y sin atajos.
           const idle =
             step.kind === "character" ? step.seats.length === 0 : players < 7;
+          // Todos los que lo llevan están muertos y ya no despiertan:
+          // atenuado como lo que no está en juego, pero con sus atajos por si
+          // acaso (Diablillo que se mata antes de cambiar la ficha).
+          const asleep =
+            step.kind === "character" &&
+            step.seats.length > 0 &&
+            step.seats.every(({ seat }) =>
+              sleepsForGood(
+                seatStatuses(seat, game.reminders),
+                seat.characterId,
+              ),
+            );
           return (
-            <li key={step.id} className={cn(idle && "opacity-50")}>
+            <li key={step.id} className={cn((idle || asleep) && "opacity-50")}>
               <div className="flex gap-3 p-2">
                 <StepIcon step={step} />
                 <div className="min-w-0 flex-1">
@@ -151,10 +163,12 @@ export function NightPanel() {
   );
 }
 
-/** Atajos a las tarjetas que se enseñan en los pasos de información. */
+/**
+ * Atajos de los pasos de información: solo los faroles. Quién es el Demonio y
+ * quiénes los Esbirros se señala con la mano.
+ */
 const SPECIAL_CARDS: Partial<Record<string, NightCard[]>> = {
-  minioninfo: ["demon", "minions"],
-  demoninfo: ["minions", "bluffs"],
+  demoninfo: ["bluffs"],
 };
 
 /**
@@ -172,7 +186,10 @@ function StepCards({
   players: number;
 }) {
   const game = useGame((s) => s.game);
-  const all = SPECIAL_CARDS[id] ?? characterCards(id, tab);
+  const all =
+    id === "minioninfo" || id === "demoninfo"
+      ? SPECIAL_CARDS[id]
+      : characterCards(id, tab);
   if (!all || !game) return null;
   // El Demonio en juego (para la Mujer escarlata o el Encantador).
   const demon = game.seats

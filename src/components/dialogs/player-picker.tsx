@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { Chip, ChipList } from "@/components/chip";
 import { Button } from "@/components/ui/button";
@@ -25,6 +25,7 @@ export function PlayerPicker({
   const roster = useGame((s) => s.roster);
   const setRoster = useGame((s) => s.setRoster);
   const [draft, setDraft] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const m = t().players;
 
   // Los recordados, más los de la partida que no lo estén (p. ej. «Jugador 3»).
@@ -41,6 +42,8 @@ export function PlayerPicker({
     if (!roster.includes(name)) setRoster([...roster, name]);
     if (!value.includes(name)) onChange([...value, name]);
     setDraft("");
+    // Sigue escribiendo: el teclado no se cierra entre un nombre y otro.
+    inputRef.current?.focus();
   };
 
   const forget = (name: string) => setRoster(roster.filter((n) => n !== name));
@@ -80,10 +83,11 @@ export function PlayerPicker({
         }}
       >
         <Input
+          ref={inputRef}
           value={draft}
           placeholder={m.add}
           aria-label={m.add}
-          enterKeyHint="done"
+          enterKeyHint="enter"
           onChange={(e) => setDraft(e.target.value)}
         />
         <Button
@@ -92,6 +96,8 @@ export function PlayerPicker({
           size="icon"
           aria-label={m.add}
           disabled={!draft.trim()}
+          // Sin quitarle el foco al campo, para que no se cierre el teclado.
+          onPointerDown={(e) => e.preventDefault()}
         >
           <Plus />
         </Button>

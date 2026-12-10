@@ -248,6 +248,7 @@ export const ca: Messages = {
     done: "Fet",
     returnTitle: "Torna el mòbil al narrador",
     returnReady: "Soc el narrador",
+    deal: "Repartir sense robar",
   },
   players: {
     add: "Afegeix un jugador",

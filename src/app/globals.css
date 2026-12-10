@@ -195,6 +195,12 @@ body {
   touch-action: none;
 }
 
+/* Páginas con el mismo fondo que se leen desplazándolas (hoja del guion,
+   portada): «touch-action: none» impedía el desplazamiento en el móvil. */
+.grimoire-canvas.scrollable {
+  touch-action: pan-y;
+}
+
 /* Papel: el mismo grano en las dos fichas (imagen pequeña generada con
    scripts/paper-texture.py, que se descarga una vez), el borde oscurecido de
    las fichas impresas y el mismo filo. Cambia solo el color: pergamino en las

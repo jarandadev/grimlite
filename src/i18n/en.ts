@@ -247,6 +247,7 @@ export const en: Messages = {
     done: "Done",
     returnTitle: "Give the phone back to the Storyteller",
     returnReady: "I'm the Storyteller",
+    deal: "Deal without drawing",
   },
   players: {
     add: "Add player",

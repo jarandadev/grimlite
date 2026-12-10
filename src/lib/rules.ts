@@ -229,3 +229,36 @@ export function seatStatuses(
   }
   return STATUS_LABELS.map(([status]) => status).filter((s) => found.has(s));
 }
+
+/**
+ * Personajes que despiertan (o cuyo paso nocturno ocurre) estando muertos:
+ * el Guardián de Cuervos y la Sabia la noche que mueren, el Zombuul que
+ * parece muerto, y los que se activan al morir (Barbero, Granjero…).
+ */
+const WAKES_WHEN_DEAD = new Set([
+  "ravenkeeper",
+  "sage",
+  "zombuul",
+  "moonchild",
+  "sweetheart",
+  "barber",
+  "banshee",
+  "farmer",
+  "hatter",
+  "plaguedoctor",
+]);
+
+/**
+ * Si un jugador ya no despierta de noche: muerto, salvo los que actúan al
+ * morir y los que conservan la habilidad (Esbirros del Vigormortis).
+ */
+export function sleepsForGood(
+  statuses: SeatStatus[],
+  characterId?: string | null,
+) {
+  return (
+    statuses.includes("dead") &&
+    !statuses.includes("hasAbility") &&
+    !WAKES_WHEN_DEAD.has(characterId ?? "")
+  );
+}

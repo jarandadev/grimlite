@@ -15,7 +15,7 @@ export function EmptyState() {
   const ui = useUi();
   const m = t();
   return (
-    <div className="grimoire-canvas fixed inset-0 flex flex-col items-center justify-center gap-10 overflow-y-auto p-6">
+    <div className="grimoire-canvas scrollable fixed inset-0 flex flex-col items-center justify-center gap-10 overflow-y-auto p-6">
       <div className="flex flex-col items-center gap-4 text-center">
         <Logo size={112} />
         <h1 className="token-label text-5xl text-neutral-900">{m.app.title}</h1>

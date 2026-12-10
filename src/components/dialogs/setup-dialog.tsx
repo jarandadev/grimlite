@@ -68,8 +68,8 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   const players = names.length;
   // Sin personajes elegidos: se eligen a mano o con «Aleatorio».
   const [selected, setSelected] = useState<string[]>([]);
-  // Robo pendiente de confirmar porque la distribución no cuadra.
-  const [confirm, setConfirm] = useState(false);
+  // Robo o reparto pendiente de confirmar porque la distribución no cuadra.
+  const [confirm, setConfirm] = useState<"draw" | "deal" | null>(null);
   const validCount = players >= MIN_PLAYERS && players <= MAX_PLAYERS;
 
   const reroll = (ids: string[], count: number) =>
@@ -130,7 +130,7 @@ function SetupBody({ onDone }: { onDone: () => void }) {
     [script],
   );
 
-  const start = () => {
+  const start = (deal: boolean) => {
     // Recuerda a todos los que juegan para las siguientes partidas.
     const { roster, setRoster } = useGame.getState();
     setRoster([...roster, ...names.filter((n) => !roster.includes(n))]);
@@ -141,12 +141,14 @@ function SetupBody({ onDone }: { onDone: () => void }) {
         CORE_TEAMS.includes(CHARACTER_BY_ID[id]?.team as never),
       ),
       names,
+      deal,
     });
     onDone();
     requestAnimationFrame(() => fitView());
   };
 
-  const submit = () => (countOk ? start() : setConfirm(true));
+  const submit = (mode: "draw" | "deal") =>
+    countOk ? start(mode === "deal") : setConfirm(mode);
 
   const close = () => useUi.getState().set({ setupOpen: false });
 
@@ -250,12 +252,25 @@ function SetupBody({ onDone }: { onDone: () => void }) {
       </ModalBody>
 
       <ModalFooter className="sm:flex-row-reverse sm:justify-start">
-        <Button size="lg" disabled={!validCount} onClick={submit}>
+        <Button size="lg" disabled={!validCount} onClick={() => submit("draw")}>
           <Shuffle /> {t().draw.start}
+        </Button>
+        {/* Sin pasar el móvil: el narrador reparte las fichas físicas o ya
+          sabe qué tiene cada uno. */}
+        <Button
+          variant="ghost"
+          size="lg"
+          disabled={!validCount}
+          onClick={() => submit("deal")}
+        >
+          {t().draw.deal}
         </Button>
       </ModalFooter>
 
-      <AlertDialog open={confirm} onOpenChange={setConfirm}>
+      <AlertDialog
+        open={confirm !== null}
+        onOpenChange={(open) => !open && setConfirm(null)}
+      >
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{m.mismatchTitle}</AlertDialogTitle>
@@ -264,14 +279,14 @@ function SetupBody({ onDone }: { onDone: () => void }) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <Button variant="ghost" size="lg" onClick={() => setConfirm(false)}>
+            <Button variant="ghost" size="lg" onClick={() => setConfirm(null)}>
               {m.review}
             </Button>
             <Button
               size="lg"
               onClick={() => {
-                setConfirm(false);
-                start();
+                setConfirm(null);
+                start(confirm === "deal");
               }}
             >
               {m.continue}
