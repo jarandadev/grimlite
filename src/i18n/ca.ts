@@ -63,7 +63,6 @@ export const ca: Messages = {
     about: "Quant a",
     language: "Idioma",
     recenter: "Centra la vista",
-    arrangeCircle: "Recol·locar en cercle",
     clearExecutions: "Treu les marques d’execució",
   },
   dock: {

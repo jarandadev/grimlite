@@ -63,7 +63,6 @@ export const en: Messages = {
     about: "About",
     language: "Language",
     recenter: "Center view",
-    arrangeCircle: "Arrange in a circle",
     clearExecutions: "Clear execution marks",
   },
   dock: {

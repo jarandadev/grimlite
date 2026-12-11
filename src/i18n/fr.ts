@@ -63,7 +63,6 @@ export const fr: Messages = {
     about: "À propos",
     language: "Langue",
     recenter: "Centrer la vue",
-    arrangeCircle: "Replacer en cercle",
     clearExecutions: "Effacer les marques d’exécution",
   },
   dock: {

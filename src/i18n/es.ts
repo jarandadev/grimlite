@@ -61,7 +61,6 @@ export const es = {
     about: "Acerca de",
     language: "Idioma",
     recenter: "Centrar vista",
-    arrangeCircle: "Recolocar en círculo",
     clearExecutions: "Quitar marcas de ejecución",
   },
   dock: {

@@ -10,7 +10,6 @@ import {
   Undo2,
   Redo2,
   Crosshair,
-  Orbit,
   QrCode,
 } from "lucide-react";
 import {
@@ -23,7 +22,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
-import { arrangeInCircle, gameStats, useGame } from "@/store/game";
+import { gameStats, useGame } from "@/store/game";
 import { useUi } from "@/store/ui";
 import { votesRequired } from "@/lib/rules";
 import { fitView } from "@/components/grimoire/grimoire-canvas";
@@ -113,15 +112,6 @@ function AppMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuItem disabled={!game} onClick={() => fitView()}>
           <Crosshair /> {m.menu.recenter}
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          disabled={covered || !game}
-          onClick={() => {
-            useGame.getState().update(arrangeInCircle);
-            requestAnimationFrame(() => fitView());
-          }}
-        >
-          <Orbit /> {m.menu.arrangeCircle}
         </DropdownMenuItem>
         <DropdownMenuItem
           disabled={covered || !anyMarked}

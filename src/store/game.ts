@@ -196,50 +196,6 @@ export function circlePositions(count: number) {
 }
 
 /**
- * Vuelve a poner a los jugadores en un círculo regular, en el orden en que
- * están sentados, y los legendarios y lóricos en el centro. Los recordatorios
- * pegados a una ficha se mueven con ella; los sueltos se quedan donde estaban.
- */
-export function arrangeInCircle(game: Game): Game {
-  const players = seatsInTableOrder(game.seats);
-  const extras = game.seats.filter((s) => !isPlayer(s));
-  const target = new Map<string, { x: number; y: number }>();
-  circlePositions(players.length).forEach((p, i) =>
-    target.set(players[i].id, p),
-  );
-  extras.forEach((s, i) =>
-    target.set(s.id, {
-      x: (i - (extras.length - 1) / 2) * (TOKEN_SIZE + 24),
-      y: 0,
-    }),
-  );
-  // Ficha a la que va pegado cada recordatorio (los guardados antes de
-  // recordarla, la más cercana).
-  const holder = (r: Reminder) => {
-    if (r.seatId !== undefined) return r.seatId;
-    let best: { id: string; d: number } | null = null;
-    for (const s of game.seats) {
-      const d = Math.hypot(s.x - r.x, s.y - r.y);
-      if (d < ATTACH_RADIUS && (!best || d < best.d)) best = { id: s.id, d };
-    }
-    return best?.id ?? null;
-  };
-  const delta = (seatId: string | null) => {
-    const seat = game.seats.find((s) => s.id === seatId);
-    const to = seat && target.get(seat.id);
-    return seat && to ? { x: to.x - seat.x, y: to.y - seat.y } : null;
-  };
-  return {
-    ...game,
-    seats: game.seats.map((s) => ({ ...s, ...target.get(s.id) })),
-    reminders: game.reminders.map((r) => {
-      const d = r.placed ? delta(holder(r)) : null;
-      return d ? { ...r, x: r.x + d.x, y: r.y + d.y } : r;
-    }),
-  };
-}
-
-/**
  * Recordatorios tras poner en juego un personaje a mitad de partida (viajero
  * nuevo, Hechicera del pozo…): sus recordatorios van a la bandeja solo si
  * ninguna ficha lo tenía ya, para no duplicarlos (Mujer escarlata que pasa a
