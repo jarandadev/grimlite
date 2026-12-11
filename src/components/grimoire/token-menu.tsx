@@ -2,7 +2,7 @@
 
 import { Popover, PopoverContent } from "@/components/ui/popover";
 import { Modal, ModalBody, ModalHeader } from "@/components/modal";
-import { SIDE_PANEL_SPACE, useIsMobile } from "@/lib/use-viewport";
+import { bottomSpace, SIDE_PANEL_SPACE, useIsMobile } from "@/lib/use-viewport";
 import { cn } from "@/lib/utils";
 import { useGame } from "@/store/game";
 
@@ -51,11 +51,13 @@ export function TokenMenu({
         sideOffset={10}
         collisionPadding={{
           top: 72,
-          bottom: 104,
+          bottom: bottomSpace(),
           left: 12,
           right: panelOpen ? SIDE_PANEL_SPACE : 12,
         }}
-        className={className}
+        // En pantallas bajas (portátil pequeño, móvil apaisado) no cabe
+        // entero: se desplaza dentro del hueco libre.
+        className={cn("max-h-(--available-height) overflow-y-auto", className)}
       >
         {children}
       </PopoverContent>

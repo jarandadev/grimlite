@@ -10,7 +10,11 @@ import {
 } from "@/store/game";
 import { useUi } from "@/store/ui";
 import { cn } from "@/lib/utils";
-import { isMobileWidth, SIDE_PANEL_SPACE } from "@/lib/use-viewport";
+import {
+  bottomSpace,
+  isMobileWidth,
+  SIDE_PANEL_SPACE,
+} from "@/lib/use-viewport";
 import { NIGHT_ORDER } from "@/lib/characters";
 import { executionLeader } from "@/lib/rules";
 import { attachedSeatAt, dragReminder, startDrag } from "@/lib/drag";
@@ -56,13 +60,12 @@ export function fitView({ bare = false }: { bare?: boolean } = {}) {
   const maxX = Math.max(...xs) + TOKEN_SIZE / 2;
   const minY = Math.min(...ys) - TOKEN_SIZE / 2;
   const maxY = Math.max(...ys) + TOKEN_SIZE / 2 + 28; // nombre bajo la ficha
-  // Hueco libre entre la cabecera y la zona inferior (en móvil, de dos filas:
-  // bandeja sobre los accesos).
-  // En escritorio, la barra de abajo mide 80px y el panel lateral abierto
-  // ocupa la derecha.
+  // Hueco libre entre la cabecera y la zona inferior (`bottomSpace`: en
+  // móvil y tablet, bandeja sobre los accesos). En escritorio, el panel
+  // lateral abierto ocupa la derecha.
   const mobile = isMobileWidth();
   const top = bare ? 24 : 76;
-  const bottom = bare ? 24 : mobile ? 156 : 104;
+  const bottom = bare ? 24 : bottomSpace();
   const right =
     !bare && !mobile && useGame.getState().panel ? SIDE_PANEL_SPACE : 0;
   const availW = window.innerWidth - right - (mobile ? 24 : 96);
@@ -75,7 +78,12 @@ export function fitView({ bare = false }: { bare?: boolean } = {}) {
   // hueco, que lo dejaba descolgado a la izquierda).
   const margin = mobile ? 12 : 48;
   const halfW = ((maxX - minX) / 2) * scale;
-  const shift = Math.min(0, window.innerWidth / 2 - right - margin - halfW);
+  // Nunca más allá del borde izquierdo: en una tablet estrecha con el panel
+  // abierto, el grimorio a la escala mínima no cabe en el hueco y se salía.
+  const shift = Math.max(
+    12 + halfW - window.innerWidth / 2,
+    Math.min(0, window.innerWidth / 2 - right - margin - halfW),
+  );
   setView({
     scale,
     x: -((minX + maxX) / 2) * scale + shift,

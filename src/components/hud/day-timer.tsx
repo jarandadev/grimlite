@@ -97,7 +97,7 @@ export function DayTimer() {
                 variant="ghost"
                 aria-label={m.adjust}
                 className={cn(
-                  "h-10 rounded-full px-2 text-base font-semibold tabular-nums",
+                  "h-10 rounded-full px-2 text-base font-semibold tabular-nums max-[359px]:px-1.5 max-[359px]:text-sm",
                   done && "hover:bg-white/15 hover:text-white",
                 )}
               />

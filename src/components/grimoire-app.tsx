@@ -65,31 +65,24 @@ export function GrimoireApp() {
             <TopBar />
 
             {/* Escritorio: panel lateral que deja ver el grimorio. Móvil: cajón. */}
-            <div className="pointer-events-none absolute top-[72px] right-3 bottom-[104px] z-20 hidden sm:block">
+            <div className="pointer-events-none absolute top-[72px] right-3 bottom-[104px] z-20 hidden sm:block max-lg:portrait:bottom-[192px]">
               <SidePanel />
             </div>
 
             {/* Abajo. Móvil: la bandeja a todo el ancho y, debajo, la barra de
               accesos (paneles y controles del grimorio), también a todo el
-              ancho. Escritorio, en una fila: accesos y bandeja. */}
-            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex flex-col items-stretch gap-2 sm:flex-row sm:items-end sm:justify-center">
-              <div className="flex min-w-0 sm:max-w-3xl sm:flex-1">
+              ancho. Tablet en vertical: igual, con la barra de accesos
+              centrada a su tamaño. Si no, en una fila: accesos y bandeja
+              (`bottomSpace`). */}
+            <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex flex-col items-stretch gap-2 sm:flex-row sm:items-end sm:justify-center sm:max-lg:portrait:flex-col sm:max-lg:portrait:items-center">
+              <div className="flex w-full min-w-0 sm:max-w-3xl sm:flex-1 sm:max-lg:portrait:flex-none">
                 <ReminderTray />
               </div>
-              <Dock className="sm:order-first" />
+              <Dock className="sm:order-first sm:max-lg:portrait:order-none" />
             </div>
           </>
         )}
         <DragGhost />
-
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/ccc-sleeve.webp"
-          width={96}
-          height={38}
-          alt="Community Created Content"
-          className="pointer-events-none absolute bottom-3 left-3 z-10 hidden w-16 opacity-70 xl:block"
-        />
       </main>
 
       <PanelDrawer />
