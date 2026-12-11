@@ -122,6 +122,11 @@ export function GrimoireCanvas() {
   const ref = useRef<HTMLDivElement>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef<{ dist: number; cx: number; cy: number } | null>(null);
+  // Dedo que está sobre una ficha (táctil): si otro dedo toca el fondo, entra
+  // en el pellizco en lugar de seguir arrastrando la ficha.
+  const tokenPointer = useRef<{ id: number; x: number; y: number } | null>(
+    null,
+  );
 
   // Rueda del ratón / gesto del trackpad: zoom alrededor del cursor.
   useEffect(() => {
@@ -158,6 +163,10 @@ export function GrimoireCanvas() {
     // Tocar fuera de un recordatorio elegido lo suelta (su ✕ ya no vale).
     setMenu((m) => (m?.kind === "reminder" ? null : m));
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    // Un dedo ya estaba sobre una ficha: los dos forman el pellizco.
+    const held = tokenPointer.current;
+    if (held && held.id !== e.pointerId && !pointers.current.has(held.id))
+      pointers.current.set(held.id, { x: held.x, y: held.y });
     try {
       (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
     } catch {
@@ -245,13 +254,34 @@ export function GrimoireCanvas() {
             navigator.vibrate?.(30);
             toggleAlive(seat.id);
           }, LONG_PRESS_MS);
+    // Si otro dedo toca la pantalla, es un pellizco para navegar: ni mata
+    // (el dedo quieto sobre la ficha), ni la arrastra, ni abre su menú.
+    let multi = false;
+    const onOtherDown = (ev: PointerEvent) => {
+      if (ev.pointerId === e.pointerId) return;
+      multi = true;
+      clearTimeout(timer);
+    };
+    window.addEventListener("pointerdown", onOtherDown, true);
+    if (e.pointerType !== "mouse")
+      tokenPointer.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    let dragging = false;
     startDrag(e, {
       onStart: () => {
         clearTimeout(timer);
+        if (multi) return;
+        dragging = true;
         checkpoint();
         setMenu(null);
       },
-      onMove: (dx, dy) => {
+      onMove: (dx, dy, ev) => {
+        if (tokenPointer.current?.id === ev.pointerId)
+          tokenPointer.current = {
+            id: ev.pointerId,
+            x: ev.clientX,
+            y: ev.clientY,
+          };
+        if (multi || !dragging) return;
         const ox = dx / scale;
         const oy = dy / scale;
         updateSilently((g) => ({
@@ -267,7 +297,10 @@ export function GrimoireCanvas() {
       },
       onEnd: (moved) => {
         clearTimeout(timer);
-        if (!moved && !longPressed)
+        window.removeEventListener("pointerdown", onOtherDown, true);
+        if (tokenPointer.current?.id === e.pointerId)
+          tokenPointer.current = null;
+        if (!moved && !longPressed && !multi)
           setMenu({ kind: "seat", id: seat.id, anchor });
       },
     });
@@ -325,6 +358,7 @@ export function GrimoireCanvas() {
                     top: r.y - REMINDER_SIZE / 2,
                     zIndex: 2,
                   }}
+                  data-token
                   onPointerDown={(e) => startReminderDrag(e, r.id)}
                 >
                   <ReminderToken reminder={r} />
@@ -344,6 +378,7 @@ export function GrimoireCanvas() {
                   top: seat.y - TOKEN_SIZE / 2,
                   zIndex: 1,
                 }}
+                data-token
                 onPointerDown={(e) => dragSeat(e, seat)}
                 onContextMenu={(e) => {
                   // Clic derecho (ratón) = mantener pulsado (táctil).
@@ -394,6 +429,9 @@ export function GrimoireCanvas() {
         y, dentro, moverían el grimorio al tocar el menú. */}
       {menu?.kind === "seat" && (
         <SeatMenu
+          // Uno por ficha: al pasar de una a otra no se arrastra el nombre
+          // que se estaba editando (se guardaba en la ficha nueva).
+          key={menu.id}
           seatId={menu.id}
           anchor={menu.anchor}
           onClose={() => setMenu(null)}

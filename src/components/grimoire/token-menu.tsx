@@ -44,7 +44,22 @@ export function TokenMenu({
     );
   }
   return (
-    <Popover open onOpenChange={(open) => !open && onClose()}>
+    <Popover
+      open
+      onOpenChange={(open, details) => {
+        // Tocar otra ficha la gestiona el grimorio (abre su menú o la
+        // arrastra): si este menú también se cerrara con ese toque, cerraría
+        // el de la ficha nueva, que llega antes.
+        const target = details.event?.target;
+        if (
+          details.reason === "outside-press" &&
+          target instanceof Element &&
+          target.closest("[data-token]")
+        )
+          return;
+        if (!open) onClose();
+      }}
+    >
       <PopoverContent
         anchor={anchor}
         side="right"

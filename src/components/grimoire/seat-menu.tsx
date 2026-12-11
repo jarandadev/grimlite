@@ -194,7 +194,12 @@ export function SeatMenu({
           <Button
             size="lg"
             variant="secondary"
-            onClick={() => patch({ alive: false })}
+            onClick={() => {
+              // Se cierra: «Revivir» queda en el mismo sitio y un doble toque
+              // rápido lo deshacía.
+              close();
+              patch({ alive: false });
+            }}
           >
             <Skull /> {m.kill}
           </Button>
@@ -208,7 +213,10 @@ export function SeatMenu({
           <Button
             size="lg"
             variant="secondary"
-            onClick={() => patch({ alive: true, ghostVote: true })}
+            onClick={() => {
+              close();
+              patch({ alive: true, ghostVote: true });
+            }}
           >
             <Heart /> {m.revive}
           </Button>
