@@ -253,7 +253,7 @@ export const es = {
   },
   players: {
     addUnnamed: "Añadir jugador sin nombre",
-    removeUnnamed: "Quitar jugador sin nombre",
+    removeUnnamed: "Quitar jugador",
     add: "Añadir jugador",
     forget: "Olvidar a {name}",
   },

@@ -252,7 +252,7 @@ export const en: Messages = {
   },
   players: {
     addUnnamed: "Add unnamed player",
-    removeUnnamed: "Remove unnamed player",
+    removeUnnamed: "Remove player",
     add: "Add player",
     forget: "Forget {name}",
   },

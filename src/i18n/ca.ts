@@ -253,7 +253,7 @@ export const ca: Messages = {
   },
   players: {
     addUnnamed: "Afegir jugador sense nom",
-    removeUnnamed: "Treure jugador sense nom",
+    removeUnnamed: "Treure jugador",
     add: "Afegeix un jugador",
     forget: "Oblida {name}",
   },

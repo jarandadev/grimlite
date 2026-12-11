@@ -253,7 +253,7 @@ export const fr: Messages = {
   },
   players: {
     addUnnamed: "Ajouter un joueur sans nom",
-    removeUnnamed: "Retirer un joueur sans nom",
+    removeUnnamed: "Retirer un joueur",
     add: "Ajouter un joueur",
     forget: "Oublier {name}",
   },

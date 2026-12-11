@@ -182,14 +182,19 @@ function SetupBody({ onDone }: { onDone: () => void }) {
             <SectionTitle count={players} ok={validCount}>
               {m.playerCount}
             </SectionTitle>
-            {/* Sin nombres: se suman o quitan asientos «Jugador N». */}
+            {/* + suma asientos sin nombre («Jugador N»); − quita el último
+              jugador: primero los sin nombre y después el último elegido. */}
             <div className="flex items-center gap-1">
               <Button
                 variant="secondary"
                 size="icon"
                 aria-label={t().players.removeUnnamed}
-                disabled={unnamed === 0}
-                onClick={() => setUnnamed((n) => n - 1)}
+                disabled={players === 0}
+                onClick={() =>
+                  unnamed > 0
+                    ? setUnnamed((n) => n - 1)
+                    : setNames((list) => list.slice(0, -1))
+                }
               >
                 <Minus />
               </Button>
