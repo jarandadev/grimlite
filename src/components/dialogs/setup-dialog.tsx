@@ -45,6 +45,12 @@ import { fitView } from "@/components/grimoire/grimoire-canvas";
 
 const CORE_TEAMS = ["townsfolk", "outsider", "minion", "demon"] as const;
 
+/**
+ * Asientos sin nombre con los que empieza la primera partida: con 7 ya hay
+ * información de Esbirros y Demonio, así que se ve casi todo.
+ */
+const FIRST_GAME_PLAYERS = 7;
+
 /** Creador de partida. Lo demás se ajusta después sobre el grimorio. */
 export function SetupDialog() {
   const open = useUi((s) => s.setupOpen);
@@ -74,9 +80,15 @@ function SetupBody({ onDone }: { onDone: () => void }) {
       .filter(Boolean),
   );
   // Asientos sin nombre («Jugador 6»…), para montar una partida rápido sin
-  // escribir nombres. Van detrás de los elegidos; también se repiten.
+  // escribir nombres. Van detrás de los elegidos; también se repiten. La
+  // primera vez (sin partida ni nombres guardados) se empieza con 7, para
+  // probar la app sin preparar nada.
   const [unnamed, setUnnamed] = useState(() =>
-    seatsInTableOrder(game?.seats ?? []).filter((s) => !s.name).length,
+    game
+      ? seatsInTableOrder(game.seats).filter((s) => !s.name).length
+      : useGame.getState().roster.length === 0
+        ? FIRST_GAME_PLAYERS
+        : 0,
   );
   const players = names.length + unnamed;
   // Sin personajes elegidos: se eligen a mano o con «Aleatorio».
@@ -88,7 +100,13 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   const reroll = (ids: string[], count: number) =>
     setSelected(randomSelection(ids, Math.max(count, MIN_PLAYERS)));
 
-  const changePlayers = (next: string[]) => setNames(next);
+  // Un nombre nuevo ocupa el primer asiento sin nombre, si lo hay: el total
+  // no cambia (se le pone nombre a «Jugador 6»).
+  const changePlayers = (next: string[]) => {
+    const added = next.length - names.length;
+    if (added > 0) setUnnamed((n) => Math.max(0, n - added));
+    setNames(next);
+  };
 
   // Los elegidos eran de otro guion: se empieza de cero.
   const changeScript = (next: Script) => {
@@ -209,7 +227,12 @@ function SetupBody({ onDone }: { onDone: () => void }) {
               </Button>
             </div>
           </div>
-          <PlayerPicker value={names} onChange={changePlayers} />
+          <PlayerPicker
+            value={names}
+            unnamed={unnamed}
+            onChange={changePlayers}
+            onRemoveUnnamed={() => setUnnamed((n) => n - 1)}
+          />
         </section>
 
         {/* Personajes */}

@@ -16,11 +16,19 @@ import { useGame } from "@/store/game";
  */
 export function PlayerPicker({
   value,
+  unnamed,
   onChange,
+  onRemoveUnnamed,
 }: {
   /** Jugadores elegidos, en orden de asiento. */
   value: string[];
+  /**
+   * Asientos sin nombre («Jugador 6»…), detrás de los elegidos: se ven como
+   * chips elegidos al final y tocarlos los quita.
+   */
+  unnamed: number;
   onChange: (names: string[]) => void;
+  onRemoveUnnamed: () => void;
 }) {
   const roster = useGame((s) => s.roster);
   const setRoster = useGame((s) => s.setRoster);
@@ -50,7 +58,7 @@ export function PlayerPicker({
 
   return (
     <div className="flex flex-col gap-3">
-      {names.length > 0 && (
+      {names.length + unnamed > 0 && (
         <ChipList>
           {names.map((name) => (
             <Chip
@@ -71,6 +79,12 @@ export function PlayerPicker({
               }
             >
               {name}
+            </Chip>
+          ))}
+          {/* Numerados por su asiento, como en el robo («Jugador 6»). */}
+          {Array.from({ length: unnamed }, (_, i) => (
+            <Chip key={`unnamed-${i}`} selected onClick={onRemoveUnnamed}>
+              {format(t().token.unnamed, { n: value.length + i + 1 })}
             </Chip>
           ))}
         </ChipList>
