@@ -259,10 +259,8 @@ export const es = {
     deal: "Repartir sin robar",
   },
   players: {
-    addUnnamed: "Añadir jugador sin nombre",
-    removeUnnamed: "Quitar jugador",
     add: "Añadir jugador",
-    forget: "Olvidar a {name}",
+    remove: "Quitar a {name}",
   },
   // Hoja del guion para los jugadores (QR).
   sheet: {

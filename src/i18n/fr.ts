@@ -259,10 +259,8 @@ export const fr: Messages = {
     deal: "Distribuer",
   },
   players: {
-    addUnnamed: "Ajouter un joueur sans nom",
-    removeUnnamed: "Retirer un joueur",
     add: "Ajouter un joueur",
-    forget: "Oublier {name}",
+    remove: "Retirer {name}",
   },
   // Hoja del guion para los jugadores (QR).
   sheet: {

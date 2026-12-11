@@ -1,121 +1,92 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Plus, X } from "lucide-react";
-import { Chip, ChipList } from "@/components/chip";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { format, t } from "@/i18n";
-import { useGame } from "@/store/game";
+import { MAX_PLAYERS } from "@/lib/rules";
 
 /**
- * Jugadores de la partida, elegidos de los nombres recordados. Se tocan en
- * orden de asiento; los nombres nuevos se recuerdan para la próxima partida.
- * Elegir un nombre lo rellena y cambia su ✕ por ✓: no cambia de tamaño ni
- * mueve a los demás.
+ * Asientos de la partida, en orden: un campo por jugador. Vacío es
+ * «Jugador N» (así se llama en el grimorio y al robar). La ✕ quita el asiento
+ * y el último hueco, «Añadir jugador», suma uno vacío sin abrir el teclado.
+ * Enter («Siguiente» en el móvil) pasa al siguiente o, en el último, añade
+ * otro: los nombres se escriben seguidos sin cerrar el teclado.
  */
-export function PlayerPicker({
+export function PlayerSeats({
   value,
-  unnamed,
   onChange,
-  onRemoveUnnamed,
 }: {
-  /** Jugadores elegidos, en orden de asiento. */
+  /** Nombres en orden de asiento; "" es un asiento sin nombre. */
   value: string[];
-  /**
-   * Asientos sin nombre («Jugador 6»…), detrás de los elegidos: se ven como
-   * chips elegidos al final y tocarlos los quita.
-   */
-  unnamed: number;
   onChange: (names: string[]) => void;
-  onRemoveUnnamed: () => void;
 }) {
-  const roster = useGame((s) => s.roster);
-  const setRoster = useGame((s) => s.setRoster);
-  const [draft, setDraft] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
   const m = t().players;
+  const inputs = useRef<(HTMLInputElement | null)[]>([]);
+  // Campo que recibe el foco cuando ya exista (tras añadir con Enter).
+  const focusNext = useRef<number | null>(null);
 
-  // Los recordados, más los de la partida que no lo estén (p. ej. «Jugador 3»).
-  const names = [...roster, ...value.filter((n) => !roster.includes(n))];
+  useEffect(() => {
+    if (focusNext.current === null) return;
+    inputs.current[focusNext.current]?.focus();
+    focusNext.current = null;
+  }, [value.length]);
 
-  const toggle = (name: string) =>
-    onChange(
-      value.includes(name) ? value.filter((n) => n !== name) : [...value, name],
-    );
+  const rename = (i: number, name: string) =>
+    onChange(value.map((n, j) => (j === i ? name : n)));
+  const remove = (i: number) => onChange(value.filter((_, j) => j !== i));
 
-  const add = () => {
-    const name = draft.trim();
-    if (!name) return;
-    if (!roster.includes(name)) setRoster([...roster, name]);
-    if (!value.includes(name)) onChange([...value, name]);
-    setDraft("");
-    // Sigue escribiendo: el teclado no se cierra entre un nombre y otro.
-    inputRef.current?.focus();
+  const next = (i: number) => {
+    if (i < value.length - 1) inputs.current[i + 1]?.focus();
+    else if (value.length < MAX_PLAYERS) {
+      focusNext.current = value.length;
+      onChange([...value, ""]);
+    }
   };
 
-  const forget = (name: string) => setRoster(roster.filter((n) => n !== name));
-
   return (
-    <div className="flex flex-col gap-3">
-      {names.length + unnamed > 0 && (
-        <ChipList>
-          {names.map((name) => (
-            <Chip
-              key={name}
-              selected={value.includes(name)}
-              onClick={() => toggle(name)}
-              action={
-                roster.includes(name) && (
-                  <button
-                    type="button"
-                    aria-label={format(m.forget, { name })}
-                    onClick={() => forget(name)}
-                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-neutral-400 hover:text-neutral-700"
-                  >
-                    <X className="size-4" />
-                  </button>
-                )
-              }
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      {value.map((name, i) => {
+        const label = name.trim() || format(t().token.unnamed, { n: i + 1 });
+        return (
+          <div key={i} className="relative">
+            <Input
+              ref={(el) => {
+                inputs.current[i] = el;
+              }}
+              value={name}
+              placeholder={format(t().token.unnamed, { n: i + 1 })}
+              aria-label={label}
+              enterKeyHint="next"
+              autoComplete="off"
+              className="pr-10 md:text-base"
+              onChange={(e) => rename(i, e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key !== "Enter") return;
+                e.preventDefault();
+                next(i);
+              }}
+            />
+            <button
+              type="button"
+              aria-label={format(m.remove, { name: label })}
+              onClick={() => remove(i)}
+              className="absolute inset-y-0 right-0 grid w-10 place-items-center rounded-full text-neutral-400 hover:text-neutral-700"
             >
-              {name}
-            </Chip>
-          ))}
-          {/* Numerados por su asiento, como en el robo («Jugador 6»). */}
-          {Array.from({ length: unnamed }, (_, i) => (
-            <Chip key={`unnamed-${i}`} selected onClick={onRemoveUnnamed}>
-              {format(t().token.unnamed, { n: value.length + i + 1 })}
-            </Chip>
-          ))}
-        </ChipList>
-      )}
-      <form
-        className="flex gap-2"
-        onSubmit={(e) => {
-          e.preventDefault();
-          add();
-        }}
-      >
-        <Input
-          ref={inputRef}
-          value={draft}
-          placeholder={m.add}
-          aria-label={m.add}
-          enterKeyHint="enter"
-          onChange={(e) => setDraft(e.target.value)}
-        />
-        <Button
-          type="submit"
-          variant="secondary"
-          size="icon"
-          aria-label={m.add}
-          disabled={!draft.trim()}
-          // Sin quitarle el foco al campo, para que no se cierre el teclado.
-          onPointerDown={(e) => e.preventDefault()}
+              <X className="size-4" />
+            </button>
+          </div>
+        );
+      })}
+      {value.length < MAX_PLAYERS && (
+        <button
+          type="button"
+          onClick={() => onChange([...value, ""])}
+          className="flex h-10 items-center justify-center gap-1.5 rounded-3xl border border-dashed border-neutral-300 text-base text-neutral-500 hover:text-neutral-800"
         >
-          <Plus />
-        </Button>
-      </form>
+          <Plus className="size-4" /> {m.add}
+        </button>
+      )}
     </div>
   );
 }

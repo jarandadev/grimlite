@@ -258,10 +258,8 @@ export const en: Messages = {
     deal: "Deal without drawing",
   },
   players: {
-    addUnnamed: "Add unnamed player",
-    removeUnnamed: "Remove player",
     add: "Add player",
-    forget: "Forget {name}",
+    remove: "Remove {name}",
   },
   // Hoja del guion para los jugadores (QR).
   sheet: {

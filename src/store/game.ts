@@ -127,7 +127,6 @@ type State = {
   view: View;
   notes: string;
   /** Nombres de jugadores conocidos, para elegirlos rápido en cada partida. */
-  roster: string[];
   /** Guiones personalizados guardados, para cambiar entre ellos sin pegarlos. */
   scripts: Script[];
   settings: Settings;
@@ -166,7 +165,6 @@ type Actions = {
   endGame: () => void;
   setView: (view: Partial<View>) => void;
   setNotes: (notes: string) => void;
-  setRoster: (roster: string[]) => void;
   /** Guarda un guion personalizado (sustituye al que tenga el mismo nombre). */
   saveScript: (script: Script) => void;
   forgetScript: (id: string) => void;
@@ -467,7 +465,6 @@ export const useGame = create<State & Actions>()(
       future: [],
       view: { x: 0, y: 0, scale: 1 },
       notes: "",
-      roster: [],
       scripts: [],
       settings: { timerMinutes: 5 },
       timer: { endsAt: null, remainingMs: 5 * 60_000 },
@@ -672,7 +669,6 @@ export const useGame = create<State & Actions>()(
 
       setView: (view) => set({ view: { ...get().view, ...view } }),
       setNotes: (notes) => set({ notes }),
-      setRoster: (roster) => set({ roster }),
       saveScript: (script) =>
         set({
           scripts: [
@@ -708,7 +704,6 @@ export const useGame = create<State & Actions>()(
         future: s.future.slice(0, 30),
         view: s.view,
         notes: s.notes,
-        roster: s.roster,
         scripts: s.scripts,
         settings: s.settings,
         timer: s.timer,

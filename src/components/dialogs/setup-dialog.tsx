@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Dices, Minus, Plus, Shuffle, QrCode } from "lucide-react";
+import { Dices, Shuffle, QrCode } from "lucide-react";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -31,7 +31,7 @@ import {
   useGame,
   type Script,
 } from "@/store/game";
-import { PlayerPicker } from "./player-picker";
+import { PlayerSeats } from "./player-picker";
 import { ScriptPicker } from "./script-picker";
 import { useUi } from "@/store/ui";
 import { shareScript } from "@/lib/script-link";
@@ -72,25 +72,15 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   const m = t().setup;
 
   const [script, setScript] = useState<Script>(game?.script ?? DEFAULT_SCRIPT);
-  // Lo habitual es repetir grupo: empieza con los jugadores de la anterior,
-  // en el orden en que el narrador los dejó colocados en el grimorio.
+  // Lo habitual es repetir grupo: empieza con los asientos de la anterior,
+  // en el orden en que el narrador los dejó colocados en el grimorio. La
+  // primera vez, 7 sin nombre, para probar la app sin preparar nada.
   const [names, setNames] = useState<string[]>(() =>
-    seatsInTableOrder(game?.seats ?? [])
-      .map((s) => s.name)
-      .filter(Boolean),
-  );
-  // Asientos sin nombre («Jugador 6»…), para montar una partida rápido sin
-  // escribir nombres. Van detrás de los elegidos; también se repiten. La
-  // primera vez (sin partida ni nombres guardados) se empieza con 7, para
-  // probar la app sin preparar nada.
-  const [unnamed, setUnnamed] = useState(() =>
     game
-      ? seatsInTableOrder(game.seats).filter((s) => !s.name).length
-      : useGame.getState().roster.length === 0
-        ? FIRST_GAME_PLAYERS
-        : 0,
+      ? seatsInTableOrder(game.seats).map((s) => s.name)
+      : Array<string>(FIRST_GAME_PLAYERS).fill(""),
   );
-  const players = names.length + unnamed;
+  const players = names.length;
   // Sin personajes elegidos: se eligen a mano o con «Aleatorio».
   const [selected, setSelected] = useState<string[]>([]);
   // Robo o reparto pendiente de confirmar porque la distribución no cuadra.
@@ -99,14 +89,6 @@ function SetupBody({ onDone }: { onDone: () => void }) {
 
   const reroll = (ids: string[], count: number) =>
     setSelected(randomSelection(ids, Math.max(count, MIN_PLAYERS)));
-
-  // Un nombre nuevo ocupa el primer asiento sin nombre, si lo hay: el total
-  // no cambia (se le pone nombre a «Jugador 6»).
-  const changePlayers = (next: string[]) => {
-    const added = next.length - names.length;
-    if (added > 0) setUnnamed((n) => Math.max(0, n - added));
-    setNames(next);
-  };
 
   // Los elegidos eran de otro guion: se empieza de cero.
   const changeScript = (next: Script) => {
@@ -151,16 +133,13 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   );
 
   const start = (deal: boolean) => {
-    // Recuerda a todos los que juegan para las siguientes partidas.
-    const { roster, setRoster } = useGame.getState();
-    setRoster([...roster, ...names.filter((n) => !roster.includes(n))]);
     useGame.getState().startGame({
       script,
       playerCount: players,
       characterIds: selected.filter((id) =>
         CORE_TEAMS.includes(CHARACTER_BY_ID[id]?.team as never),
       ),
-      names: [...names, ...Array<string>(unnamed).fill("")],
+      names: names.map((n) => n.trim()),
       deal,
     });
     onDone();
@@ -196,43 +175,10 @@ function SetupBody({ onDone }: { onDone: () => void }) {
 
         {/* Jugadores */}
         <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-between gap-2">
-            <SectionTitle count={players} ok={validCount}>
-              {m.playerCount}
-            </SectionTitle>
-            {/* + suma asientos sin nombre («Jugador N»); − quita el último
-              jugador: primero los sin nombre y después el último elegido. */}
-            <div className="flex items-center gap-1">
-              <Button
-                variant="secondary"
-                size="icon"
-                aria-label={t().players.removeUnnamed}
-                disabled={players === 0}
-                onClick={() =>
-                  unnamed > 0
-                    ? setUnnamed((n) => n - 1)
-                    : setNames((list) => list.slice(0, -1))
-                }
-              >
-                <Minus />
-              </Button>
-              <Button
-                variant="secondary"
-                size="icon"
-                aria-label={t().players.addUnnamed}
-                disabled={players >= MAX_PLAYERS}
-                onClick={() => setUnnamed((n) => n + 1)}
-              >
-                <Plus />
-              </Button>
-            </div>
-          </div>
-          <PlayerPicker
-            value={names}
-            unnamed={unnamed}
-            onChange={changePlayers}
-            onRemoveUnnamed={() => setUnnamed((n) => n - 1)}
-          />
+          <SectionTitle count={players} ok={validCount}>
+            {m.playerCount}
+          </SectionTitle>
+          <PlayerSeats value={names} onChange={setNames} />
         </section>
 
         {/* Personajes */}

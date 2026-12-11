@@ -259,10 +259,8 @@ export const ca: Messages = {
     deal: "Repartir sense robar",
   },
   players: {
-    addUnnamed: "Afegir jugador sense nom",
-    removeUnnamed: "Treure jugador",
     add: "Afegeix un jugador",
-    forget: "Oblida {name}",
+    remove: "Treu {name}",
   },
   // Hoja del guion para los jugadores (QR).
   sheet: {
