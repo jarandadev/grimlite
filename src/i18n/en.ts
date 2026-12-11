@@ -201,6 +201,13 @@ export const en: Messages = {
     review: "Review",
     continue: "Continue anyway",
   },
+  win: {
+    good: "Good wins",
+    evil: "Evil wins",
+    demonDead: "The Demon has died.",
+    twoAlive: "Only two players are left alive.",
+    keepPlaying: "Keep playing",
+  },
   timer: {
     start: "Start",
     pause: "Pause",

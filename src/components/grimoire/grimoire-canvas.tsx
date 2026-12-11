@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useGame,
   isPlayer,
+  seatLabel,
   TOKEN_SIZE,
   REMINDER_SIZE,
   type Seat,
@@ -400,7 +401,7 @@ export function GrimoireCanvas() {
               </div>
             ))}
             {/* Insignias por encima de los recordatorios: nunca quedan tapadas. */}
-            {game.seats.map((seat) => (
+            {game.seats.map((seat, index) => (
               <div
                 key={`badges-${seat.id}`}
                 className="pointer-events-none absolute"
@@ -412,6 +413,9 @@ export function GrimoireCanvas() {
               >
                 <SeatBadges
                   seat={seat}
+                  // Los jugadores sin nombre llevan «Jugador N», como en su
+                  // menú; legendarios y lóricos, ninguno.
+                  label={isPlayer(seat) ? seatLabel(seat, index) : undefined}
                   execution={game.executions?.[seat.id]}
                   executionLeader={leader === seat.id}
                   nightNumber={

@@ -202,6 +202,13 @@ export const ca: Messages = {
     review: "Revisa",
     continue: "Continua igualment",
   },
+  win: {
+    good: "Guanyen els bons",
+    evil: "Guanyen els malvats",
+    demonDead: "El Dimoni ha mort.",
+    twoAlive: "Només queden dos jugadors vius.",
+    keepPlaying: "Continuar jugant",
+  },
   timer: {
     start: "Inicia",
     pause: "Pausa",

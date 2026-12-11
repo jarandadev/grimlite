@@ -54,11 +54,14 @@ const BADGE =
  */
 export function SeatBadges({
   seat,
+  label,
   nightNumber,
   execution,
   executionLeader = false,
 }: {
   seat: Seat;
+  /** Nombre bajo la ficha: el suyo o «Jugador N». */
+  label?: string;
   nightNumber?: number;
   /** Votos recibidos al ser nominado. */
   execution?: number;
@@ -70,8 +73,7 @@ export function SeatBadges({
       className="pointer-events-none relative"
       style={{ width: TOKEN_SIZE, height: TOKEN_SIZE }}
     >
-      {/* Sin nombre no se muestra etiqueta: «Jugador 3» solo sería ruido. */}
-      {seat.name && (
+      {label && (
         <div className="absolute top-full left-1/2 mt-1.5 -translate-x-1/2">
           <span
             className={cn(
@@ -79,7 +81,7 @@ export function SeatBadges({
               !seat.alive && "bg-neutral-100 text-neutral-500",
             )}
           >
-            {seat.name}
+            {label}
           </span>
         </div>
       )}

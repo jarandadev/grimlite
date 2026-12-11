@@ -9,6 +9,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { t } from "@/i18n";
 import { useGame } from "@/store/game";
 import { cn } from "@/lib/utils";
@@ -20,7 +27,8 @@ import { BAR_ICONS, FloatingBar, IconButton } from "./icon-button";
  * despliega +1 / −1 min. Guarda la hora de fin, así sobrevive a recargas.
  * En reposo, +/− cambian la duración, que es a la que vuelve «Reiniciar»;
  * en marcha o en pausa solo añaden o quitan tiempo a la cuenta actual.
- * Al llegar a cero se para solo, vibra y se queda en rojo hasta reiniciar.
+ * Al llegar a cero se para solo, vibra y lo avisa; cerrar el aviso lo
+ * reinicia.
  */
 export function DayTimer() {
   const timer = useGame((s) => s.timer);
@@ -51,6 +59,8 @@ export function DayTimer() {
   const m = t().timer;
   const mobile = useIsMobile();
 
+  const reset = () => setTimer({ endsAt: null, remainingMs: duration });
+
   const toggle = () => {
     if (running) setTimer({ endsAt: null, remainingMs: remaining });
     else {
@@ -79,13 +89,7 @@ export function DayTimer() {
   const label = `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 
   return (
-    <FloatingBar
-      className={cn(
-        "gap-0",
-        BAR_ICONS,
-        done && "bg-danger ring-danger text-white",
-      )}
-    >
+    <FloatingBar className={cn("gap-0", BAR_ICONS)}>
       {/* Ancho de «00:00» aunque se vea «5:00»: al pasar a dos cifras nada
         se mueve. */}
       {mobile ? (
@@ -96,10 +100,7 @@ export function DayTimer() {
               <Button
                 variant="ghost"
                 aria-label={m.adjust}
-                className={cn(
-                  "h-10 rounded-full px-2 text-base font-semibold tabular-nums max-[359px]:px-1.5 max-[359px]:text-sm",
-                  done && "hover:bg-white/15 hover:text-white",
-                )}
+                className="h-10 rounded-full px-2 text-base font-semibold tabular-nums max-[359px]:px-1.5 max-[359px]:text-sm"
               />
             }
           >
@@ -147,10 +148,23 @@ export function DayTimer() {
       <IconButton
         label={m.reset}
         disabled={atRest}
-        onClick={() => setTimer({ endsAt: null, remainingMs: duration })}
+        onClick={reset}
       >
         <RotateCcw />
       </IconButton>
+      {/* Cualquier forma de cerrarlo reinicia el reloj. */}
+      <AlertDialog open={done} onOpenChange={(open) => !open && reset()}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{m.done}</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button size="lg" onClick={reset}>
+              <RotateCcw /> {m.reset}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </FloatingBar>
   );
 }

@@ -202,6 +202,13 @@ export const fr: Messages = {
     review: "Vérifier",
     continue: "Continuer quand même",
   },
+  win: {
+    good: "Le Bien gagne",
+    evil: "Le Mal gagne",
+    demonDead: "Le Démon est mort.",
+    twoAlive: "Il ne reste que deux joueurs en vie.",
+    keepPlaying: "Continuer la partie",
+  },
   timer: {
     start: "Démarrer",
     pause: "Pause",

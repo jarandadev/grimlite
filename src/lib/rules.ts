@@ -309,3 +309,33 @@ export function sleepsForGood(
     !WAKES_WHEN_DEAD.has(characterId ?? "")
   );
 }
+
+export type Winner = { team: "good" | "evil"; reason: "demonDead" | "twoAlive" };
+
+/**
+ * Las dos victorias generales del juego, sacadas del grimorio: sin Demonio
+ * vivo ganan los buenos y con solo dos jugadores vivos, los malvados. Solo
+ * cuentan los jugadores (no viajeros, legendarios ni lóricos) y el sudario.
+ * Si la Mujer Escarlata sigue viva con 5 o más jugadores vivos al morir el
+ * Demonio (4 o más tras su muerte), pasa a serlo: no se avisa. Lo demás
+ * (Santo, Alcalde, Gemelo Malvado…) lo anuncia el narrador.
+ */
+export function winner(
+  seats: { alive: boolean; characterId?: string | null }[],
+): Winner | null {
+  const players = seats.filter((s) => {
+    const team = CHARACTER_BY_ID[s.characterId ?? ""]?.team;
+    return team && team !== "traveller" && team !== "fabled" && team !== "loric";
+  });
+  const isDemon = (s: (typeof players)[number]) =>
+    CHARACTER_BY_ID[s.characterId ?? ""]?.team === "demon";
+  if (!players.some(isDemon)) return null;
+  const alive = players.filter((s) => s.alive);
+  if (!alive.some(isDemon)) {
+    const heir = alive.some((s) => s.characterId === "scarletwoman");
+    if (heir && alive.length >= 4) return null;
+    return { team: "good", reason: "demonDead" };
+  }
+  if (alive.length <= 2) return { team: "evil", reason: "twoAlive" };
+  return null;
+}

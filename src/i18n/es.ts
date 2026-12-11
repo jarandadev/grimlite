@@ -202,6 +202,13 @@ export const es = {
     review: "Revisar",
     continue: "Continuar igualmente",
   },
+  win: {
+    good: "Ganan los buenos",
+    evil: "Ganan los malvados",
+    demonDead: "El Demonio ha muerto.",
+    twoAlive: "Solo quedan dos jugadores vivos.",
+    keepPlaying: "Seguir jugando",
+  },
   timer: {
     start: "Iniciar",
     pause: "Pausar",

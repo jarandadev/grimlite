@@ -75,7 +75,9 @@ export function CharacterChoice({
         "relative rounded-2xl p-2 transition hover:bg-neutral-100 disabled:opacity-30 disabled:hover:bg-transparent",
         withAbility
           ? "flex items-center gap-3 text-left"
-          : "grid place-items-center",
+          : // Arriba, no centradas: con el nombre de quien lo lleva debajo
+            // la fila crece y las demás fichas quedaban más bajas.
+            "grid content-start justify-items-center",
         on && "bg-neutral-100 ring-2 ring-neutral-900",
         on === false && !disabled && "opacity-50",
       )}

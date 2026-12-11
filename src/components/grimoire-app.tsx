@@ -18,6 +18,7 @@ import { SetupDialog } from "./dialogs/setup-dialog";
 import { DrawScreen } from "./dialogs/draw-screen";
 import { AboutDialog } from "./dialogs/app-dialogs";
 import { ShareScriptScreen } from "./dialogs/share-script";
+import { WinAlert } from "./dialogs/win-alert";
 import { useActiveLocale, useHydrated } from "@/lib/use-app-state";
 
 /** Registra el service worker (solo en producción, para no cachear en dev). */
@@ -92,6 +93,7 @@ export function GrimoireApp() {
       <CharacterPicker />
       <ShowDialog />
       <DrawScreen />
+      <WinAlert />
     </TooltipProvider>
   );
 }
