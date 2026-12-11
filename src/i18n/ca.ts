@@ -8,7 +8,8 @@ export const ca: Messages = {
     slogan: "Narrar, fet senzill.",
     description:
       "Un grimori de butxaca per narrar partides de Blood on the Clocktower en persona",
-    about: "Tot el necessari per narrar, a un toc i sense res que sobri.",
+    about:
+      "Funciona com el grimori físic: fitxes, recordatoris i les teves decisions; no porta la partida per tu. Només afegeix petites ajudes, com el color de cada tipus de personatge, qui està borratxo o enverinat a l’ordre nocturn o compartir el guió amb cada jugador amb un QR.",
     ccc: "Contingut creat per la comunitat. No afiliat a The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower és una marca de Steven Medway i The Pandemonium Institute.",

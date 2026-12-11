@@ -9,7 +9,7 @@ export const fr: Messages = {
     description:
       "Un grimoire de poche pour mener des parties de Blood on the Clocktower en présentiel",
     about:
-      "Tout le nécessaire pour mener la partie, à portée de doigt et rien de plus.",
+      "Il fonctionne comme le grimoire physique : jetons, marqueurs et vos décisions ; il ne mène pas la partie à votre place. Il n’ajoute que de petites aides, comme une couleur pour chaque type de personnage, qui est ivre ou empoisonné dans l’ordre de nuit, ou partager le script avec chaque joueur grâce à un QR code.",
     ccc: "Contenu créé par la communauté. Non affilié à The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower est une marque de Steven Medway et The Pandemonium Institute.",

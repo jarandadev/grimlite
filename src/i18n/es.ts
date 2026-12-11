@@ -6,7 +6,8 @@ export const es = {
     slogan: "Narrar, hecho simple.",
     description:
       "Un grimorio de bolsillo para narrar partidas de Blood on the Clocktower en persona",
-    about: "Todo lo necesario para narrar, a un toque y sin nada que sobre.",
+    about:
+      "Funciona como el grimorio físico: fichas, recordatorios y tus decisiones; no lleva la partida por ti. Solo añade pequeñas ayudas, como el color de cada tipo de personaje, quién está borracho o envenenado en el orden nocturno o compartir el guion con cada jugador mediante un QR.",
     ccc: "Contenido creado por la comunidad. No afiliado a The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower es una marca de Steven Medway y The Pandemonium Institute.",

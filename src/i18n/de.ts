@@ -9,7 +9,7 @@ export const de: Messages = {
     description:
       "Ein Grimoire für die Hosentasche, um Blood on the Clocktower am Tisch zu leiten",
     about:
-      "Alles, was du zum Leiten brauchst, einen Tipp entfernt und nichts darüber hinaus.",
+      "Es funktioniert wie das echte Grimoire: Marker, Erinnerungen und deine Entscheidungen; es leitet das Spiel nicht für dich. Es fügt nur kleine Hilfen hinzu, etwa eine Farbe für jeden Charaktertyp, wer in der Nachtreihenfolge betrunken oder vergiftet ist, oder das Skript per QR-Code mit allen Spielern teilen.",
     ccc: "Von der Community erstellte Inhalte. Nicht mit The Pandemonium Institute verbunden.",
     trademark:
       "Blood on the Clocktower ist eine Marke von Steven Medway und The Pandemonium Institute.",
