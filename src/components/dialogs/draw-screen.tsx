@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { getCharacter } from "@/lib/characters";
 import { useViewport } from "@/lib/use-viewport";
@@ -26,11 +27,30 @@ export function DrawScreen() {
 
   return (
     <Fullscreen>
+      <TrapBack />
       {draw.step === "handoff" && <Handoff name={name} />}
       {draw.step === "reveal" && <Reveal characterId={draw.revealed} />}
       {draw.step === "return" && <Return />}
     </Fullscreen>
   );
+}
+
+/**
+ * Mientras se roba, «atrás» (botón o gesto del móvil) no hace nada: si no,
+ * un jugador podría salir de la app o del navegador con el móvil en la mano.
+ * Se deja una entrada de más en el historial y, si se vuelve de ella, se repone.
+ */
+function TrapBack() {
+  useEffect(() => {
+    const trap = () => {
+      if (!history.state?.grimliteDraw)
+        history.pushState({ ...history.state, grimliteDraw: true }, "");
+    };
+    trap();
+    window.addEventListener("popstate", trap);
+    return () => window.removeEventListener("popstate", trap);
+  }, []);
+  return null;
 }
 
 /** Pantalla centrada común a todos los pasos. */

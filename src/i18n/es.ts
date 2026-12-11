@@ -60,6 +60,7 @@ export const es = {
     about: "Acerca de",
     language: "Idioma",
     recenter: "Centrar vista",
+    arrangeCircle: "Recolocar en círculo",
     clearExecutions: "Quitar marcas de ejecución",
   },
   dock: {
@@ -189,6 +190,7 @@ export const es = {
     saveScript: "Guardar guion",
     importError:
       "No se ha podido leer el guion. Debe ser un JSON de guion de Blood on the Clocktower.",
+    unknownCharacters: "No se reconocen y quedan fuera: {names}",
     importedScript: "Guion importado",
     playerCount: "Jugadores",
     characters: "Personajes",

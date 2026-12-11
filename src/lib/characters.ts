@@ -210,11 +210,17 @@ export function scriptExtras(script: { id: string; characterIds: string[] }) {
  * Lee un guion exportado con el editor oficial (script.bloodontheclocktower.com).
  * Acepta tanto `["id", ...]` como `[{ id }, ...]` y una entrada `_meta`.
  */
-export function parseScriptJson(text: string): { name: string; ids: string[] } {
+export function parseScriptJson(text: string): {
+  name: string;
+  ids: string[];
+  /** Entradas que no son ningún personaje conocido (caseros, nuevos…). */
+  unknown: string[];
+} {
   const raw = JSON.parse(text) as unknown;
   if (!Array.isArray(raw)) throw new Error("not-array");
   let name = "";
   const ids: string[] = [];
+  const unknown: string[] = [];
   for (const entry of raw) {
     const id =
       typeof entry === "string" ? entry : (entry as { id?: string })?.id;
@@ -225,7 +231,8 @@ export function parseScriptJson(text: string): { name: string; ids: string[] } {
     }
     const normalized = id.toLowerCase().replace(/[^a-z]/g, "");
     if (CHARACTER_BY_ID[normalized]) ids.push(normalized);
+    else unknown.push((entry as { name?: string })?.name || id);
   }
   if (ids.length === 0) throw new Error("empty");
-  return { name, ids };
+  return { name, ids, unknown };
 }

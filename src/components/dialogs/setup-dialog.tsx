@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Dices, Shuffle, QrCode } from "lucide-react";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -32,7 +32,7 @@ import {
   type Script,
 } from "@/store/game";
 import { PlayerPicker } from "./player-picker";
-import { ScriptPicker, readScript, storeScript } from "./script-picker";
+import { ScriptPicker } from "./script-picker";
 import { useUi } from "@/store/ui";
 import { shareScript } from "@/lib/script-link";
 import {
@@ -103,23 +103,6 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   // Con el Borracho hay una ficha más que jugadores (el Aldeano que cree ser).
   const expectedTotal = players + (selected.includes(DRUNK) ? 1 : 0);
   const countOk = coreSelected === expectedTotal && !mismatch;
-
-  // Ctrl+V con un guion en el portapapeles, fuera de los campos de texto:
-  // se guarda y se elige.
-  const changeRef = useRef(changeScript);
-  useEffect(() => {
-    changeRef.current = changeScript;
-  });
-  useEffect(() => {
-    const onPaste = (e: ClipboardEvent) => {
-      if ((e.target as HTMLElement).closest?.("input, textarea")) return;
-      const text = e.clipboardData?.getData("text").trim() ?? "";
-      const parsed = text.startsWith("[") ? readScript(text) : null;
-      if (parsed) changeRef.current(storeScript(parsed));
-    };
-    document.addEventListener("paste", onPaste);
-    return () => document.removeEventListener("paste", onPaste);
-  }, []);
 
   const toggle = (id: string) => {
     setSelected((s) =>

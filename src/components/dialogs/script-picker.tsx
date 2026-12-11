@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ClipboardPaste, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/modal";
 import { Button } from "@/components/ui/button";
@@ -24,15 +24,23 @@ export function editionScript(edition: string): Script {
   };
 }
 
-/** Lee un guion en JSON (del editor oficial o de cualquier web). */
-export function readScript(text: string): Script | null {
+/**
+ * Lee un guion en JSON (del editor oficial o de cualquier web), con los
+ * personajes que no se reconocen y se quedan fuera.
+ */
+export function readScript(
+  text: string,
+): { script: Script; unknown: string[] } | null {
   try {
-    const { name, ids } = parseScriptJson(text);
+    const { name, ids, unknown } = parseScriptJson(text);
     if (ids.length === 0) return null;
     return {
-      id: "",
-      name: name || t().setup.importedScript,
-      characterIds: ids,
+      script: {
+        id: "",
+        name: name || t().setup.importedScript,
+        characterIds: ids,
+      },
+      unknown,
     };
   } catch {
     return null;
@@ -62,6 +70,10 @@ export function ScriptPicker({
   const saved = useGame((s) => s.scripts);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(false);
+  // Guion pegado con Ctrl+V que no se reconoce entero: se abre para verlo.
+  const [pasted, setPasted] = useState<{ text: string; n: number } | null>(
+    null,
+  );
   const m = t().setup;
   const official = (SCRIPT_EDITIONS as readonly string[]).includes(value.id);
   // Un guion personalizado de antes de poder guardarlos sigue apareciendo.
@@ -70,6 +82,29 @@ export function ScriptPicker({
       ? saved
       : [...saved, value];
   const isSaved = saved.some((s) => s.id === value.id);
+
+  // Ctrl+V con un guion en el portapapeles, fuera de los campos de texto: se
+  // guarda y se elige; si falta algún personaje, se abre la ventana con el aviso.
+  const onChangeRef = useRef(onChange);
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  });
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      if ((e.target as HTMLElement).closest?.("input, textarea")) return;
+      const text = e.clipboardData?.getData("text").trim() ?? "";
+      const read = text.startsWith("[") ? readScript(text) : null;
+      if (!read) return;
+      if (read.unknown.length === 0)
+        onChangeRef.current(storeScript(read.script));
+      else {
+        setPasted((p) => ({ text, n: (p?.n ?? 0) + 1 }));
+        setAdding(true);
+      }
+    };
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, []);
 
   const choose = (id: string) => {
     if (id === value.id) return;
@@ -130,11 +165,18 @@ export function ScriptPicker({
         )}
       </div>
       <ScriptEditor
+        // Se monta de nuevo con cada guion pegado para empezar con su JSON.
+        key={pasted?.n ?? 0}
+        initialText={pasted?.text}
         open={adding}
-        onClose={() => setAdding(false)}
+        onClose={() => {
+          setAdding(false);
+          setPasted(null);
+        }}
         onSave={(script) => {
           onChange(storeScript(script));
           setAdding(false);
+          setPasted(null);
         }}
       />
       {isSaved && (
@@ -172,21 +214,25 @@ function scriptJson(script: Script) {
 function ScriptEditor({
   open,
   editing,
+  initialText,
   onClose,
   onSave,
 }: {
   open: boolean;
   editing?: Script;
+  /** JSON con el que empieza (un guion pegado con Ctrl+V). */
+  initialText?: string;
   onClose: () => void;
   onSave: (script: Script) => void;
 }) {
-  const initial = editing ? scriptJson(editing) : "";
+  const initial = editing ? scriptJson(editing) : (initialText ?? "");
   const [text, setText] = useState(initial);
   // Nombre cambiado a mano; si no, el del JSON.
   const [name, setName] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const m = t().setup;
-  const parsed = text.trim() ? readScript(text) : null;
+  const read = text.trim() ? readScript(text) : null;
+  const parsed = read?.script ?? null;
   const script = parsed && { ...parsed, name: name?.trim() || parsed.name };
   const invalid = text.trim() !== "" && !parsed;
 
@@ -246,6 +292,11 @@ function ScriptEditor({
             })}
           </p>
         )}
+        {read && read.unknown.length > 0 && (
+          <p className="text-sm text-amber-700">
+            {format(m.unknownCharacters, { names: read.unknown.join(", ") })}
+          </p>
+        )}
         {invalid && <p className="text-destructive text-sm">{m.importError}</p>}
         <input
           ref={fileRef}
@@ -265,7 +316,7 @@ function ScriptEditor({
           disabled={!script}
           onClick={() => {
             onSave(script!);
-            setText(editing ? scriptJson(script!) : "");
+            setText(editing ? scriptJson(script!) : initial);
             setName(null);
           }}
         >

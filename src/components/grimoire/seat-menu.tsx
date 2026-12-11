@@ -28,6 +28,7 @@ import {
   isPlayer,
   remindersAfterAdding,
   seatAlignment,
+  seatLabel,
   useGame,
 } from "@/store/game";
 import { executionLeader, votesRequired } from "@/lib/rules";
@@ -271,6 +272,20 @@ function ExecutionVotes({ seatId }: { seatId: string }) {
   const current = game.executions?.[seatId];
   // El mismo color que la marca de la ficha: rojo si va en cabeza, gris si no.
   const leader = executionLeader(game.executions) === seatId;
+  // Lo que hay que superar: los más votados de los demás. Con esos votos o
+  // menos no saldría ejecutado, así que esos números se atenúan.
+  const others = Object.entries(game.executions ?? {}).filter(
+    ([id]) => id !== seatId,
+  );
+  const top = Math.max(0, ...others.map(([, v]) => v));
+  const topNames = others
+    .filter(([, v]) => v === top)
+    .map(([id]) => {
+      const i = game.seats.findIndex((s) => s.id === id);
+      return i >= 0 ? seatLabel(game.seats[i], i) : null;
+    })
+    .filter(Boolean)
+    .join(", ");
 
   // Tocar el número marcado lo quita; cualquier otro lo cambia.
   const pick = (votes: number) =>
@@ -289,6 +304,11 @@ function ExecutionVotes({ seatId }: { seatId: string }) {
       <SectionLabel as="p" className="flex items-center gap-1.5">
         <Axe className="size-3.5" aria-hidden />
         {t().token.execution}
+        {top > 0 && topNames && (
+          <span className="ml-auto truncate pl-2 tabular-nums">
+            {topNames}: {top}
+          </span>
+        )}
       </SectionLabel>
       <div className="flex flex-wrap gap-1">
         {Array.from({ length: players - min + 1 }, (_, i) => min + i).map(
@@ -303,6 +323,7 @@ function ExecutionVotes({ seatId }: { seatId: string }) {
                 className={cn(
                   "grid size-10 cursor-pointer place-items-center rounded-full text-sm font-semibold tabular-nums ring-1 transition-colors",
                   !on && "ring-neutral-200 hover:bg-neutral-100",
+                  !on && v <= top && "opacity-50",
                   on &&
                     (leader
                       ? "bg-danger ring-danger text-white"

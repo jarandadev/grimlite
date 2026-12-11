@@ -63,6 +63,7 @@ export const en: Messages = {
     about: "About",
     language: "Language",
     recenter: "Center view",
+    arrangeCircle: "Arrange in a circle",
     clearExecutions: "Clear execution marks",
   },
   dock: {
@@ -190,6 +191,7 @@ export const en: Messages = {
     saveScript: "Save script",
     importError:
       "The script could not be read. It must be a Blood on the Clocktower script JSON.",
+    unknownCharacters: "Not recognised, left out: {names}",
     importedScript: "Imported script",
     playerCount: "Players",
     characters: "Characters",

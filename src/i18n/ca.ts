@@ -62,6 +62,7 @@ export const ca: Messages = {
     about: "Quant a",
     language: "Idioma",
     recenter: "Centra la vista",
+    arrangeCircle: "Recol·locar en cercle",
     clearExecutions: "Treu les marques d’execució",
   },
   dock: {
@@ -189,6 +190,7 @@ export const ca: Messages = {
     saveScript: "Desa el guió",
     importError:
       "No s’ha pogut llegir el guió. Ha de ser un JSON de guió de Blood on the Clocktower.",
+    unknownCharacters: "No es reconeixen i queden fora: {names}",
     importedScript: "Guió importat",
     playerCount: "Jugadors",
     characters: "Personatges",
