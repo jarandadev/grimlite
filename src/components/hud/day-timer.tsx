@@ -84,6 +84,16 @@ export function DayTimer() {
         done && "bg-danger ring-danger text-white",
       )}
     >
+      {/* Escritorio: −1 y +1 min a los lados del tiempo, que hay sitio. En
+        móvil no caben: se despliegan tocando el tiempo. */}
+      <IconButton
+        label={m.minus}
+        className="hidden sm:inline-flex"
+        disabled={atRest && minutes <= 1}
+        onClick={() => adjust(-1)}
+      >
+        <Minus />
+      </IconButton>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -117,6 +127,13 @@ export function DayTimer() {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
+      <IconButton
+        label={m.plus}
+        className="hidden sm:inline-flex"
+        onClick={() => adjust(1)}
+      >
+        <Plus />
+      </IconButton>
       <IconButton
         label={running ? m.pause : m.start}
         onClick={toggle}

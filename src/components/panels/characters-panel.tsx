@@ -76,6 +76,8 @@ export function CharactersPanel() {
         )
     : [];
   const extra = scriptExtras(script).filter(matches);
+  const extraTeams = new Set(scriptExtras(script).map((c) => c.team));
+  const singleTeam = extraTeams.size === 1 ? [...extraTeams][0] : undefined;
 
   const relevant = (id: string) =>
     onlyInPlay ? inPlay.has(id) : script.characterIds.includes(id);
@@ -125,7 +127,9 @@ export function CharactersPanel() {
               onClick={() => setShowExtra((v) => !v)}
               className="mt-2 flex w-full items-center justify-between rounded-xl py-2 pr-1 text-neutral-500"
             >
-              <SectionLabel as="span">
+              {/* De un solo tipo, la cabecera ya es su etiqueta (con su
+                color) y dentro no se repite; mezclados, cada grupo la suya. */}
+              <SectionLabel as="span" team={singleTeam}>
                 {extra.every((c) => c.team === "traveller")
                   ? m.travellers
                   : extra.some((c) => c.team === "traveller")
@@ -136,7 +140,9 @@ export function CharactersPanel() {
                 className={`size-4 transition-transform ${showExtra || q ? "rotate-180" : ""}`}
               />
             </button>
-            {(showExtra || q) && <TeamGroups characters={extra} />}
+            {(showExtra || q) && (
+              <TeamGroups characters={extra} hideLabel={!!singleTeam} />
+            )}
           </>
         )}
 
@@ -163,9 +169,11 @@ export function CharactersPanel() {
 function TeamGroups({
   characters,
   holders,
+  hideLabel = false,
 }: {
   characters: Character[];
   holders?: (id: string) => React.ReactNode;
+  hideLabel?: boolean;
 }) {
   return (
     <>
@@ -174,9 +182,11 @@ function TeamGroups({
         if (items.length === 0) return null;
         return (
           <section key={team} className="mt-2">
-            <SectionLabel team={team} className="mb-1">
-              {t().teams[team]}
-            </SectionLabel>
+            {!hideLabel && (
+              <SectionLabel team={team} className="mb-1">
+                {t().teams[team]}
+              </SectionLabel>
+            )}
             <ul className="flex flex-col">
               {items.map((c) => (
                 <CharacterRow

@@ -8,6 +8,7 @@ import {
   Replace,
   Skull,
   Trash2,
+  LogOut,
   ArrowLeftRight,
 } from "lucide-react";
 import { TokenMenu } from "./token-menu";
@@ -240,9 +241,14 @@ export function SeatMenu({
             })}
           </MenuItem>
         )}
-        <MenuItem icon={<Trash2 />} destructive onClick={remove}>
-          {m.removePlayer}
-        </MenuItem>
+        {/* Los jugadores no se quitan (tampoco se añaden): solo un viajero
+          puede irse a mitad de partida. Exiliarlo es matarlo: se queda en su
+          sitio, muerto. */}
+        {character?.team === "traveller" && (
+          <MenuItem icon={<LogOut />} destructive onClick={remove}>
+            {m.travellerLeaves}
+          </MenuItem>
+        )}
       </MenuList>
     </TokenMenu>
   );

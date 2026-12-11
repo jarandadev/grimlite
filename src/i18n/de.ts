@@ -9,16 +9,13 @@ export const de: Messages = {
     description:
       "Ein Grimoire für die Hosentasche, um Blood on the Clocktower am Tisch zu leiten",
     about:
-      "Alles, was du während des Spiels brauchst, nur einen Tipp entfernt und immer im Blick. Einfach, klar und ohne Überflüssiges.",
+      "Alles, was du zum Leiten brauchst, einen Tipp entfernt und nichts darüber hinaus.",
     ccc: "Von der Community erstellte Inhalte. Nicht mit The Pandemonium Institute verbunden.",
     trademark:
       "Blood on the Clocktower ist eine Marke von Steven Medway und The Pandemonium Institute.",
-    sources:
-      "Icons und Charakterdaten: release.botc.app. Charaktertexte: offizielle Übersetzung von The Pandemonium Institute.",
+    sources: "Charaktersymbole und -texte: The Pandemonium Institute.",
     credits: "Von jarandadev, inspiriert von Grim Sim und Grimmy.",
     star: "Stern auf GitHub geben",
-    starHint:
-      "Wenn dir Grimlite hilft, ist ein Stern auf GitHub sehr willkommen.",
   },
   common: {
     cancel: "Abbrechen",
@@ -101,7 +98,7 @@ export const de: Messages = {
     setCharacter: "Charakter zuweisen",
     changeAlignment: "Zu {alignment} wechseln",
     playerName: "Spielername",
-    removePlayer: "Spieler entfernen",
+    travellerLeaves: "Verlässt das Spiel",
     noCharacter: "Kein Charakter",
     unnamed: "Spieler {n}",
     dead: "Tot",

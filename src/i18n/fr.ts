@@ -9,16 +9,13 @@ export const fr: Messages = {
     description:
       "Un grimoire de poche pour mener des parties de Blood on the Clocktower en présentiel",
     about:
-      "Tout ce dont vous avez besoin pendant la partie, à portée de doigt et toujours visible. Simple, clair et sans rien de superflu.",
+      "Tout le nécessaire pour mener la partie, à portée de doigt et rien de plus.",
     ccc: "Contenu créé par la communauté. Non affilié à The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower est une marque de Steven Medway et The Pandemonium Institute.",
-    sources:
-      "Icônes et données des rôles : release.botc.app. Textes des rôles : traduction officielle de The Pandemonium Institute.",
+    sources: "Icônes et textes des rôles : The Pandemonium Institute.",
     credits: "Créé par jarandadev, inspiré de Grim Sim et Grimmy.",
     star: "Mettre une étoile sur GitHub",
-    starHint:
-      "Si Grimlite vous est utile, une étoile sur GitHub fait toujours plaisir.",
   },
   common: {
     cancel: "Annuler",
@@ -101,7 +98,7 @@ export const fr: Messages = {
     setCharacter: "Attribuer un rôle",
     changeAlignment: "Rendre {alignment}",
     playerName: "Nom du joueur",
-    removePlayer: "Retirer le joueur",
+    travellerLeaves: "Quitte la partie",
     noCharacter: "Sans rôle",
     unnamed: "Joueur {n}",
     dead: "Mort",

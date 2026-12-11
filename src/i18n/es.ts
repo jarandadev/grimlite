@@ -6,17 +6,13 @@ export const es = {
     slogan: "Narrar, hecho simple.",
     description:
       "Un grimorio de bolsillo para narrar partidas de Blood on the Clocktower en persona",
-    about:
-      "Todo lo que necesitas durante la partida, a un toque y siempre a la vista. Sencillo, claro y sin nada que sobre.",
+    about: "Todo lo necesario para narrar, a un toque y sin nada que sobre.",
     ccc: "Contenido creado por la comunidad. No afiliado a The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower es una marca de Steven Medway y The Pandemonium Institute.",
-    sources:
-      "Iconos y datos de personajes: release.botc.app. Textos de personajes: traducción oficial de The Pandemonium Institute.",
+    sources: "Iconos y textos de personajes: The Pandemonium Institute.",
     credits: "Hecho por jarandadev, inspirado en Grim Sim y Grimmy.",
     star: "Dar una estrella en GitHub",
-    starHint:
-      "Si Grimlite te resulta útil, una estrella en GitHub se agradece mucho.",
   },
   common: {
     cancel: "Cancelar",
@@ -99,7 +95,7 @@ export const es = {
     setCharacter: "Asignar personaje",
     changeAlignment: "Cambiar a {alignment}",
     playerName: "Nombre del jugador",
-    removePlayer: "Quitar jugador",
+    travellerLeaves: "Se va de la partida",
     noCharacter: "Sin personaje",
     unnamed: "Jugador {n}",
     dead: "Muerto",

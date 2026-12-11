@@ -227,7 +227,10 @@ function DistributionTable() {
   );
 }
 
-/** Idioma y créditos (CCC), como en «Acerca de». */
+/**
+ * Idioma y el logo CCC (obligatorio para usar los recursos) con una sola
+ * línea: el resto de créditos va en «Acerca de» de la app.
+ */
 function Footer() {
   const m = t().app;
   return (
@@ -239,10 +242,10 @@ function Footer() {
         alt="Community Created Content"
         width={240}
         height={90}
-        className="w-40"
+        className="w-32 opacity-80"
       />
-      <p className="max-w-sm text-sm leading-relaxed text-neutral-500">
-        {m.ccc} {m.trademark} {m.sources}
+      <p className="max-w-sm text-sm leading-relaxed text-neutral-400">
+        {m.ccc}
       </p>
     </footer>
   );

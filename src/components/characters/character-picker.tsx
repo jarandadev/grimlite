@@ -176,7 +176,9 @@ function PickerBody() {
               onClick={() => setShowTravellers((v) => !v)}
               className="flex w-full items-center justify-between rounded-xl py-2 pr-1 text-neutral-500"
             >
-              <SectionLabel as="span">{t().panel.travellers}</SectionLabel>
+              <SectionLabel as="span" team="traveller">
+                {t().panel.travellers}
+              </SectionLabel>
               <ChevronDown
                 className={`size-4 transition-transform ${showTravellers || query ? "rotate-180" : ""}`}
               />

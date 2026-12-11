@@ -8,17 +8,13 @@ export const ca: Messages = {
     slogan: "Narrar, fet senzill.",
     description:
       "Un grimori de butxaca per narrar partides de Blood on the Clocktower en persona",
-    about:
-      "Tot el que necessites durant la partida, a un toc i sempre a la vista. Senzill, clar i sense res que sobri.",
+    about: "Tot el necessari per narrar, a un toc i sense res que sobri.",
     ccc: "Contingut creat per la comunitat. No afiliat a The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower és una marca de Steven Medway i The Pandemonium Institute.",
-    sources:
-      "Icones i dades dels personatges: release.botc.app. Textos dels personatges: traducció oficial de The Pandemonium Institute.",
+    sources: "Icones i textos dels personatges: The Pandemonium Institute.",
     credits: "Fet per jarandadev, inspirat en Grim Sim i Grimmy.",
     star: "Dona una estrella a GitHub",
-    starHint:
-      "Si Grimlite et resulta útil, una estrella a GitHub s'agraeix molt.",
   },
   common: {
     cancel: "Cancel·la",
@@ -101,7 +97,7 @@ export const ca: Messages = {
     setCharacter: "Assigna un personatge",
     changeAlignment: "Canvia a {alignment}",
     playerName: "Nom del jugador",
-    removePlayer: "Treu el jugador",
+    travellerLeaves: "Marxa de la partida",
     noCharacter: "Sense personatge",
     unnamed: "Jugador {n}",
     dead: "Mort",

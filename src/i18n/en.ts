@@ -9,16 +9,13 @@ export const en: Messages = {
     description:
       "A pocket grimoire for running in-person games of Blood on the Clocktower",
     about:
-      "Everything you need during the game, one tap away and always in sight. Simple, clear and with nothing left over.",
+      "Everything you need to run the game, one tap away and nothing more.",
     ccc: "Community Created Content. Not affiliated with The Pandemonium Institute.",
     trademark:
       "Blood on the Clocktower is a trademark of Steven Medway and The Pandemonium Institute.",
-    sources:
-      "Icons and character data: release.botc.app. Character texts: official translations by The Pandemonium Institute.",
+    sources: "Character icons and texts: The Pandemonium Institute.",
     credits: "Made by jarandadev, inspired by Grim Sim and Grimmy.",
     star: "Star on GitHub",
-    starHint:
-      "If Grimlite is useful to you, a star on GitHub is much appreciated.",
   },
   common: {
     cancel: "Cancel",
@@ -101,7 +98,7 @@ export const en: Messages = {
     setCharacter: "Set character",
     changeAlignment: "Make {alignment}",
     playerName: "Player name",
-    removePlayer: "Remove player",
+    travellerLeaves: "Leaves the game",
     noCharacter: "No character",
     unnamed: "Player {n}",
     dead: "Dead",
