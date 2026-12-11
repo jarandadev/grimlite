@@ -40,17 +40,6 @@ const OUTSIDER_MODIFIERS: Record<string, number[]> = {
   hermit: [-1, 0],
 };
 
-/** Cambios de Forasteros posibles con estos personajes (todas las sumas). */
-export function outsiderDeltas(selected: string[]): number[] {
-  let sums = [0];
-  for (const id of selected) {
-    const options = OUTSIDER_MODIFIERS[id];
-    if (!options) continue;
-    sums = [...new Set(sums.flatMap((a) => options.map((b) => a + b)))];
-  }
-  return sums.sort((a, b) => a - b);
-}
-
 /**
  * El Borracho no va a la bolsa: su jugador roba un Aldeano y cree serlo. Por
  * eso, si está elegido, hace falta un Aldeano más.
@@ -63,6 +52,20 @@ export const DRUNK = "drunk";
  */
 export const LUNATIC = "lunatic";
 
+/**
+ * La Marioneta tampoco va a la bolsa: su jugador roba un personaje bueno
+ * (Aldeano o Forastero) y cree serlo, y se sienta junto al Demonio. Por eso,
+ * si está elegida, hace falta un personaje bueno más.
+ */
+export const MARIONETTE = "marionette";
+
+/** Cambio en el reparto que provoca un personaje (Barón +2 Forasteros…). */
+export type Modifier = {
+  characterId: string;
+  team: keyof Distribution;
+  delta: number;
+};
+
 export function baseDistribution(players: number): Distribution {
   const p = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, players));
   const [townsfolk, outsider, minion, demon] = BASE[p];
@@ -70,33 +73,77 @@ export function baseDistribution(players: number): Distribution {
 }
 
 /**
- * Distribución esperada teniendo en cuenta modificadores como el Barón. Si
- * admiten varios valores (Padrino, Globero…), la que más se acerca a los
- * Forasteros elegidos: así solo se avisa si ninguna opción cuadra.
+ * Distribución esperada teniendo en cuenta modificadores como el Barón, y qué
+ * personaje provoca cada cambio. Si alguno admite varios valores (Padrino,
+ * Globero…), la combinación que más se acerca a lo elegido: así solo se avisa
+ * si ninguna opción cuadra. Con `pick` se elige cada valor (p. ej. al azar).
  */
+export function distributionWithModifiers(
+  players: number,
+  selected: string[],
+  pick?: (options: number[]) => number,
+): { distribution: Distribution; modifiers: Modifier[] } {
+  const d = baseDistribution(players);
+  const counts = countByTeam(selected);
+  const sources = selected.filter((id) => OUTSIDER_MODIFIERS[id]);
+  // Cada combinación de valores posibles, una por personaje.
+  let combos: number[][] = [[]];
+  for (const id of sources) {
+    const options = pick
+      ? [pick(OUTSIDER_MODIFIERS[id])]
+      : OUTSIDER_MODIFIERS[id];
+    combos = combos.flatMap((c) => options.map((o) => [...c, o]));
+  }
+  // Los Forasteros no bajan de 0 ni se llevan más Aldeanos de los que hay.
+  const clamp = (n: number) => Math.max(-d.outsider, Math.min(d.townsfolk, n));
+  const total = (c: number[]) => clamp(c.reduce((a, b) => a + b, 0));
+  const chosen = counts.outsider ?? 0;
+  const combo = combos.reduce((best, c) =>
+    Math.abs(d.outsider + total(c) - chosen) <
+    Math.abs(d.outsider + total(best) - chosen)
+      ? c
+      : best,
+  );
+  const shift = total(combo);
+  const modifiers: Modifier[] = [];
+  // Lo que pone cada uno, ya recortado (un Vigormortis sin Forasteros no
+  // quita nada).
+  let running = 0;
+  sources.forEach((id, i) => {
+    const before = clamp(running);
+    running += combo[i];
+    const delta = clamp(running) - before;
+    if (delta === 0) return;
+    modifiers.push({ characterId: id, team: "outsider", delta });
+    modifiers.push({ characterId: id, team: "townsfolk", delta: -delta });
+  });
+  const distribution = {
+    ...d,
+    outsider: d.outsider + shift,
+    townsfolk: d.townsfolk - shift,
+  };
+  if (selected.includes(DRUNK)) {
+    distribution.townsfolk += 1;
+    modifiers.push({ characterId: DRUNK, team: "townsfolk", delta: 1 });
+  }
+  if (selected.includes(MARIONETTE)) {
+    // Un bueno más: Forastero si sobra uno entre los elegidos; si no, Aldeano.
+    const team =
+      !pick && (counts.outsider ?? 0) > distribution.outsider
+        ? "outsider"
+        : "townsfolk";
+    distribution[team] += 1;
+    modifiers.push({ characterId: MARIONETTE, team, delta: 1 });
+  }
+  return { distribution, modifiers };
+}
+
 export function expectedDistribution(
   players: number,
   selected: string[],
   pick?: (options: number[]) => number,
 ): Distribution {
-  const d = baseDistribution(players);
-  const drunk = selected.includes(DRUNK) ? 1 : 0;
-  const options = outsiderDeltas(selected).map((delta) =>
-    Math.max(-d.outsider, Math.min(d.townsfolk, delta)),
-  );
-  const chosen = countByTeam(selected).outsider ?? 0;
-  const shift = pick
-    ? pick(options)
-    : options.reduce((best, o) =>
-        Math.abs(d.outsider + o - chosen) < Math.abs(d.outsider + best - chosen)
-          ? o
-          : best,
-      );
-  return {
-    ...d,
-    outsider: d.outsider + shift,
-    townsfolk: d.townsfolk - shift + drunk,
-  };
+  return distributionWithModifiers(players, selected, pick).distribution;
 }
 
 export function countByTeam(ids: string[]) {

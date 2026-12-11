@@ -251,6 +251,8 @@ export const es = {
     deal: "Repartir sin robar",
   },
   players: {
+    addUnnamed: "Añadir jugador sin nombre",
+    removeUnnamed: "Quitar jugador sin nombre",
     add: "Añadir jugador",
     forget: "Olvidar a {name}",
   },

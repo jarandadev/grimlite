@@ -251,6 +251,8 @@ export const en: Messages = {
     deal: "Deal without drawing",
   },
   players: {
+    addUnnamed: "Add unnamed player",
+    removeUnnamed: "Remove unnamed player",
     add: "Add player",
     forget: "Forget {name}",
   },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Dices, Shuffle, QrCode } from "lucide-react";
+import { Dices, Minus, Plus, Shuffle, QrCode } from "lucide-react";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/modal";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -15,14 +15,14 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
-import { CHARACTER_BY_ID } from "@/lib/characters";
+import { CHARACTER_BY_ID, iconPath } from "@/lib/characters";
 import {
-  DRUNK,
   MAX_PLAYERS,
   MIN_PLAYERS,
   countByTeam,
-  expectedDistribution,
+  distributionWithModifiers,
   randomSelection,
+  type Modifier,
 } from "@/lib/rules";
 import { format, t } from "@/i18n";
 import {
@@ -73,7 +73,12 @@ function SetupBody({ onDone }: { onDone: () => void }) {
       .map((s) => s.name)
       .filter(Boolean),
   );
-  const players = names.length;
+  // Asientos sin nombre («Jugador 6»…), para montar una partida rápido sin
+  // escribir nombres. Van detrás de los elegidos; también se repiten.
+  const [unnamed, setUnnamed] = useState(() =>
+    seatsInTableOrder(game?.seats ?? []).filter((s) => !s.name).length,
+  );
+  const players = names.length + unnamed;
   // Sin personajes elegidos: se eligen a mano o con «Aleatorio».
   const [selected, setSelected] = useState<string[]>([]);
   // Robo o reparto pendiente de confirmar porque la distribución no cuadra.
@@ -91,7 +96,10 @@ function SetupBody({ onDone }: { onDone: () => void }) {
     setSelected([]);
   };
 
-  const expected = expectedDistribution(players, selected);
+  const { distribution: expected, modifiers } = distributionWithModifiers(
+    players,
+    selected,
+  );
   const counts = countByTeam(selected);
   const coreSelected = CORE_TEAMS.reduce(
     (n, team) => n + (counts[team] ?? 0),
@@ -100,8 +108,11 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   const mismatch = CORE_TEAMS.some(
     (team) => (counts[team] ?? 0) !== expected[team],
   );
-  // Con el Borracho hay una ficha más que jugadores (el Aldeano que cree ser).
-  const expectedTotal = players + (selected.includes(DRUNK) ? 1 : 0);
+  // Con el Borracho o la Marioneta hay una ficha más que jugadores (el bueno
+  // que cree ser): lo que suman sus cambios, porque los del Barón y demás
+  // se compensan.
+  const expectedTotal =
+    players + modifiers.reduce((n, x) => n + x.delta, 0);
   const countOk = coreSelected === expectedTotal && !mismatch;
 
   const toggle = (id: string) => {
@@ -131,7 +142,7 @@ function SetupBody({ onDone }: { onDone: () => void }) {
       characterIds: selected.filter((id) =>
         CORE_TEAMS.includes(CHARACTER_BY_ID[id]?.team as never),
       ),
-      names,
+      names: [...names, ...Array<string>(unnamed).fill("")],
       deal,
     });
     onDone();
@@ -167,9 +178,32 @@ function SetupBody({ onDone }: { onDone: () => void }) {
 
         {/* Jugadores */}
         <section className="flex flex-col gap-3">
-          <SectionTitle count={players} ok={validCount}>
-            {m.playerCount}
-          </SectionTitle>
+          <div className="flex items-center justify-between gap-2">
+            <SectionTitle count={players} ok={validCount}>
+              {m.playerCount}
+            </SectionTitle>
+            {/* Sin nombres: se suman o quitan asientos «Jugador N». */}
+            <div className="flex items-center gap-1">
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label={t().players.removeUnnamed}
+                disabled={unnamed === 0}
+                onClick={() => setUnnamed((n) => n - 1)}
+              >
+                <Minus />
+              </Button>
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label={t().players.addUnnamed}
+                disabled={players >= MAX_PLAYERS}
+                onClick={() => setUnnamed((n) => n + 1)}
+              >
+                <Plus />
+              </Button>
+            </div>
+          </div>
           <PlayerPicker value={names} onChange={changePlayers} />
         </section>
 
@@ -224,6 +258,9 @@ function SetupBody({ onDone }: { onDone: () => void }) {
                   >
                     {counts[team] ?? 0}/{expected[team]}
                   </span>
+                  <ModifierHints
+                    modifiers={modifiers.filter((x) => x.team === team)}
+                  />
                 </SectionLabel>
                 <div className={abilities ? CHOICE_LIST : CHOICE_GRID}>
                   {ids.map((id) => (
@@ -294,6 +331,31 @@ function SetupBody({ onDone }: { onDone: () => void }) {
       </AlertDialog>
     </>
   );
+}
+
+/**
+ * Por qué cambia lo que toca de un tipo: el icono del personaje que lo
+ * provoca y cuánto (Barón +2 en Forasteros y −2 en Aldeanos).
+ */
+function ModifierHints({ modifiers }: { modifiers: Modifier[] }) {
+  return modifiers.map(({ characterId, delta }) => {
+    const character = CHARACTER_BY_ID[characterId];
+    return (
+      <span
+        key={characterId}
+        className="ml-1.5 inline-flex items-center gap-0.5 align-middle text-neutral-400 tabular-nums"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={iconPath(character)}
+          alt={character.name}
+          title={character.name}
+          className="-my-1 size-5"
+        />
+        {delta > 0 ? `+${delta}` : `−${-delta}`}
+      </span>
+    );
+  });
 }
 
 /** Título de apartado con un contador opcional (en ámbar si no es válido). */

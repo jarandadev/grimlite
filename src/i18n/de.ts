@@ -252,6 +252,8 @@ export const de: Messages = {
     deal: "Direkt verteilen",
   },
   players: {
+    addUnnamed: "Spieler ohne Namen hinzufügen",
+    removeUnnamed: "Spieler ohne Namen entfernen",
     add: "Spieler hinzufügen",
     forget: "{name} vergessen",
   },

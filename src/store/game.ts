@@ -12,7 +12,7 @@ import {
   TEAM_ORDER,
   type Alignment,
 } from "@/lib/characters";
-import { DRUNK, LUNATIC, shuffle } from "@/lib/rules";
+import { DRUNK, LUNATIC, MARIONETTE, shuffle } from "@/lib/rules";
 import { format, messages, type Locale } from "@/i18n";
 import legacyEs from "@/data/legacy-es.json";
 
@@ -78,6 +78,8 @@ export type DrawState = {
   revealed?: string;
   /** Aldeano que cree ser el Borracho: quien lo robe es el Borracho. */
   drunkCover?: string;
+  /** Bueno que cree ser la Marioneta: quien lo robe es la Marioneta. */
+  marionetteCover?: string;
   /** Lo que ve quien roba ciertas fichas (el Lunático ve al Demonio). */
   shown?: Record<string, string>;
 };
@@ -305,12 +307,13 @@ export function remindersFor(characterIds: string[]): Reminder[] {
 }
 
 /**
- * Marca al Borracho: pega su recordatorio «Es el Borracho» a la ficha del
- * Aldeano que cree ser, entre la ficha y el centro del círculo.
+ * Marca al Borracho o a la Marioneta: pega su recordatorio («Es el Borracho»,
+ * «Es la Marioneta») a la ficha del personaje que cree ser, entre la ficha y
+ * el centro del círculo.
  */
-function markDrunk(game: Game, seatId: string): Game {
+function markHidden(game: Game, seatId: string, characterId: string): Game {
   const seat = game.seats.find((s) => s.id === seatId);
-  const label = CHARACTER_BY_ID[DRUNK]?.remindersGlobal[0];
+  const label = IDENTITY_REMINDERS.get(characterId);
   if (!seat || !label) return game;
   const length = Math.hypot(seat.x, seat.y) || 1;
   const offset = (TOKEN_SIZE + REMINDER_SIZE) / 2 + 4;
@@ -319,11 +322,11 @@ function markDrunk(game: Game, seatId: string): Game {
     y: seat.y - (seat.y / length) * offset,
   };
   const existing = game.reminders.find(
-    (r) => r.characterId === DRUNK && r.label === label && !r.placed,
+    (r) => r.characterId === characterId && r.label === label && !r.placed,
   );
   const reminder: Reminder = {
     id: existing?.id ?? uid(),
-    characterId: DRUNK,
+    characterId,
     label,
     placed: true,
     seatId,
@@ -521,13 +524,43 @@ export const useGame = create<State & Actions>()(
         const drunkCover = characterIds.includes(DRUNK)
           ? shuffle(townsfolk)[0]
           : undefined;
+        // La Marioneta, igual, pero con un bueno cualquiera de los elegidos
+        // (ni el Borracho ni su tapadera, ni el Lunático, que ve al Demonio).
+        const good = characterIds.filter(
+          (id) =>
+            ["townsfolk", "outsider"].includes(CHARACTER_BY_ID[id]?.team) &&
+            ![DRUNK, LUNATIC, drunkCover].includes(id),
+        );
+        const marionetteCover = characterIds.includes(MARIONETTE)
+          ? shuffle(good)[0]
+          : undefined;
         const assigned = shuffle(
-          drunkCover ? characterIds.filter((id) => id !== DRUNK) : characterIds,
+          characterIds.filter(
+            (id) =>
+              !(id === DRUNK && drunkCover) &&
+              !(id === MARIONETTE && marionetteCover),
+          ),
         );
         // El Lunático ve al Demonio en juego.
         const demon = characterIds.find(
           (id) => CHARACTER_BY_ID[id]?.team === "demon",
         );
+        // La Marioneta se sienta junto al Demonio: las fichas van en orden
+        // de asiento (al robar y al repartir), así que se cambia su tapadera
+        // por la de un vecino del Demonio si no lo es ya.
+        if (marionetteCover && demon) {
+          const n = playerCount;
+          const at = (id: string) => assigned.indexOf(id);
+          const k = at(demon);
+          const neighbours = [(k + 1) % n, (k - 1 + n) % n];
+          if (!neighbours.includes(at(marionetteCover))) {
+            const j = neighbours.find((i) => i < assigned.length);
+            if (j !== undefined) {
+              const c = at(marionetteCover);
+              [assigned[c], assigned[j]] = [assigned[j], assigned[c]];
+            }
+          }
+        }
         const shown =
           characterIds.includes(LUNATIC) && demon
             ? { [LUNATIC]: demon }
@@ -550,14 +583,25 @@ export const useGame = create<State & Actions>()(
           bluffs: [null, null, null],
           draw:
             assigned.length > 0 && !deal
-              ? { pool: assigned, step: "handoff", drunkCover, shown }
+              ? {
+                  pool: assigned,
+                  step: "handoff",
+                  drunkCover,
+                  marionetteCover,
+                  shown,
+                }
               : undefined,
         };
-        // Sin robo, quien tiene el Aldeano tapadera es el Borracho.
-        const drunkSeat = deal
-          ? seats.find((s) => s.characterId && s.characterId === drunkCover)
-          : undefined;
-        if (drunkSeat) game = markDrunk(game, drunkSeat.id);
+        // Sin robo, quien tiene la tapadera es el Borracho o la Marioneta.
+        if (deal) {
+          for (const [cover, hidden] of [
+            [drunkCover, DRUNK],
+            [marionetteCover, MARIONETTE],
+          ] as const) {
+            const seat = cover && seats.find((s) => s.characterId === cover);
+            if (seat) game = markHidden(game, seat.id, hidden);
+          }
+        }
         set({
           game,
           // La partida anterior queda en el historial: «Deshacer» la recupera.
@@ -596,7 +640,10 @@ export const useGame = create<State & Actions>()(
             revealed: draw.shown?.[characterId] ?? characterId,
           },
         };
-        if (characterId === draw.drunkCover) next = markDrunk(next, seatId);
+        if (characterId === draw.drunkCover)
+          next = markHidden(next, seatId, DRUNK);
+        if (characterId === draw.marionetteCover)
+          next = markHidden(next, seatId, MARIONETTE);
         set({ game: next });
       },
       nextDraw: () => {

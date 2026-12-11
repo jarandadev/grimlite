@@ -252,6 +252,8 @@ export const fr: Messages = {
     deal: "Distribuer",
   },
   players: {
+    addUnnamed: "Ajouter un joueur sans nom",
+    removeUnnamed: "Retirer un joueur sans nom",
     add: "Ajouter un joueur",
     forget: "Oublier {name}",
   },

@@ -251,6 +251,8 @@ export const ca: Messages = {
     deal: "Repartir sense robar",
   },
   players: {
+    addUnnamed: "Afegir jugador sense nom",
+    removeUnnamed: "Treure jugador sense nom",
     add: "Afegeix un jugador",
     forget: "Oblida {name}",
   },
