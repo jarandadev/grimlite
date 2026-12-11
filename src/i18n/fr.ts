@@ -102,13 +102,15 @@ export const fr: Messages = {
     noCharacter: "Sans rôle",
     unnamed: "Joueur {n}",
     dead: "Mort",
-    execution: "Votes reçus",
+    execution: "Votes pour l'exécuter",
     votesReceived: "{votes} votes reçus",
   },
   reminder: {
     remove: "Retirer le marqueur",
   },
   tray: {
+    previous: "Précédents",
+    next: "Suivants",
     title: "Marqueurs",
     add: "Ajouter un marqueur",
   },

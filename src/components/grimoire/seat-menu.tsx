@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  Axe,
   Hand,
   Heart,
   MessageCircleMore,
@@ -283,7 +284,12 @@ function ExecutionVotes({ seatId }: { seatId: string }) {
 
   return (
     <div className="flex flex-col gap-1.5">
-      <SectionLabel as="p">{t().token.execution}</SectionLabel>
+      {/* El hacha, como en el contador y la marca de la ficha: de un
+        vistazo se ve que es la ejecución. */}
+      <SectionLabel as="p" className="flex items-center gap-1.5">
+        <Axe className="size-3.5" aria-hidden />
+        {t().token.execution}
+      </SectionLabel>
       <div className="flex flex-wrap gap-1">
         {Array.from({ length: players - min + 1 }, (_, i) => min + i).map(
           (v) => {

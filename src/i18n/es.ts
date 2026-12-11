@@ -99,13 +99,15 @@ export const es = {
     noCharacter: "Sin personaje",
     unnamed: "Jugador {n}",
     dead: "Muerto",
-    execution: "Votos recibidos",
+    execution: "Votos para ejecutarle",
     votesReceived: "{votes} votos recibidos",
   },
   reminder: {
     remove: "Quitar recordatorio",
   },
   tray: {
+    previous: "Anteriores",
+    next: "Siguientes",
     title: "Recordatorios",
     add: "Añadir recordatorio",
   },

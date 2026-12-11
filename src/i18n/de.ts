@@ -102,13 +102,15 @@ export const de: Messages = {
     noCharacter: "Kein Charakter",
     unnamed: "Spieler {n}",
     dead: "Tot",
-    execution: "Erhaltene Stimmen",
+    execution: "Stimmen für die Hinrichtung",
     votesReceived: "{votes} Stimmen erhalten",
   },
   reminder: {
     remove: "Erinnerung entfernen",
   },
   tray: {
+    previous: "Zurück",
+    next: "Weiter",
     title: "Erinnerungen",
     add: "Erinnerung hinzufügen",
   },

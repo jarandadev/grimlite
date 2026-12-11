@@ -19,6 +19,7 @@ import {
 import { useUi } from "@/store/ui";
 import { ReminderArt } from "@/components/grimoire/token-art";
 import { ReminderDelete } from "@/components/grimoire/reminder-delete";
+import { IconButton } from "./icon-button";
 
 /** Tamaño de referencia de las fichas de la bandeja (y del fantasma). */
 const SLOT = 52;
@@ -31,6 +32,11 @@ const SLOTS = { mobile: [44, 52], desktop: [60, 68] } as const;
 const GAP = 6;
 /** Margen a cada lado; la flecha de «hay más» se dibuja encima. */
 const EDGE = 12;
+/**
+ * Escritorio: a cada lado, un botón de 40px para desplazar (sin dedo para
+ * arrastrar, la rueda sola no bastaba).
+ */
+const DESKTOP_EDGE = 48;
 
 /**
  * Tamaño y separación de las fichas para que el visor quede lleno con un
@@ -53,19 +59,21 @@ export function ReminderTray() {
   const dragging = useUi((s) => s.reminderDrag);
   // Ancho útil de la pastilla de recordatorios, para enseñar fichas enteras.
   // Se mide en cuanto la pastilla aparece y cada vez que cambia de tamaño.
-  const [room, setRoom] = useState(0);
+  const [pillWidth, setPillWidth] = useState(0);
   const pillRef = useCallback((el: HTMLDivElement | null) => {
     if (!el) return;
-    const observer = new ResizeObserver(() =>
-      setRoom(el.clientWidth - 2 * EDGE),
-    );
+    const observer = new ResizeObserver(() => setPillWidth(el.clientWidth));
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
   const mobile = useIsMobile();
+  const edge = mobile ? EDGE : DESKTOP_EDGE;
+  const room = pillWidth > 0 ? pillWidth - 2 * edge : 0;
   const { slot, gap, visible } = traySizing(room, mobile);
+  // El rebote de iOS, solo en móvil: con ratón quedaba raro.
   const { edges, viewportRef, contentRef, ...scroll } = useTrayScroll(
     slot + gap,
+    { bounce: mobile },
   );
   // Recordatorio tocado: su ✕ para quitarlo, como en el grimorio.
   const [selected, setSelected] = useState<{
@@ -193,7 +201,16 @@ export function ReminderTray() {
           overTray && "ring-2 ring-neutral-900",
         )}
       >
-        {overflow && edges.left && <MoreArrow side="left" />}
+        {mobile ? (
+          overflow && edges.left && <MoreArrow side="left" />
+        ) : (
+          <PageButton
+            side="left"
+            hidden={!overflow}
+            disabled={!edges.left}
+            onClick={() => scroll.stepBy(-(visible - 1 || 1))}
+          />
+        )}
         <div
           ref={viewportRef}
           data-tray
@@ -207,12 +224,16 @@ export function ReminderTray() {
           }}
           onWheel={(e) => {
             setSelected(null);
-            scroll.wheel(
-              Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX,
-            );
+            const raw =
+              Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+            // Algunos navegadores cuentan en líneas, no en píxeles.
+            const delta = e.deltaMode === 1 ? raw * 40 : raw;
+            // Móvil, como siempre; escritorio, ficha a ficha y sin rebote.
+            if (mobile) scroll.wheel(delta);
+            else scroll.wheelStep(delta);
           }}
           className="h-full min-w-0 flex-1 touch-none overflow-hidden"
-          style={{ marginInline: EDGE }}
+          style={{ marginInline: edge }}
         >
           <div
             ref={contentRef}
@@ -268,7 +289,16 @@ export function ReminderTray() {
             </button>
           </div>
         </div>
-        {overflow && edges.right && <MoreArrow side="right" />}
+        {mobile ? (
+          overflow && edges.right && <MoreArrow side="right" />
+        ) : (
+          <PageButton
+            side="right"
+            hidden={!overflow}
+            disabled={!edges.right}
+            onClick={() => scroll.stepBy(visible - 1 || 1)}
+          />
+        )}
       </div>
       {selected && !covered && (
         <ReminderDelete
@@ -278,6 +308,45 @@ export function ReminderTray() {
           onClose={() => setSelected(null)}
         />
       )}
+    </div>
+  );
+}
+
+/**
+ * Escritorio: botón para desplazar la bandeja una página hacia ese lado.
+ * Sin nada que desplazar no se ve, pero guarda su sitio (nada se mueve al
+ * añadir recordatorios).
+ */
+function PageButton({
+  side,
+  hidden,
+  disabled,
+  onClick,
+}: {
+  side: "left" | "right";
+  hidden: boolean;
+  disabled: boolean;
+  onClick: () => void;
+}) {
+  const Icon = side === "left" ? ChevronLeft : ChevronRight;
+  const m = t().tray;
+  return (
+    <div
+      className={cn(
+        "absolute inset-y-0 z-10 grid place-items-center",
+        side === "left" ? "left-1" : "right-1",
+        hidden && "invisible",
+      )}
+    >
+      <IconButton
+        side="top"
+        label={side === "left" ? m.previous : m.next}
+        disabled={disabled}
+        onClick={onClick}
+        className="[&_svg]:size-5!"
+      >
+        <Icon />
+      </IconButton>
     </div>
   );
 }

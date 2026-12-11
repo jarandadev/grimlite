@@ -102,13 +102,15 @@ export const en: Messages = {
     noCharacter: "No character",
     unnamed: "Player {n}",
     dead: "Dead",
-    execution: "Votes received",
+    execution: "Votes to execute",
     votesReceived: "{votes} votes received",
   },
   reminder: {
     remove: "Remove reminder",
   },
   tray: {
+    previous: "Previous",
+    next: "Next",
     title: "Reminders",
     add: "Add reminder",
   },

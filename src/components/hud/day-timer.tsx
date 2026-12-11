@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { t } from "@/i18n";
 import { useGame } from "@/store/game";
 import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/lib/use-viewport";
 import { BAR_ICONS, FloatingBar, IconButton } from "./icon-button";
 
 /**
@@ -48,6 +49,7 @@ export function DayTimer() {
   const done = remaining === 0;
   const atRest = !running && remaining === duration;
   const m = t().timer;
+  const mobile = useIsMobile();
 
   const toggle = () => {
     if (running) setTimer({ endsAt: null, remainingMs: remaining });
@@ -84,56 +86,57 @@ export function DayTimer() {
         done && "bg-danger ring-danger text-white",
       )}
     >
-      {/* Escritorio: −1 y +1 min a los lados del tiempo, que hay sitio. En
-        móvil no caben: se despliegan tocando el tiempo. */}
-      <IconButton
-        label={m.minus}
-        className="hidden sm:inline-flex"
-        disabled={atRest && minutes <= 1}
-        onClick={() => adjust(-1)}
-      >
-        <Minus />
-      </IconButton>
-      <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button
-              variant="ghost"
-              aria-label={m.adjust}
-              className={cn(
-                "h-10 rounded-full px-2 text-base font-semibold tabular-nums sm:text-lg",
-                done && "hover:bg-white/15 hover:text-white",
-              )}
-            />
-          }
-        >
-          {/* Ancho de «00:00» aunque se vea «5:00»: al pasar a dos cifras
-              nada se mueve. */}
-          <span className="grid">
-            <span className="invisible col-start-1 row-start-1">00:00</span>
-            <span className="col-start-1 row-start-1 text-center">{label}</span>
-          </span>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-48">
-          <DropdownMenuItem closeOnClick={false} onClick={() => adjust(1)}>
-            <Plus /> {m.plus}
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            closeOnClick={false}
+      {/* Ancho de «00:00» aunque se vea «5:00»: al pasar a dos cifras nada
+        se mueve. */}
+      {mobile ? (
+        // Móvil: no caben los botones; tocar el tiempo despliega +1 / −1.
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            render={
+              <Button
+                variant="ghost"
+                aria-label={m.adjust}
+                className={cn(
+                  "h-10 rounded-full px-2 text-base font-semibold tabular-nums",
+                  done && "hover:bg-white/15 hover:text-white",
+                )}
+              />
+            }
+          >
+            <TimeLabel label={label} />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start" className="w-48">
+            <DropdownMenuItem closeOnClick={false} onClick={() => adjust(1)}>
+              <Plus /> {m.plus}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              closeOnClick={false}
+              disabled={atRest && minutes <= 1}
+              onClick={() => adjust(-1)}
+            >
+              <Minus /> {m.minus}
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : (
+        // Escritorio: −1 y +1 min a la vista, a los lados; el tiempo solo
+        // informa (texto, no botón), con el mismo margen que el botón.
+        <>
+          <IconButton
+            label={m.minus}
             disabled={atRest && minutes <= 1}
             onClick={() => adjust(-1)}
           >
-            <Minus /> {m.minus}
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <IconButton
-        label={m.plus}
-        className="hidden sm:inline-flex"
-        onClick={() => adjust(1)}
-      >
-        <Plus />
-      </IconButton>
+            <Minus />
+          </IconButton>
+          <span className="flex h-10 items-center px-2 text-lg font-semibold tabular-nums">
+            <TimeLabel label={label} />
+          </span>
+          <IconButton label={m.plus} onClick={() => adjust(1)}>
+            <Plus />
+          </IconButton>
+        </>
+      )}
       <IconButton
         label={running ? m.pause : m.start}
         onClick={toggle}
@@ -149,5 +152,14 @@ export function DayTimer() {
         <RotateCcw />
       </IconButton>
     </FloatingBar>
+  );
+}
+
+function TimeLabel({ label }: { label: string }) {
+  return (
+    <span className="grid">
+      <span className="invisible col-start-1 row-start-1">00:00</span>
+      <span className="col-start-1 row-start-1 text-center">{label}</span>
+    </span>
   );
 }

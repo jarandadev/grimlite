@@ -101,13 +101,15 @@ export const ca: Messages = {
     noCharacter: "Sense personatge",
     unnamed: "Jugador {n}",
     dead: "Mort",
-    execution: "Vots rebuts",
+    execution: "Vots per executar-lo",
     votesReceived: "{votes} vots rebuts",
   },
   reminder: {
     remove: "Treu el recordatori",
   },
   tray: {
+    previous: "Anteriors",
+    next: "Següents",
     title: "Recordatoris",
     add: "Afegeix un recordatori",
   },
