@@ -48,7 +48,12 @@ function TrapBack() {
     };
     trap();
     window.addEventListener("popstate", trap);
-    return () => window.removeEventListener("popstate", trap);
+    return () => {
+      window.removeEventListener("popstate", trap);
+      // Al acabar, se quita la entrada de más: si no, el primer «atrás»
+      // después del robo no haría nada.
+      if (history.state?.grimliteDraw) history.back();
+    };
   }, []);
   return null;
 }

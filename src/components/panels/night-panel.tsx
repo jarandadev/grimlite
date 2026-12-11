@@ -19,11 +19,12 @@ import { ROW_ART, RowIcon } from "@/components/list";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getCharacter, NIGHT_ORDER, scriptExtras } from "@/lib/characters";
-import { format, t } from "@/i18n";
+import { t } from "@/i18n";
 import {
   charactersInPlay,
   isPlayer,
   scriptCharacters,
+  seatLabel,
   useGame,
   type Seat,
 } from "@/store/game";
@@ -310,15 +311,11 @@ function EvilTeam() {
   const m = t().night.cards;
   const names = (team: "demon" | "minion") =>
     seats
-      .map((seat, index) => ({ seat, index }))
       .filter(
-        ({ seat }) =>
+        (seat) =>
           isPlayer(seat) && getCharacter(seat.characterId)?.team === team,
       )
-      .map(
-        ({ seat, index }) =>
-          seat.name || format(t().token.unnamed, { n: index + 1 }),
-      )
+      .map((seat) => seatLabel(seats, seat))
       .join(", ");
   const demon = names("demon");
   const minions = names("minion");
@@ -346,6 +343,7 @@ function StepIcon({ step }: { step: Step }) {
 function StepText({ step }: { step: Step }) {
   const n = t().night;
   const reminders = useGame((s) => s.game?.reminders ?? []);
+  const allSeats = useGame((s) => s.game?.seats ?? []);
   if (step.kind === "special") {
     return (
       <>
@@ -364,12 +362,12 @@ function StepText({ step }: { step: Step }) {
         {c.name}
         {step.seats
           .filter(({ seat }) => isPlayer(seat))
-          .map(({ seat, index }) => (
+          .map(({ seat }) => (
             <span
               key={seat.id}
               className="inline-flex flex-wrap items-center gap-1 text-sm font-normal text-neutral-500"
             >
-              · {seat.name || format(t().token.unnamed, { n: index + 1 })}
+              · {seatLabel(allSeats, seat)}
               {seatStatuses(seat, reminders).map((status) => (
                 <StatusChip key={status} status={status} />
               ))}

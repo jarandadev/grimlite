@@ -206,7 +206,7 @@ export const ca: Messages = {
     evil: "Guanyen els malvats",
     demonDead: "El Dimoni ha mort.",
     twoAlive: "Només queden dos jugadors vius.",
-    keepPlaying: "Continuar jugant",
+    keepPlaying: "Continua jugant",
   },
   timer: {
     start: "Inicia",

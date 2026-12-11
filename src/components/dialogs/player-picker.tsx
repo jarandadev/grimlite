@@ -82,7 +82,7 @@ export function PlayerSeats({
         <button
           type="button"
           onClick={() => onChange([...value, ""])}
-          className="flex h-10 items-center justify-center gap-1.5 rounded-3xl border border-dashed border-neutral-300 text-base text-neutral-500 hover:text-neutral-800"
+          className="flex h-10 items-center justify-center gap-1.5 rounded-3xl border-2 border-dashed border-neutral-300 text-base text-neutral-500 hover:text-neutral-800"
         >
           <Plus className="size-4" /> {m.add}
         </button>

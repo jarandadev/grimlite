@@ -30,6 +30,8 @@ import {
   scriptCharacters,
   seatAlignment,
   seatLabel,
+  unnamedLabel,
+  type Seat,
   useGame,
 } from "@/store/game";
 import { executionLeader, votesRequired } from "@/lib/rules";
@@ -38,6 +40,8 @@ import { cn } from "@/lib/utils";
 import { useUi } from "@/store/ui";
 import { CharacterArt } from "./token-art";
 import { teamColor } from "@/components/characters/team";
+
+const NO_SEATS: Seat[] = [];
 
 export function SeatMenu({
   seatId,
@@ -49,9 +53,7 @@ export function SeatMenu({
   onClose: () => void;
 }) {
   const seat = useGame((s) => s.game?.seats.find((x) => x.id === seatId));
-  const seatIndex = useGame(
-    (s) => s.game?.seats.findIndex((x) => x.id === seatId) ?? 0,
-  );
+  const seats = useGame((s) => s.game?.seats ?? NO_SEATS);
   const script = useGame((s) => s.game?.script);
   const update = useGame((s) => s.update);
   const { openPicker, openShow } = useUi();
@@ -169,7 +171,7 @@ export function SeatMenu({
   const nameInput = (
     <Input
       value={name}
-      placeholder={format(m.unnamed, { n: seatIndex + 1 })}
+      placeholder={unnamedLabel(seats, seat)}
       aria-label={m.playerName}
       onChange={(e) => setName(e.target.value)}
       onBlur={commitName}
@@ -180,7 +182,7 @@ export function SeatMenu({
   return (
     <TokenMenu
       anchor={anchor}
-      title={seat.name || format(m.unnamed, { n: seatIndex + 1 })}
+      title={seatLabel(seats, seat)}
       header={nameInput}
       onClose={close}
       className="gap-4 sm:w-80 sm:p-4"
@@ -296,8 +298,8 @@ function ExecutionVotes({ seatId }: { seatId: string }) {
   const topNames = others
     .filter(([, v]) => v === top)
     .map(([id]) => {
-      const i = game.seats.findIndex((s) => s.id === id);
-      return i >= 0 ? seatLabel(game.seats[i], i) : null;
+      const seat = game.seats.find((s) => s.id === id);
+      return seat ? seatLabel(game.seats, seat) : null;
     })
     .filter(Boolean)
     .join(", ");

@@ -59,6 +59,9 @@ export function DayTimer() {
   const m = t().timer;
   const mobile = useIsMobile();
 
+  // −1 no hace nada: en reposo, en la duración mínima; en pausa, en 0:01.
+  const minusDisabled =
+    (atRest && minutes <= 1) || (!running && !atRest && remaining <= 1000);
   const reset = () => setTimer({ endsAt: null, remainingMs: duration });
 
   const toggle = () => {
@@ -77,7 +80,9 @@ export function DayTimer() {
       setTimer({ endsAt: null, remainingMs: next * 60_000 });
       return;
     }
-    const ms = Math.max(0, remaining + deltaMin * 60_000);
+    // En pausa no baja de 1 s: llegar a 0 sin que corra el tiempo sacaría el
+    // aviso de «se acabó».
+    const ms = Math.max(running ? 0 : 1000, remaining + deltaMin * 60_000);
     setTimer(
       running
         ? { endsAt: Date.now() + ms, remainingMs: ms }
@@ -112,7 +117,7 @@ export function DayTimer() {
             </DropdownMenuItem>
             <DropdownMenuItem
               closeOnClick={false}
-              disabled={atRest && minutes <= 1}
+              disabled={minusDisabled}
               onClick={() => adjust(-1)}
             >
               <Minus /> {m.minus}
@@ -125,7 +130,7 @@ export function DayTimer() {
         <>
           <IconButton
             label={m.minus}
-            disabled={atRest && minutes <= 1}
+            disabled={minusDisabled}
             onClick={() => adjust(-1)}
           >
             <Minus />

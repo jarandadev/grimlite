@@ -223,9 +223,19 @@ export function GrimoireCanvas() {
     startDrag(e, { onEnd: (moved) => !moved && open() });
   };
 
+  /**
+   * Otro dedo ya está en la pantalla (sobre una ficha o el fondo): este se
+   * suma al pellizco en vez de arrastrar o abrir la ficha que toca. El evento
+   * sigue hasta el fondo, que lleva el pellizco.
+   */
+  const joinsPinch = (e: React.PointerEvent) =>
+    e.pointerType !== "mouse" &&
+    (tokenPointer.current !== null || pointers.current.size > 0);
+
   const dragSeat = (e: React.PointerEvent, seat: Seat) => {
     // Enseñando o tapando el grimorio: solo se mira (el gesto navega).
     if (useUi.getState().spyView || useGame.getState().hidden) return;
+    if (joinsPinch(e)) return;
     const anchor = e.currentTarget as HTMLElement;
     if (useGame.getState().locked)
       return tapOnly(e, () => setMenu({ kind: "seat", id: seat.id, anchor }));
@@ -309,6 +319,7 @@ export function GrimoireCanvas() {
 
   const startReminderDrag = (e: React.PointerEvent, id: string) => {
     if (useUi.getState().spyView) return;
+    if (joinsPinch(e)) return;
     const anchor = e.currentTarget as HTMLElement;
     if (useGame.getState().locked)
       return tapOnly(e, () => setMenu({ kind: "reminder", id, anchor }));
@@ -401,7 +412,7 @@ export function GrimoireCanvas() {
               </div>
             ))}
             {/* Insignias por encima de los recordatorios: nunca quedan tapadas. */}
-            {game.seats.map((seat, index) => (
+            {game.seats.map((seat) => (
               <div
                 key={`badges-${seat.id}`}
                 className="pointer-events-none absolute"
@@ -415,7 +426,7 @@ export function GrimoireCanvas() {
                   seat={seat}
                   // Los jugadores sin nombre llevan «Jugador N», como en su
                   // menú; legendarios y lóricos, ninguno.
-                  label={isPlayer(seat) ? seatLabel(seat, index) : undefined}
+                  label={isPlayer(seat) ? seatLabel(game.seats, seat) : undefined}
                   execution={game.executions?.[seat.id]}
                   executionLeader={leader === seat.id}
                   nightNumber={

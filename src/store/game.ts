@@ -294,9 +294,18 @@ function markHidden(game: Game, seatId: string, characterId: string): Game {
   };
 }
 
+/**
+ * «Jugador N» de un asiento: N cuenta solo jugadores, en el orden en que se
+ * crearon (legendarios y lóricos no ocupan número).
+ */
+export function unnamedLabel(seats: Seat[], seat: Seat) {
+  const n = seats.filter(isPlayer).findIndex((s) => s.id === seat.id) + 1;
+  return format(messages().token.unnamed, { n });
+}
+
 /** Nombre visible de un asiento: el suyo o «Jugador N». */
-export function seatLabel(seat: Seat, index: number) {
-  return seat.name || format(messages().token.unnamed, { n: index + 1 });
+export function seatLabel(seats: Seat[], seat: Seat) {
+  return seat.name || unnamedLabel(seats, seat);
 }
 
 export function seatAlignment(seat: Seat): Alignment | null {
@@ -315,15 +324,15 @@ export function charactersInPlay(game: Game | null) {
   const holders = new Map<string, string[]>();
   const add = (id: string, name?: string) =>
     holders.set(id, [...(holders.get(id) ?? []), ...(name ? [name] : [])]);
-  game?.seats.forEach((s, i) => {
+  game?.seats.forEach((s) => {
     if (s.characterId)
-      add(s.characterId, isPlayer(s) ? seatLabel(s, i) : undefined);
+      add(s.characterId, isPlayer(s) ? seatLabel(game.seats, s) : undefined);
   });
   for (const r of game?.reminders ?? []) {
     if (!r.placed || IDENTITY_REMINDERS.get(r.characterId) !== r.label)
       continue;
-    const i = game!.seats.findIndex((s) => s.id === r.seatId);
-    add(r.characterId, i >= 0 ? seatLabel(game!.seats[i], i) : undefined);
+    const seat = game!.seats.find((s) => s.id === r.seatId);
+    add(r.characterId, seat ? seatLabel(game!.seats, seat) : undefined);
   }
   return holders;
 }
@@ -341,11 +350,10 @@ export function holderNotes(game: Game | null) {
   for (const r of game?.reminders ?? []) {
     if (!r.placed || IDENTITY_REMINDERS.get(r.characterId) !== r.label)
       continue;
-    const i = game!.seats.findIndex((s) => s.id === r.seatId);
-    const seat = game!.seats[i];
+    const seat = game!.seats.find((s) => s.id === r.seatId);
     const token = CHARACTER_BY_ID[seat?.characterId ?? ""];
-    if (!token || !isPlayer(seat)) continue;
-    const name = seatLabel(seat, i);
+    if (!seat || !token || !isPlayer(seat)) continue;
+    const name = seatLabel(game!.seats, seat);
     note(
       r.characterId,
       name,
@@ -706,10 +714,6 @@ function migrateLabels(state: Persisted): Persisted {
 
 /** Datos derivados de la partida para la cabecera. */
 /**
- * Es un jugador (cuenta, vota y puede morir). Los legendarios y lóricos son
- * fichas de la partida, sin asiento.
- */
-/**
  * Jugadores en el orden en que están colocados alrededor del círculo (desde
  * arriba y en el sentido del reparto), no en el que se crearon: si el
  * narrador los arrastra a como se sientan, la próxima partida y el robo de
@@ -729,6 +733,10 @@ export function seatsInTableOrder(seats: Seat[]) {
     .map(({ s }) => s);
 }
 
+/**
+ * Es un jugador (cuenta, vota y puede morir). Los legendarios y lóricos son
+ * fichas de la partida, sin asiento.
+ */
 export function isPlayer(seat: Seat) {
   const team = CHARACTER_BY_ID[seat.characterId ?? ""]?.team;
   return team !== "fabled" && team !== "loric";

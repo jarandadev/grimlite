@@ -255,7 +255,7 @@ function SetupBody({ onDone }: { onDone: () => void }) {
 
       {/* En una fila también en el móvil: apilados ocupaban demasiado del
         creador. La principal a la derecha y ocupa lo que sobra. */}
-      <ModalFooter className="flex-row-reverse items-center sm:justify-start">
+      <ModalFooter className="flex-row-reverse items-center sm:flex-row-reverse sm:justify-start">
         <Button
           size="lg"
           className="min-w-0 flex-1 sm:flex-none"
