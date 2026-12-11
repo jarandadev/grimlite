@@ -27,6 +27,7 @@ import {
   gameStats,
   isPlayer,
   remindersAfterAdding,
+  scriptCharacters,
   seatAlignment,
   seatLabel,
   useGame,
@@ -124,6 +125,7 @@ export function SeatMenu({
 
   const pickCharacter = () => {
     close();
+    const inPlay = scriptCharacters(useGame.getState().game);
     openPicker({
       title: character ? m.changeCharacter : m.setCharacter,
       // El guion y, aparte en un desplegable, sus viajeros (pueden unirse a
@@ -134,6 +136,11 @@ export function SeatMenu({
       travellers: (script ? scriptExtras(script) : [])
         .filter((c) => c.team === "traveller")
         .map((c) => c.id),
+      // Quién lleva cada uno y cuál tiene ahora (Diablillo que se mata,
+      // Encantador de Serpientes, Bruja de la Fosa…).
+      holders: inPlay.holders,
+      doubled: inPlay.doubled,
+      current: seat.characterId,
       onPick: (id) =>
         update((g) => ({
           ...g,

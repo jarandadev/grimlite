@@ -44,8 +44,9 @@ export function CharactersPanel() {
   const inPlay = useMemo(() => charactersInPlay(game), [game]);
   const doubled = useMemo(() => doubledHolders(inPlay), [inPlay]);
   const notes = useMemo(() => holderNotes(game), [game]);
+  // Quién lo lleva, con cualquier filtro: así se ve qué está ocupado.
   const holders = (id: string) => {
-    const names = onlyInPlay ? inPlay.get(id) : undefined;
+    const names = inPlay.get(id);
     return names?.length ? (
       <Holders names={names} doubled={doubled} notes={notes[id]} />
     ) : undefined;
@@ -141,7 +142,11 @@ export function CharactersPanel() {
               />
             </button>
             {(showExtra || q) && (
-              <TeamGroups characters={extra} hideLabel={!!singleTeam} />
+              <TeamGroups
+                characters={extra}
+                hideLabel={!!singleTeam}
+                holders={holders}
+              />
             )}
           </>
         )}

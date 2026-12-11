@@ -15,8 +15,13 @@ type PickerRequest = {
   travellers?: string[];
   /** Personajes en juego: activa el filtro «Todos / En juego». */
   inPlay?: string[];
-  /** Quién lleva cada personaje en juego (se ve bajo su ficha). */
+  /**
+   * Quién lleva cada personaje en juego: se ve bajo su ficha, también con
+   * «Todos», para saber qué está ocupado al elegir.
+   */
   holders?: Record<string, string[]>;
+  /** Personaje actual de quien se cambia: anillo y ✓, sin atenuar el resto. */
+  current?: string | null;
   /** Jugadores con más de un personaje en juego (se marcan como aviso). */
   doubled?: string[];
   /** Personajes puestos como recordatorio: aparte, al final de «En juego». */

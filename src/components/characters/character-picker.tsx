@@ -70,8 +70,9 @@ function PickerBody() {
     onlyInPlay && !picker.reminders
       ? (picker.claimed ?? []).map(getCharacter).filter(matches(query))
       : [];
+  // Quién lo lleva, con cualquier filtro: así se ve qué está ocupado.
   const caption = (id: string) => {
-    const names = onlyInPlay ? picker.holders?.[id] : undefined;
+    const names = picker.holders?.[id];
     return names?.length ? (
       <Holders names={names} doubled={picker.doubled} />
     ) : undefined;
@@ -157,7 +158,11 @@ function PickerBody() {
                     <CharacterChoice
                       key={c.id}
                       character={c}
-                      on={multi ? selected.includes(c.id) : undefined}
+                      on={
+                        multi
+                          ? selected.includes(c.id)
+                          : c.id === picker.current || undefined
+                      }
                       withAbility={abilities}
                       caption={caption(c.id)}
                       disabled={multi && full && !selected.includes(c.id)}
@@ -191,7 +196,9 @@ function PickerBody() {
                   <CharacterChoice
                     key={c.id}
                     character={c}
+                    on={c.id === picker.current || undefined}
                     withAbility={abilities}
+                    caption={caption(c.id)}
                     onClick={() => pick(c.id)}
                   />
                 ))}
