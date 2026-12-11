@@ -25,7 +25,12 @@ import {
   randomSelection,
 } from "@/lib/rules";
 import { format, t } from "@/i18n";
-import { DEFAULT_SCRIPT, useGame, type Script } from "@/store/game";
+import {
+  DEFAULT_SCRIPT,
+  seatsInTableOrder,
+  useGame,
+  type Script,
+} from "@/store/game";
 import { PlayerPicker } from "./player-picker";
 import { ScriptPicker, readScript, storeScript } from "./script-picker";
 import { useUi } from "@/store/ui";
@@ -61,9 +66,12 @@ function SetupBody({ onDone }: { onDone: () => void }) {
   const m = t().setup;
 
   const [script, setScript] = useState<Script>(game?.script ?? DEFAULT_SCRIPT);
-  // Lo habitual es repetir grupo: empieza con los jugadores de la anterior.
+  // Lo habitual es repetir grupo: empieza con los jugadores de la anterior,
+  // en el orden en que el narrador los dejó colocados en el grimorio.
   const [names, setNames] = useState<string[]>(() =>
-    (game?.seats ?? []).map((s) => s.name).filter(Boolean),
+    seatsInTableOrder(game?.seats ?? [])
+      .map((s) => s.name)
+      .filter(Boolean),
   );
   const players = names.length;
   // Sin personajes elegidos: se eligen a mano o con «Aleatorio».

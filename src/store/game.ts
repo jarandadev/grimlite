@@ -9,6 +9,7 @@ import {
   IDENTITY_REMINDERS,
   isCharacterReminder,
   reminderText,
+  TEAM_ORDER,
   type Alignment,
 } from "@/lib/characters";
 import { DRUNK, LUNATIC, shuffle } from "@/lib/rules";
@@ -201,16 +202,46 @@ export function circlePositions(count: number) {
  * Diablillo).
  */
 export function remindersAfterAdding(game: Game, characterId: string) {
-  return game.seats.some((s) => s.characterId === characterId)
-    ? game.reminders
-    : [...game.reminders, ...remindersFor([characterId])];
+  if (game.seats.some((s) => s.characterId === characterId))
+    return game.reminders;
+  // En su sitio del orden nocturno, tras el último que va antes que él.
+  const rank = nightRank(characterId);
+  const after = game.reminders.findLastIndex(
+    (r) => nightRank(r.characterId) <= rank,
+  );
+  return [
+    ...game.reminders.slice(0, after + 1),
+    ...remindersFor([characterId]),
+    ...game.reminders.slice(after + 1),
+  ];
 }
 
-/** Recordatorios que necesitan los personajes en juego (más legendarios). */
+/**
+ * Posición de un personaje en la bandeja: primero los que despiertan la
+ * primera noche, en su orden (lo que se coloca al empezar); después los que
+ * solo despiertan las otras noches, en el suyo, y al final los que no
+ * despiertan, por tipo.
+ */
+function nightRank(characterId: string) {
+  const c = CHARACTER_BY_ID[characterId];
+  if (!c) return Infinity;
+  if (c.firstNight) return c.firstNight;
+  if (c.otherNight) return 1000 + c.otherNight;
+  return 2000 + TEAM_ORDER.indexOf(c.team);
+}
+
+/**
+ * Recordatorios que necesitan los personajes en juego (más legendarios), en
+ * el orden de la noche.
+ */
 export function remindersFor(characterIds: string[]): Reminder[] {
   const seen = new Set<string>();
   const result: Reminder[] = [];
-  for (const id of characterIds) {
+  const ordered = characterIds
+    .map((id, i) => [id, i] as const)
+    .sort(([a, i], [b, j]) => nightRank(a) - nightRank(b) || i - j)
+    .map(([id]) => id);
+  for (const id of ordered) {
     if (seen.has(id)) continue;
     seen.add(id);
     const c = CHARACTER_BY_ID[id];
@@ -636,6 +667,26 @@ function migrateLabels(state: Persisted): Persisted {
  * Es un jugador (cuenta, vota y puede morir). Los legendarios y lóricos son
  * fichas de la partida, sin asiento.
  */
+/**
+ * Jugadores en el orden en que están colocados alrededor del círculo (desde
+ * arriba y en el sentido del reparto), no en el que se crearon: si el
+ * narrador los arrastra a como se sientan, la próxima partida y el robo de
+ * fichas siguen ese orden.
+ */
+export function seatsInTableOrder(seats: Seat[]) {
+  const players = seats.filter(isPlayer);
+  if (!players.length) return [];
+  const cx = players.reduce((sum, s) => sum + s.x, 0) / players.length;
+  const cy = players.reduce((sum, s) => sum + s.y, 0) / players.length;
+  // Ángulo desde arriba (−π/2), creciente como en `circlePositions`.
+  const turn = (s: Seat) =>
+    (Math.atan2(s.y - cy, s.x - cx) + (5 * Math.PI) / 2) % (2 * Math.PI);
+  return players
+    .map((s, i) => ({ s, i, a: turn(s) }))
+    .sort((a, b) => a.a - b.a || a.i - b.i)
+    .map(({ s }) => s);
+}
+
 export function isPlayer(seat: Seat) {
   const team = CHARACTER_BY_ID[seat.characterId ?? ""]?.team;
   return team !== "fabled" && team !== "loric";
